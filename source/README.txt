@@ -1,0 +1,1 @@
+Run python core.py then python build.py with NumPy and SciPy installed. The four approved WAVs are included. Optional original synthesis scripts are synth.py, blend.py and hover.py. Edit template.html for website changes.
