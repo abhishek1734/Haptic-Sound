@@ -41,17 +41,51 @@ html{scroll-behavior:smooth}
  .tile .card-actions svg{width:23px;height:23px}
 }
 @media(max-width:330px){.tile{padding:12px}.card-actions{gap:4px}}
+#filterbox{padding:20px 22px 18px;border:1px solid #35383b;border-radius:20px;background:#181a1c;margin:10px 0 18px}
+#filterbox .tools{margin:0 0 17px}
+#filterbox .tools input[type=search]{background:#101113;padding-left:16px;flex:1}
+#filterbox .tools label{width:auto;flex:none}
+#types{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #333638;padding-bottom:18px}
+#types button,.filters button{background:#222527;color:#d7dbdd;box-shadow:none;border:1px solid #393c40;border-radius:30px;font:500 14px Arial;padding:9px 13px;gap:7px}
+#types button[aria-pressed=true]{background:#1c3027;color:var(--m);border-color:#78be96}
+#types span{font:11px monospace;opacity:.75}
+#facets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+#facets label{display:grid;gap:6px;min-width:0;font-size:13px}
+#facets select{background:#101113;border-color:#383b40;border-radius:10px;padding:11px;width:100%;color:white}
+#facets select.changed{color:var(--m);border-color:#559a72}
+#library :focus-visible{outline:2px solid var(--m);outline-offset:3px}
+#library .filters{justify-content:flex-start;gap:12px;min-height:34px}
+#clear{margin-left:auto;color:var(--m);border:0;background:none;box-shadow:none}
+#grid h3{grid-column:1/-1;font-size:21px;letter-spacing:-.5px;margin:18px 0 1px;display:flex;align-items:center;gap:12px}
+#grid h3:first-child{margin-top:0}
+#grid h3:after{content:"";height:1px;flex:1;background:#303437}
+#grid h3 small{color:var(--m)}
+#grid .empty{grid-column:1/-1;padding:38px 0;text-align:center}
+.traits{display:flex;gap:8px;color:#bac5c0;font-size:13px;margin-top:4px}
+.tile .line>div{min-width:0}.tile .line>small{white-space:nowrap}
+@media(max-width:720px){#filterbox{padding:14px}#facets{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#types{flex-wrap:nowrap;overflow-x:auto;padding:4px 3px 12px;scrollbar-width:thin;scrollbar-color:#559a72 transparent}#types button{white-space:nowrap;min-height:42px}#filterbox .tools input[type=search]{min-width:0;flex:1 1 100%}#filterbox .tools label{width:100%;height:38px}#facets select{padding:10px 6px;min-height:44px;font-size:13px}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download pack</a></nav>
-<header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V1.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>44 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
+<header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V2.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>100 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
-<div class=tools><input id=q type=search placeholder="Search sounds or categories" aria-label="Search sounds"><select id=cat aria-label="Category"><option value="">All categories</option></select><select id=duration aria-label="Duration"><option value="">All durations</option><option value="short">Under 50 ms</option><option value="mid">50–99 ms</option><option value="long">100 ms or more</option></select><select id=order aria-label="Sort sounds"><option value="">Default order</option><option value="az">Name A–Z</option><option value="asc">Shortest first</option><option value="desc">Longest first</option></select><label><input type=checkbox id=only> Favourites</label></div><div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button></div><div id=grid></div></section>
+<div id=filterbox>
+<div class=tools><input id=q type=search placeholder="Search by action, character or ID" aria-label="Search sounds"><label><input type=checkbox id=only> Favourites <span id=savedCount></span></label></div>
+<div id=types role=group aria-label="Categories, select one or more"></div>
+<div id=facets>
+<label>Character<select id=timbre><option value="">All characters</option></select></label>
+<label>Intensity<select id=level><option value="">All intensities</option><option>Light</option><option>Medium</option><option>Strong</option></select></label>
+<label>Duration<select id=duration><option value="">Any length</option><option value="short">Under 50 ms</option><option value="mid">50–99 ms</option><option value="long">100–199 ms</option><option value="extended">200 ms or more</option></select></label>
+<label>Sort by<select id=order><option value="">Category</option><option value="az">Name A–Z</option><option value="asc">Shortest first</option><option value="desc">Longest first</option><option value="energy">Light to strong</option></select></label>
+</div></div>
+<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button></div><div id=grid></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
-<div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover · Balanced</small></div>
-<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line>Volume <output id=v></output></label><input aria-label=Volume type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Balanced hover on pointer entry</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
-<footer>Haptic Sounds · Core V1<a href="#">Back to top ↑</a></footer>
+<div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover · Air</small></div>
+<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line>Volume <output id=v></output></label><input aria-label=Volume type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Air hover on pointer entry</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
+<footer>Haptic Sounds · Core V2<a href="#">Back to top ↑</a></footer>
 <script>
-const $=id=>document.getElementById(id),data=Uint8Array.from(atob('ZIPDATA'),c=>c.charCodeAt(0)),dv=new DataView(data.buffer),bank=[]
+const $=id=>document.getElementById(id)
+async function init(){
+const data=PACK_BYTES,dv=new DataView(data.buffer),bank=[]
 const url=(x,type)=>URL.createObjectURL(new Blob([x],{type}))
 $('pack').href=url(data,'application/zip')
 let offset=0
@@ -63,13 +97,23 @@ for(const m of META){
  m.url=url(raw,'audio/wav');m.id=bank.length;bank.push(m)
  $('pick').add(new Option(m.category+' · '+m.name,m.id))
 }
-for(let c of new Set(bank.map(m=>m.category)))$('cat').add(new Option(c,c))
+const categories=[...new Set(bank.map(m=>m.category))],chosen=new Set()
+for(const k of [...new Set(bank.map(m=>m.character))].sort())$('timbre').add(new Option(k,k))
+const chips=['',...categories].map(c=>{
+ const btn=document.createElement('button')
+ btn.type='button'
+ btn.innerHTML=(c||'All sounds')+' <span></span>'
+ btn.onclick=()=>{if(!c)chosen.clear();else if(chosen.has(c))chosen.delete(c);else chosen.add(c);list()}
+ $('types').append(btn)
+ return [c,btn]
+})
+const aliases={'Click':'mouse tap','Hover':'pointer mouseover','Press':'mouse down','Release':'mouse up','Check':'checkbox selection','Uncheck':'checkbox selection','Radio select':'selection','Sheet up':'drawer','Sheet down':'drawer','Modal open':'dialog popup','Modal close':'dialog popup','Expand':'accordion','Collapse':'accordion','Key tap':'keyboard typing','Copy':'clipboard','Paste':'clipboard','Like':'heart favourite favorite','Unlike':'heart favourite favorite','Reminder':'bell','Drop':'card','Drag start':'card','Drag over':'card','Error':'failure status','Success':'status','Alert':'bell'}
 $('pick').value=1
 const paths={download:'M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3',play:'M5.25 5.653c0-.856.917-1.398 1.667-.984l11.54 6.347a1.125 1.125 0 0 1 0 1.968l-11.54 6.347a1.125 1.125 0 0 1-1.667-.984V5.653Z',heart:'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733C11.285 4.876 9.623 3.75 7.687 3.75 5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z'}
 function icon(k,fill=false){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'}
 $('pack').insertAdjacentHTML('afterbegin',icon('download'))
 let fav=new Set(),ctx,seq=0
-try{fav=new Set(JSON.parse(localStorage.hapticCoreV1||'[]'))}catch{}
+try{fav=new Set(JSON.parse(localStorage.hapticCoreV2||'[]'))}catch{}
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 // Ease stepped mouse wheels. Preserve native trackpad, touch and keyboard scrolling.
 let wheelFrame=0,destination=0,wheelTime=0
@@ -114,15 +158,28 @@ function pulse(m,rate){
 function list(){
  document.querySelectorAll('#grid .tile').forEach(el=>enter.unobserve(el))
  const words=$('q').value.trim().toLowerCase().split(/\s+/),duration=$('duration').value,order=$('order').value
- $('clear').hidden=!($('q').value||$('cat').value||$('only').checked||duration||order)
- let a=bank.filter(m=>(!$('only').checked||fav.has(m.id))&&(!$('cat').value||$('cat').value===m.category)&&words.every(w=>(m.category+' '+m.name).toLowerCase().includes(w))&&(!duration||duration===(m.ms<50?'short':m.ms<100?'mid':'long')))
- if(order)a.sort((x,y)=>order==='az'?x.name.localeCompare(y.name):order==='asc'?x.ms-y.ms:y.ms-x.ms)
+ const facets=['timbre','level','duration','order']
+ for(const k of facets)$(k).classList.toggle('changed',!!$(k).value)
+ $('clear').hidden=!($('q').value||chosen.size||$('only').checked||facets.some(k=>$(k).value))
+ $('savedCount').textContent='('+fav.size+')'
+ const pool=bank.filter(m=>(!$('only').checked||fav.has(m.id))&&
+  (!$('timbre').value||m.character===$('timbre').value)&&(!$('level').value||m.intensity===$('level').value)&&
+  (!duration||duration===(m.ms<50?'short':m.ms<100?'mid':m.ms<200?'long':'extended'))&&
+  words.every(w=>[m.code,m.name,m.category,m.character,m.intensity,aliases[m.name]].join(' ').toLowerCase().includes(w)))
+ for(const [c,btn] of chips){
+  btn.setAttribute('aria-pressed',c?chosen.has(c):!chosen.size)
+  btn.querySelector('span').textContent=c?pool.filter(m=>m.category===c).length:pool.length
+ }
+ const a=pool.filter(m=>!chosen.size||chosen.has(m.category))
+ const levels=['Light','Medium','Strong']
+ if(order)a.sort((x,y)=>order==='az'?x.name.localeCompare(y.name):order==='energy'?levels.indexOf(x.intensity)-levels.indexOf(y.intensity):order==='asc'?x.ms-y.ms:y.ms-x.ms)
  $('count').textContent=a.length+' of '+bank.length+' sounds'
- $('grid').innerHTML=a.length?a.map(m=>{
+ $('grid').innerHTML=a.length?a.map((m,i)=>{
+ const heading=!order&&a[i-1]?.category!==m.category?'<h3>'+m.category+' <small>'+a.filter(x=>x.category===m.category).length+'</small></h3>':''
  let bars=''
  for(let i=0;i<54;i++){let peak=Math.max(...m.x.slice(i*m.x.length/54,(i+1)*m.x.length/54).map(Math.abs));bars+='<i style="height:'+Math.min(62,3+82*Math.sqrt(peak))+'px"></i>'}
- return '<article class="tile '+(m.id==activeId?'active':'')+'"><div class=line><div><small>'+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.replace('/','-')+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
- }).join(''):'<p>No matches. Try another filter.</p>'
+ return heading+'<article class="tile '+(m.id==activeId?'active':'')+'"><div class=line><div><small>'+m.code+' · '+m.category+'</small><strong>'+m.name+'</strong><span class=traits>'+m.character+' · '+m.intensity+'</span></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.split('/').pop()+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
+ }).join(''):($('only').checked&&!fav.size?'<p class=empty>Use the heart on a sound to save it here.</p>':'<p class=empty>No sounds match. Try fewer filters.</p>')
  document.querySelectorAll('#grid .tile').forEach(el=>{if(initial||el.getBoundingClientRect().top>innerHeight)enter.observe(el)})
  initial=false
 }
@@ -131,7 +188,7 @@ async function play(i,n=1,lab=false){
  try{
  ctx??=new AudioContext({latencyHint:'interactive'})
  if(ctx.state!=='running')await ctx.resume()
- $('hint').textContent='Hover · Balanced    /    Click · Balanced'
+ $('hint').textContent='Hover · Air    /    Click · Snap'
  const b=ctx.createBuffer(1,m.x.length,48000);b.copyToChannel(m.x,0)
  const rate=lab?2**($('pitch').value/12):1
  for(let j=0;j<n&&token===seq;j++){
@@ -144,12 +201,12 @@ async function play(i,n=1,lab=false){
 $('grid').onclick=e=>{
  let el=e.target.closest('button,a,.wave');if(!el)return
  let {save,play:id,lab}=el.dataset
- if(save!=null){fav.has(+save)?fav.delete(+save):fav.add(+save);try{localStorage.hapticCoreV1=JSON.stringify([...fav])}catch{}list();document.querySelector('[data-save="'+save+'"]')?.focus({preventScroll:true})}
+ if(save!=null){fav.has(+save)?fav.delete(+save):fav.add(+save);try{localStorage.hapticCoreV2=JSON.stringify([...fav])}catch{}list();document.querySelector('[data-save="'+save+'"]')?.focus({preventScroll:true})}
  if(id!=null){activeId=+id;play(id);document.querySelector('.active')?.classList.remove('active');el.closest('article').classList.add('active')}
  if(lab!=null){$('pick').value=lab;$('msg').textContent=bank[lab].name}
 }
-for(let key of ['q','cat','only','duration','order'])$(key).oninput=list
-$('clear').onclick=()=>{for(const key of ['q','cat','duration','order'])$(key).value='';$('only').checked=false;list();$('q').focus({preventScroll:true})}
+for(let key of ['q','timbre','level','only','duration','order'])$(key).oninput=list
+$('clear').onclick=()=>{chosen.clear();$('types').scrollLeft=0;for(const key of ['q','timbre','level','duration','order'])$(key).value='';$('only').checked=false;list();$('q').focus({preventScroll:true})}
 list()
 $('demo').onclick=()=>play(1)
 $('hit').onclick=()=>play($('pick').value,1,true)
@@ -192,6 +249,8 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()})
 document.addEventListener('visibilitychange',syncMotion)
 reduced.addEventListener('change',syncMotion)
 syncMotion()
+}
+init().catch(e=>{console.error(e);$('count').textContent='Could not load the sound pack. Refresh to retry.'})
 </script></body></html>
 <!-- Heroicons | MIT License
 Copyright (c) 2020 Tailwind Labs, Inc.
