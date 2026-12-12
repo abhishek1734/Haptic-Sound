@@ -26,6 +26,16 @@ html{scroll-behavior:smooth}
 @media(max-width:720px){.tools>*{flex:1 1 42%;width:0}.tools label{font-size:13px;padding:0 9px}.tools input[type=search]{flex-basis:100%}.tools select{font-size:13px;padding:8px}.brand .logo{width:40px}.brand{gap:7px}.brand .logo{zoom:.85}nav .btn{padding:9px 7px;gap:4px}.tools{gap:8px}}
 @media(max-width:365px){nav .btn svg{display:none}.brand{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand:is(:hover,:focus-visible) .logo i{animation:none}}
+.card-actions{display:flex;align-items:center;gap:9px}
+.tile .card-actions>*{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border-radius:12px;touch-action:manipulation}
+.tile .card-actions :is(a,[data-save]){background:#ffffff04;border:1px solid #ffffff24;box-shadow:none;color:#c2c6c9;font:500 14px Arial;white-space:nowrap}
+.tile .card-actions [data-save]{margin-left:auto}
+.tile .card-actions :is(a,[data-save]):hover,.tile .card-actions [aria-pressed=true]{color:var(--m);background:#1c3027;border-color:#559a72}
+.tile .card-actions [data-play]{min-width:50px}
+.card-actions :focus-visible{outline:2px solid var(--m);outline-offset:4px}
+@media(max-width:1040px) and (min-width:901px),(max-width:700px){.tile{padding:16px}.card-actions{gap:7px}.tile .card-actions>*{padding:0 6px}}
+@media(max-width:640px){.tile .card-actions>*{min-height:48px;min-width:48px}.tile .card-actions [data-play]{min-width:56px}}
+@media(max-width:330px){.tile{padding:12px}.card-actions{gap:4px}.tile .card-actions>*{min-width:44px}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download pack</a></nav>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V1.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>44 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
@@ -371,7 +381,7 @@ function list(){
  $('grid').innerHTML=a.length?a.map(m=>{
  let bars=''
  for(let i=0;i<54;i++){let peak=Math.max(...m.x.slice(i*m.x.length/54,(i+1)*m.x.length/54).map(Math.abs));bars+='<i style="height:'+Math.min(62,3+82*Math.sqrt(peak))+'px"></i>'}
- return '<article class="tile '+(m.id==activeId?'active':'')+'"><div class=line><div><small>'+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class=line><div class=row><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button></div><a href="#lab" data-lab="'+m.id+'">Try in lab</a><a download="'+m.path.replace('/','-')+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a></div></article>'
+ return '<article class="tile '+(m.id==activeId?'active':'')+'"><div class=line><div><small>'+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.replace('/','-')+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
  }).join(''):'<p>No matches. Try another filter.</p>'
  document.querySelectorAll('#grid .tile').forEach(el=>{if(initial||el.getBoundingClientRect().top>innerHeight)enter.observe(el)})
  initial=false
