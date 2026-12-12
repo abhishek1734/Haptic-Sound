@@ -10,9 +10,9 @@ Click|Snap|2|42|472 329|-2
 Release|Tick|1|29|692|2
 Hover|Air|1|31|810|4
 Double click|Snap|2|139|510 366 510 366|0
-Long press|Pulse|2|164|318 477|4
+Long press|Pulse|2|167|245 622|2
 Cancel press|Wood|1|56|390 245|-3
-Repeat|Tick|1|30|868 580|0
+Repeat|Tick|1|44|922 910|1
 Primary action|Pop|3|69|369 554|3
 Disabled|Pulse|1|81|218 196|-1
 Switches
@@ -36,23 +36,23 @@ Previous page|Wood|2|62|466 369|-2
 Jump to top|Pop|2|104|329 658|5
 Anchor reached|Pulse|1|60|392|-1
 Enter section|Chime|2|131|440 554|0
-Exit section|Chime|1|125|554 440|0
+Exit section|Chime|1|162|698 349|0
 Panels
-Menu open|Pop|2|77|315 476|3
+Menu open|Pop|2|91|269 522|6
 Menu close|Pop|2|72|476 315|-3
 Expand|Wood|2|78|314 388 493|1
-Collapse|Wood|1|76|493 388 314|-1
+Collapse|Wood|1|115|632 454 284|-3
 Modal open|Pulse|2|149|294 440|5
 Modal close|Pulse|2|130|440 294|-5
 Sheet up|Air|2|144|292|11
 Sheet down|Air|2|144|552|-11
 Tooltip|Tick|1|26|1080|1
-Dismiss|Snap|1|46|570 315|-5
+Dismiss|Snap|1|83|728 446 215|-7
 Sliders
-Step|Tick|1|19|718|0
-Fine step|Tick|1|14|1065|0
-Coarse step|Wood|2|34|408|0
-Snap to value|Snap|2|42|558 412|0
+Step|Tick|1|23|876|-2
+Fine step|Tick|1|19|1480|2
+Coarse step|Wood|2|45|344|3
+Snap to value|Snap|2|54|657 502 362|1
 Minimum|Pulse|2|63|246|-4
 Maximum|Pulse|2|63|661|4
 Centre detent|Wood|2|37|339 452|0
@@ -62,8 +62,8 @@ Limit reached|Snap|3|93|354 354|-2
 Gestures
 Swipe left|Air|2|121|634|-8
 Swipe right|Air|2|121|399|8
-Drag start|Wood|2|51|282 422|3
-Drag over|Tick|1|24|631|-2
+Drag start|Wood|2|64|240 527|6
+Drag over|Tick|1|49|1520 773|-1
 Drop|Wood|3|83|336 214 184|-4
 Pull to refresh|Pulse|2|172|235|12
 Flick|Air|1|64|718|-12
@@ -71,12 +71,12 @@ Pinch in|Pop|2|96|584 369|-6
 Pinch out|Pop|2|96|369 584|6
 Bounce back|Pop|2|127|293 448 326|4
 Editing
-Key tap|Wood|1|29|398|-1
+Key tap|Wood|1|32|599 354|1
 Spacebar|Wood|2|45|268 189|-1
-Backspace|Tick|1|36|594 412|-3
+Backspace|Wood|1|50|702 331|-4
 Enter|Snap|2|62|388 262|0
 Copy|Snap|2|84|592 592|0
-Paste|Pop|2|67|413 309|-2
+Paste|Pop|2|64|227 427|-4
 Cut|Air|2|51|952|-6
 Undo|Pulse|2|88|554 370|-3
 Redo|Pulse|2|88|370 554|3
@@ -86,11 +86,11 @@ Success|Chime|3|250|523 659 784|0
 Error|Pulse|3|195|277 220|-2
 Warning|Pulse|3|186|466 440|0
 Information|Chime|2|148|622|0
-Confirm|Pop|2|98|440 659|2
+Confirm|Pop|2|119|578 866|1
 Cancel|Wood|2|72|407 264|-2
 Validation passed|Tick|1|61|672 896|1
 Invalid input|Snap|2|91|347 294|-2
-Loading step|Pulse|1|48|392|2
+Loading step|Pulse|1|55|628|3
 Complete|Chime|3|291|392 523 784 1047|0
 Notifications
 Message received|Pop|2|135|523 698|3
@@ -100,16 +100,16 @@ Alert|Pulse|3|215|740 740|0
 Mention|Chime|2|198|587 880|0
 Inbox update|Pop|1|93|492 584|2
 Incoming call|Chime|3|376|494 622 494 622|0
-Call connected|Pulse|2|143|392 494|1
+Call connected|Pulse|2|180|330 660|1
 Call ended|Pulse|2|143|494 392|-1
-Mute|Wood|1|39|306|-5
+Mute|Pulse|1|67|224 159|-8
 Social
 Like|Pop|2|87|493 740|4
 Unlike|Pop|1|79|740 493|-4
 Bookmark|Snap|2|68|486 651|1
 Remove bookmark|Snap|1|61|651 486|-1
 Follow|Chime|2|173|440 659|0
-Unfollow|Wood|1|58|440 293|-3
+Unfollow|Wood|1|83|547 309|-5
 Share|Air|2|118|521|7
 Reaction|Pop|2|154|392 587 784|5
 New comment|Tick|2|79|610 815|2
@@ -118,6 +118,16 @@ root=Path(__file__).resolve().parent.parent
 bank=[];files={};groups=[]
 def band(x,lo,hi):
  return sosfilt(butter(2,[lo,hi],btype='bandpass',fs=48000,output='sos'),x)
+# Per-gesture noise band, rise time and pitched component
+airs={4:(800,2700,.06,.6),17:(1200,4900,.16,.12),21:(720,2300,.05,.81),
+ 22:(420,1650,.28,.7),37:(390,3100,.42,.34),38:(200,950,.1,.1),
+ 48:(1850,6000,.05,.09),51:(1200,3300,.35,.5),52:(540,1830,.32,.29),
+ 57:(2000,7100,.08,.31),67:(2750,9200,.03,.14),82:(1200,4200,.13,1.25),97:(700,5400,.24,.2)}
+def energy(x):
+ w=sosfilt(butter(2,220,fs=48000,btype='high',output='sos'),x)
+ w+=.42*sosfilt(butter(1,1600,fs=48000,btype='high',output='sos'),w)
+ c=np.cumsum(np.pad(w*w,(3360,0)))
+ return np.sqrt(max(c[3360:]-c[:-3360])/3360)
 def render(kind,level,ms,notes,slide):
  t=np.arange(ms*48)/48
  rng=np.random.default_rng(488+len(bank))
@@ -146,8 +156,12 @@ def render(kind,level,ms,notes,slide):
   elif kind=='Pop':
    a=(osc(1,13,length*.095)+.25*osc(2,15,length*.07))*env(.55,6)
   elif kind=='Air':
-   a=(band(noise,420,3200)*2.4+.25*osc(1)) * env(length*.19,4)
-   a=band(a,200,3700)
+   lo,hi,rise,mix=airs[len(bank)+1]
+   breath=band(noise,lo,hi)
+   sweep=osc(1)
+   a=(breath*2.25+mix*sweep)*env(length*rise,4)
+   if len(bank)+1 in (37,38,51,97): a*=np.sin(np.pi*np.minimum(q,1))**1.4
+   if len(bank)+1==67: a*=.68+.32*np.cos(2*np.pi*u/17)
    a[:int(start*48)]=0
   elif kind=='Pulse':
    a=np.tanh(1.45*osc(1,1.5,4)+.19*osc(2))*env(1.45,5)
@@ -157,8 +171,14 @@ def render(kind,level,ms,notes,slide):
  y=band(y,90,10700)
  y[-min(480,len(y)//5):]*=np.linspace(1,0,min(480,len(y)//5))**2
  y[:4]*=np.linspace(0,1,4)
- target=[0,1.18,2.45,3.86][level]*(ms/60)**.18
- y*=min(target/np.linalg.norm(band(y,235,10500)),.59/max(abs(y)))
+ # Match short-term weighted energy with soft peak control for brief clicks.
+ target=10**((-25.6+.8*(level-2))/20)
+ y*=target/energy(y)
+ for _ in range(3):
+  if max(abs(y))<.72:break
+  y=.72*np.tanh(y/.72)
+  y*=target/energy(y)
+ y*=min(1,.76/max(abs(y)))
  assert np.max(np.abs(resample_poly(y,4,1)))<.85 and np.linalg.norm(y)>.5
  return np.rint(y*8388608).astype('<i4').view('u1').reshape(-1,4)[:,:3].tobytes()
 for row in score.splitlines():
