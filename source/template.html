@@ -34,8 +34,13 @@ html{scroll-behavior:smooth}
 .tile .card-actions [data-play]{min-width:50px}
 .card-actions :focus-visible{outline:2px solid var(--m);outline-offset:4px}
 @media(max-width:1040px) and (min-width:901px),(max-width:700px){.tile{padding:16px}.card-actions{gap:7px}.tile .card-actions>*{padding:0 6px}}
-@media(max-width:640px){.tile .card-actions>*{min-height:48px;min-width:48px}.tile .card-actions [data-play]{min-width:56px}}
-@media(max-width:330px){.tile{padding:12px}.card-actions{gap:4px}.tile .card-actions>*{min-width:44px}}
+@media(max-width:640px){
+ .tile .card-actions [data-lab]{display:none}
+ .tile .card-actions>*{min-height:48px;min-width:56px}
+ .tile .card-actions [data-play]{min-width:68px}
+ .tile .card-actions svg{width:23px;height:23px}
+}
+@media(max-width:330px){.tile{padding:12px}.card-actions{gap:4px}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download pack</a></nav>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V1.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>44 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
