@@ -1,0 +1,1978 @@
+[
+  {
+    "name": "Click soft",
+    "category": "Clicks and taps",
+    "code": "001",
+    "ms": 44,
+    "path": "01-clicks-and-taps/001-click-soft.wav",
+    "use": "Default button and link clicks"
+  },
+  {
+    "name": "Click crisp",
+    "category": "Clicks and taps",
+    "code": "002",
+    "ms": 25,
+    "path": "01-clicks-and-taps/002-click-crisp.wav",
+    "use": "Dashboards, data-heavy UI"
+  },
+  {
+    "name": "Click deep",
+    "category": "Clicks and taps",
+    "code": "003",
+    "ms": 82,
+    "path": "01-clicks-and-taps/003-click-deep.wav",
+    "use": "Premium or heavy buttons"
+  },
+  {
+    "name": "Click wooden",
+    "category": "Clicks and taps",
+    "code": "004",
+    "ms": 65,
+    "path": "01-clicks-and-taps/004-click-wooden.wav",
+    "use": "Warm, organic brands"
+  },
+  {
+    "name": "Tap",
+    "category": "Clicks and taps",
+    "code": "005",
+    "ms": 38,
+    "path": "01-clicks-and-taps/005-tap.wav",
+    "use": "Mobile touch feedback"
+  },
+  {
+    "name": "Double tap",
+    "category": "Clicks and taps",
+    "code": "006",
+    "ms": 128,
+    "path": "01-clicks-and-taps/006-double-tap.wav",
+    "use": "Like or zoom gestures"
+  },
+  {
+    "name": "Pop",
+    "category": "Clicks and taps",
+    "code": "007",
+    "ms": 96,
+    "path": "01-clicks-and-taps/007-pop.wav",
+    "use": "Playful buttons, bubbles"
+  },
+  {
+    "name": "Tick",
+    "category": "Clicks and taps",
+    "code": "008",
+    "ms": 16,
+    "path": "01-clicks-and-taps/008-tick.wav",
+    "use": "Tiny, frequent interactions"
+  },
+  {
+    "name": "Button press",
+    "category": "Clicks and taps",
+    "code": "009",
+    "ms": 51,
+    "path": "01-clicks-and-taps/009-button-press.wav",
+    "use": "Pointer-down state"
+  },
+  {
+    "name": "Button release",
+    "category": "Clicks and taps",
+    "code": "010",
+    "ms": 35,
+    "path": "01-clicks-and-taps/010-button-release.wav",
+    "use": "Pointer-up state"
+  },
+  {
+    "name": "Primary button",
+    "category": "Clicks and taps",
+    "code": "011",
+    "ms": 110,
+    "path": "01-clicks-and-taps/011-primary-button.wav",
+    "use": "Main call-to-action"
+  },
+  {
+    "name": "Secondary button",
+    "category": "Clicks and taps",
+    "code": "012",
+    "ms": 42,
+    "path": "01-clicks-and-taps/012-secondary-button.wav",
+    "use": "Lower-emphasis actions"
+  },
+  {
+    "name": "Icon button",
+    "category": "Clicks and taps",
+    "code": "013",
+    "ms": 36,
+    "path": "01-clicks-and-taps/013-icon-button.wav",
+    "use": "Toolbar and icon taps"
+  },
+  {
+    "name": "Long press start",
+    "category": "Clicks and taps",
+    "code": "014",
+    "ms": 127,
+    "path": "01-clicks-and-taps/014-long-press-start.wav",
+    "use": "Start of a hold gesture"
+  },
+  {
+    "name": "Long press confirm",
+    "category": "Clicks and taps",
+    "code": "015",
+    "ms": 148,
+    "path": "01-clicks-and-taps/015-long-press-confirm.wav",
+    "use": "Hold completed"
+  },
+  {
+    "name": "Hover",
+    "category": "Clicks and taps",
+    "code": "016",
+    "ms": 43,
+    "path": "01-clicks-and-taps/016-hover.wav",
+    "use": "Desktop hover (use sparingly)"
+  },
+  {
+    "name": "Toggle on",
+    "category": "Toggles and selection",
+    "code": "017",
+    "ms": 66,
+    "path": "02-toggles-and-selection/017-toggle-on.wav",
+    "use": "Switches and settings"
+  },
+  {
+    "name": "Toggle off",
+    "category": "Toggles and selection",
+    "code": "018",
+    "ms": 72,
+    "path": "02-toggles-and-selection/018-toggle-off.wav",
+    "use": "Switches and settings"
+  },
+  {
+    "name": "Switch flick",
+    "category": "Toggles and selection",
+    "code": "019",
+    "ms": 67,
+    "path": "02-toggles-and-selection/019-switch-flick.wav",
+    "use": "Physical-feeling switches"
+  },
+  {
+    "name": "Checkbox check",
+    "category": "Toggles and selection",
+    "code": "020",
+    "ms": 48,
+    "path": "02-toggles-and-selection/020-checkbox-check.wav",
+    "use": "Forms, to-do lists"
+  },
+  {
+    "name": "Checkbox uncheck",
+    "category": "Toggles and selection",
+    "code": "021",
+    "ms": 59,
+    "path": "02-toggles-and-selection/021-checkbox-uncheck.wav",
+    "use": "Forms, to-do lists"
+  },
+  {
+    "name": "Radio select",
+    "category": "Toggles and selection",
+    "code": "022",
+    "ms": 52,
+    "path": "02-toggles-and-selection/022-radio-select.wav",
+    "use": "Single-choice options"
+  },
+  {
+    "name": "Select",
+    "category": "Toggles and selection",
+    "code": "023",
+    "ms": 74,
+    "path": "02-toggles-and-selection/023-select.wav",
+    "use": "Choosing an item"
+  },
+  {
+    "name": "Deselect",
+    "category": "Toggles and selection",
+    "code": "024",
+    "ms": 67,
+    "path": "02-toggles-and-selection/024-deselect.wav",
+    "use": "Removing a selection"
+  },
+  {
+    "name": "Chip select",
+    "category": "Toggles and selection",
+    "code": "025",
+    "ms": 66,
+    "path": "02-toggles-and-selection/025-chip-select.wav",
+    "use": "Filters and tags"
+  },
+  {
+    "name": "Star rating",
+    "category": "Toggles and selection",
+    "code": "026",
+    "ms": 172,
+    "path": "02-toggles-and-selection/026-star-rating.wav",
+    "use": "Rating inputs"
+  },
+  {
+    "name": "Like",
+    "category": "Toggles and selection",
+    "code": "027",
+    "ms": 146,
+    "path": "02-toggles-and-selection/027-like.wav",
+    "use": "Social and favorites"
+  },
+  {
+    "name": "Unlike",
+    "category": "Toggles and selection",
+    "code": "028",
+    "ms": 113,
+    "path": "02-toggles-and-selection/028-unlike.wav",
+    "use": "Removing a like"
+  },
+  {
+    "name": "Key press",
+    "category": "Forms and text input",
+    "code": "029",
+    "ms": 35,
+    "path": "03-forms-and-text-input/029-key-press.wav",
+    "use": "On-screen keyboards, chat"
+  },
+  {
+    "name": "Typing soft",
+    "category": "Forms and text input",
+    "code": "030",
+    "ms": 23,
+    "path": "03-forms-and-text-input/030-typing-soft.wav",
+    "use": "Text editors, notes"
+  },
+  {
+    "name": "Space bar",
+    "category": "Forms and text input",
+    "code": "031",
+    "ms": 62,
+    "path": "03-forms-and-text-input/031-space-bar.wav",
+    "use": "Typing variety"
+  },
+  {
+    "name": "Backspace",
+    "category": "Forms and text input",
+    "code": "032",
+    "ms": 45,
+    "path": "03-forms-and-text-input/032-backspace.wav",
+    "use": "Deleting text"
+  },
+  {
+    "name": "Enter / return",
+    "category": "Forms and text input",
+    "code": "033",
+    "ms": 85,
+    "path": "03-forms-and-text-input/033-enter-return.wav",
+    "use": "Submitting a line"
+  },
+  {
+    "name": "Input focus",
+    "category": "Forms and text input",
+    "code": "034",
+    "ms": 86,
+    "path": "03-forms-and-text-input/034-input-focus.wav",
+    "use": "Field gains focus"
+  },
+  {
+    "name": "Input blur",
+    "category": "Forms and text input",
+    "code": "035",
+    "ms": 103,
+    "path": "03-forms-and-text-input/035-input-blur.wav",
+    "use": "Field loses focus"
+  },
+  {
+    "name": "Field valid",
+    "category": "Forms and text input",
+    "code": "036",
+    "ms": 145,
+    "path": "03-forms-and-text-input/036-field-valid.wav",
+    "use": "Inline validation passed"
+  },
+  {
+    "name": "Invalid",
+    "category": "Forms and text input",
+    "code": "037",
+    "ms": 123,
+    "path": "03-forms-and-text-input/037-invalid.wav",
+    "use": "Inline validation failed"
+  },
+  {
+    "name": "Password reveal",
+    "category": "Forms and text input",
+    "code": "038",
+    "ms": 107,
+    "path": "03-forms-and-text-input/038-password-reveal.wav",
+    "use": "Show/hide password"
+  },
+  {
+    "name": "Autocomplete pick",
+    "category": "Forms and text input",
+    "code": "039",
+    "ms": 58,
+    "path": "03-forms-and-text-input/039-autocomplete-pick.wav",
+    "use": "Choosing a suggestion"
+  },
+  {
+    "name": "Form submit",
+    "category": "Forms and text input",
+    "code": "040",
+    "ms": 151,
+    "path": "03-forms-and-text-input/040-form-submit.wav",
+    "use": "Sending a form"
+  },
+  {
+    "name": "Form saved",
+    "category": "Forms and text input",
+    "code": "041",
+    "ms": 194,
+    "path": "03-forms-and-text-input/041-form-saved.wav",
+    "use": "Autosave confirmation"
+  },
+  {
+    "name": "Dropdown open",
+    "category": "Forms and text input",
+    "code": "042",
+    "ms": 76,
+    "path": "03-forms-and-text-input/042-dropdown-open.wav",
+    "use": "Select menus"
+  },
+  {
+    "name": "Dropdown close",
+    "category": "Forms and text input",
+    "code": "043",
+    "ms": 79,
+    "path": "03-forms-and-text-input/043-dropdown-close.wav",
+    "use": "Select menus"
+  },
+  {
+    "name": "Slider tick",
+    "category": "Sliders and pickers",
+    "code": "044",
+    "ms": 14,
+    "path": "04-sliders-and-pickers/044-slider-tick.wav",
+    "use": "Stepped sliders"
+  },
+  {
+    "name": "Slider snap",
+    "category": "Sliders and pickers",
+    "code": "045",
+    "ms": 61,
+    "path": "04-sliders-and-pickers/045-slider-snap.wav",
+    "use": "Snapping to a value"
+  },
+  {
+    "name": "Slider min/max",
+    "category": "Sliders and pickers",
+    "code": "046",
+    "ms": 97,
+    "path": "04-sliders-and-pickers/046-slider-min-max.wav",
+    "use": "Reaching the end"
+  },
+  {
+    "name": "Stepper up",
+    "category": "Sliders and pickers",
+    "code": "047",
+    "ms": 62,
+    "path": "04-sliders-and-pickers/047-stepper-up.wav",
+    "use": "Quantity increments"
+  },
+  {
+    "name": "Stepper down",
+    "category": "Sliders and pickers",
+    "code": "048",
+    "ms": 67,
+    "path": "04-sliders-and-pickers/048-stepper-down.wav",
+    "use": "Quantity decrements"
+  },
+  {
+    "name": "Picker scroll tick",
+    "category": "Sliders and pickers",
+    "code": "049",
+    "ms": 18,
+    "path": "04-sliders-and-pickers/049-picker-scroll-tick.wav",
+    "use": "Date and time wheels"
+  },
+  {
+    "name": "Date select",
+    "category": "Sliders and pickers",
+    "code": "050",
+    "ms": 130,
+    "path": "04-sliders-and-pickers/050-date-select.wav",
+    "use": "Calendar pickers"
+  },
+  {
+    "name": "Time select",
+    "category": "Sliders and pickers",
+    "code": "051",
+    "ms": 120,
+    "path": "04-sliders-and-pickers/051-time-select.wav",
+    "use": "Time pickers"
+  },
+  {
+    "name": "Color pick",
+    "category": "Sliders and pickers",
+    "code": "052",
+    "ms": 76,
+    "path": "04-sliders-and-pickers/052-color-pick.wav",
+    "use": "Design tools"
+  },
+  {
+    "name": "Volume change",
+    "category": "Sliders and pickers",
+    "code": "053",
+    "ms": 157,
+    "path": "04-sliders-and-pickers/053-volume-change.wav",
+    "use": "Media controls"
+  },
+  {
+    "name": "Tab switch",
+    "category": "Navigation and transitions",
+    "code": "054",
+    "ms": 53,
+    "path": "05-navigation-and-transitions/054-tab-switch.wav",
+    "use": "Tab bars"
+  },
+  {
+    "name": "Page transition",
+    "category": "Navigation and transitions",
+    "code": "055",
+    "ms": 243,
+    "path": "05-navigation-and-transitions/055-page-transition.wav",
+    "use": "Route changes"
+  },
+  {
+    "name": "Page turn",
+    "category": "Navigation and transitions",
+    "code": "056",
+    "ms": 188,
+    "path": "05-navigation-and-transitions/056-page-turn.wav",
+    "use": "Readers, books, docs"
+  },
+  {
+    "name": "Back",
+    "category": "Navigation and transitions",
+    "code": "057",
+    "ms": 113,
+    "path": "05-navigation-and-transitions/057-back.wav",
+    "use": "Back navigation"
+  },
+  {
+    "name": "Forward",
+    "category": "Navigation and transitions",
+    "code": "058",
+    "ms": 110,
+    "path": "05-navigation-and-transitions/058-forward.wav",
+    "use": "Forward navigation"
+  },
+  {
+    "name": "Menu open",
+    "category": "Navigation and transitions",
+    "code": "059",
+    "ms": 104,
+    "path": "05-navigation-and-transitions/059-menu-open.wav",
+    "use": "Hamburger menus"
+  },
+  {
+    "name": "Menu close",
+    "category": "Navigation and transitions",
+    "code": "060",
+    "ms": 91,
+    "path": "05-navigation-and-transitions/060-menu-close.wav",
+    "use": "Hamburger menus"
+  },
+  {
+    "name": "Sidebar open",
+    "category": "Navigation and transitions",
+    "code": "061",
+    "ms": 184,
+    "path": "05-navigation-and-transitions/061-sidebar-open.wav",
+    "use": "App side panels"
+  },
+  {
+    "name": "Sidebar close",
+    "category": "Navigation and transitions",
+    "code": "062",
+    "ms": 156,
+    "path": "05-navigation-and-transitions/062-sidebar-close.wav",
+    "use": "App side panels"
+  },
+  {
+    "name": "Drawer open",
+    "category": "Navigation and transitions",
+    "code": "063",
+    "ms": 142,
+    "path": "05-navigation-and-transitions/063-drawer-open.wav",
+    "use": "Mobile drawers"
+  },
+  {
+    "name": "Drawer close",
+    "category": "Navigation and transitions",
+    "code": "064",
+    "ms": 128,
+    "path": "05-navigation-and-transitions/064-drawer-close.wav",
+    "use": "Mobile drawers"
+  },
+  {
+    "name": "Bottom sheet up",
+    "category": "Navigation and transitions",
+    "code": "065",
+    "ms": 225,
+    "path": "05-navigation-and-transitions/065-bottom-sheet-up.wav",
+    "use": "Mobile sheets"
+  },
+  {
+    "name": "Bottom sheet down",
+    "category": "Navigation and transitions",
+    "code": "066",
+    "ms": 220,
+    "path": "05-navigation-and-transitions/066-bottom-sheet-down.wav",
+    "use": "Mobile sheets"
+  },
+  {
+    "name": "Swipe left",
+    "category": "Navigation and transitions",
+    "code": "067",
+    "ms": 129,
+    "path": "05-navigation-and-transitions/067-swipe-left.wav",
+    "use": "Cards, dismiss gestures"
+  },
+  {
+    "name": "Swipe right",
+    "category": "Navigation and transitions",
+    "code": "068",
+    "ms": 126,
+    "path": "05-navigation-and-transitions/068-swipe-right.wav",
+    "use": "Cards, accept gestures"
+  },
+  {
+    "name": "Whoosh up",
+    "category": "Navigation and transitions",
+    "code": "069",
+    "ms": 288,
+    "path": "05-navigation-and-transitions/069-whoosh-up.wav",
+    "use": "Upward transitions"
+  },
+  {
+    "name": "Whoosh down",
+    "category": "Navigation and transitions",
+    "code": "070",
+    "ms": 275,
+    "path": "05-navigation-and-transitions/070-whoosh-down.wav",
+    "use": "Downward transitions"
+  },
+  {
+    "name": "Scroll to top",
+    "category": "Navigation and transitions",
+    "code": "071",
+    "ms": 202,
+    "path": "05-navigation-and-transitions/071-scroll-to-top.wav",
+    "use": "Back-to-top buttons"
+  },
+  {
+    "name": "Scroll end bounce",
+    "category": "Navigation and transitions",
+    "code": "072",
+    "ms": 191,
+    "path": "05-navigation-and-transitions/072-scroll-end-bounce.wav",
+    "use": "Hitting list end"
+  },
+  {
+    "name": "Carousel next",
+    "category": "Navigation and transitions",
+    "code": "073",
+    "ms": 124,
+    "path": "05-navigation-and-transitions/073-carousel-next.wav",
+    "use": "Sliders and galleries"
+  },
+  {
+    "name": "Carousel previous",
+    "category": "Navigation and transitions",
+    "code": "074",
+    "ms": 126,
+    "path": "05-navigation-and-transitions/074-carousel-previous.wav",
+    "use": "Sliders and galleries"
+  },
+  {
+    "name": "Pagination",
+    "category": "Navigation and transitions",
+    "code": "075",
+    "ms": 71,
+    "path": "05-navigation-and-transitions/075-pagination.wav",
+    "use": "Page-number changes"
+  },
+  {
+    "name": "Modal open",
+    "category": "Modals and overlays",
+    "code": "076",
+    "ms": 151,
+    "path": "06-modals-and-overlays/076-modal-open.wav",
+    "use": "Dialogs and popups"
+  },
+  {
+    "name": "Modal close",
+    "category": "Modals and overlays",
+    "code": "077",
+    "ms": 154,
+    "path": "06-modals-and-overlays/077-modal-close.wav",
+    "use": "Dismissing dialogs"
+  },
+  {
+    "name": "Popover open",
+    "category": "Modals and overlays",
+    "code": "078",
+    "ms": 69,
+    "path": "06-modals-and-overlays/078-popover-open.wav",
+    "use": "Contextual menus"
+  },
+  {
+    "name": "Tooltip show",
+    "category": "Modals and overlays",
+    "code": "079",
+    "ms": 51,
+    "path": "06-modals-and-overlays/079-tooltip-show.wav",
+    "use": "Rich tooltips (use sparingly)"
+  },
+  {
+    "name": "Toast in",
+    "category": "Modals and overlays",
+    "code": "080",
+    "ms": 97,
+    "path": "06-modals-and-overlays/080-toast-in.wav",
+    "use": "Snackbar appears"
+  },
+  {
+    "name": "Toast out",
+    "category": "Modals and overlays",
+    "code": "081",
+    "ms": 86,
+    "path": "06-modals-and-overlays/081-toast-out.wav",
+    "use": "Snackbar dismissed"
+  },
+  {
+    "name": "Dialog confirm",
+    "category": "Modals and overlays",
+    "code": "082",
+    "ms": 176,
+    "path": "06-modals-and-overlays/082-dialog-confirm.wav",
+    "use": "Confirm button in dialogs"
+  },
+  {
+    "name": "Dialog cancel",
+    "category": "Modals and overlays",
+    "code": "083",
+    "ms": 127,
+    "path": "06-modals-and-overlays/083-dialog-cancel.wav",
+    "use": "Cancel button in dialogs"
+  },
+  {
+    "name": "Banner slide in",
+    "category": "Modals and overlays",
+    "code": "084",
+    "ms": 206,
+    "path": "06-modals-and-overlays/084-banner-slide-in.wav",
+    "use": "Top announcements"
+  },
+  {
+    "name": "Lightbox open",
+    "category": "Modals and overlays",
+    "code": "085",
+    "ms": 315,
+    "path": "06-modals-and-overlays/085-lightbox-open.wav",
+    "use": "Image viewers"
+  },
+  {
+    "name": "Lightbox close",
+    "category": "Modals and overlays",
+    "code": "086",
+    "ms": 270,
+    "path": "06-modals-and-overlays/086-lightbox-close.wav",
+    "use": "Image viewers"
+  },
+  {
+    "name": "Chime",
+    "category": "Notifications and alerts",
+    "code": "087",
+    "ms": 498,
+    "path": "07-notifications-and-alerts/087-chime.wav",
+    "use": "General notifications"
+  },
+  {
+    "name": "Ding",
+    "category": "Notifications and alerts",
+    "code": "088",
+    "ms": 353,
+    "path": "07-notifications-and-alerts/088-ding.wav",
+    "use": "Quick alerts"
+  },
+  {
+    "name": "Bell",
+    "category": "Notifications and alerts",
+    "code": "089",
+    "ms": 594,
+    "path": "07-notifications-and-alerts/089-bell.wav",
+    "use": "Important notifications"
+  },
+  {
+    "name": "Message in",
+    "category": "Notifications and alerts",
+    "code": "090",
+    "ms": 213,
+    "path": "07-notifications-and-alerts/090-message-in.wav",
+    "use": "Incoming chat"
+  },
+  {
+    "name": "Message sent",
+    "category": "Notifications and alerts",
+    "code": "091",
+    "ms": 126,
+    "path": "07-notifications-and-alerts/091-message-sent.wav",
+    "use": "Outgoing chat"
+  },
+  {
+    "name": "Mention",
+    "category": "Notifications and alerts",
+    "code": "092",
+    "ms": 380,
+    "path": "07-notifications-and-alerts/092-mention.wav",
+    "use": "Mentions in chat"
+  },
+  {
+    "name": "Reminder",
+    "category": "Notifications and alerts",
+    "code": "093",
+    "ms": 462,
+    "path": "07-notifications-and-alerts/093-reminder.wav",
+    "use": "Tasks and events"
+  },
+  {
+    "name": "Alert",
+    "category": "Notifications and alerts",
+    "code": "094",
+    "ms": 323,
+    "path": "07-notifications-and-alerts/094-alert.wav",
+    "use": "Urgent system alerts"
+  },
+  {
+    "name": "Soft notification",
+    "category": "Notifications and alerts",
+    "code": "095",
+    "ms": 356,
+    "path": "07-notifications-and-alerts/095-soft-notification.wav",
+    "use": "Low-priority updates"
+  },
+  {
+    "name": "Priority notification",
+    "category": "Notifications and alerts",
+    "code": "096",
+    "ms": 430,
+    "path": "07-notifications-and-alerts/096-priority-notification.wav",
+    "use": "High-importance pings"
+  },
+  {
+    "name": "Badge pop",
+    "category": "Notifications and alerts",
+    "code": "097",
+    "ms": 61,
+    "path": "07-notifications-and-alerts/097-badge-pop.wav",
+    "use": "Notification badge appears"
+  },
+  {
+    "name": "Badge increment",
+    "category": "Notifications and alerts",
+    "code": "098",
+    "ms": 47,
+    "path": "07-notifications-and-alerts/098-badge-increment.wav",
+    "use": "Count goes up"
+  },
+  {
+    "name": "Email received",
+    "category": "Notifications and alerts",
+    "code": "099",
+    "ms": 458,
+    "path": "07-notifications-and-alerts/099-email-received.wav",
+    "use": "Mail apps"
+  },
+  {
+    "name": "Email sent",
+    "category": "Notifications and alerts",
+    "code": "100",
+    "ms": 210,
+    "path": "07-notifications-and-alerts/100-email-sent.wav",
+    "use": "Mail apps"
+  },
+  {
+    "name": "Calendar event",
+    "category": "Notifications and alerts",
+    "code": "101",
+    "ms": 552,
+    "path": "07-notifications-and-alerts/101-calendar-event.wav",
+    "use": "Meeting starts"
+  },
+  {
+    "name": "Timer done",
+    "category": "Notifications and alerts",
+    "code": "102",
+    "ms": 493,
+    "path": "07-notifications-and-alerts/102-timer-done.wav",
+    "use": "Timers and countdowns"
+  },
+  {
+    "name": "Alarm",
+    "category": "Notifications and alerts",
+    "code": "103",
+    "ms": 670,
+    "path": "07-notifications-and-alerts/103-alarm.wav",
+    "use": "Clock apps"
+  },
+  {
+    "name": "Announcement",
+    "category": "Notifications and alerts",
+    "code": "104",
+    "ms": 757,
+    "path": "07-notifications-and-alerts/104-announcement.wav",
+    "use": "System-wide notices"
+  },
+  {
+    "name": "Success",
+    "category": "Success, error and status",
+    "code": "105",
+    "ms": 373,
+    "path": "08-success-error-and-status/105-success.wav",
+    "use": "Completed actions"
+  },
+  {
+    "name": "Success double",
+    "category": "Success, error and status",
+    "code": "106",
+    "ms": 287,
+    "path": "08-success-error-and-status/106-success-double.wav",
+    "use": "Quick confirmations"
+  },
+  {
+    "name": "Complete",
+    "category": "Success, error and status",
+    "code": "107",
+    "ms": 656,
+    "path": "08-success-error-and-status/107-complete.wav",
+    "use": "Tasks and onboarding steps"
+  },
+  {
+    "name": "Success subtle",
+    "category": "Success, error and status",
+    "code": "108",
+    "ms": 92,
+    "path": "08-success-error-and-status/108-success-subtle.wav",
+    "use": "Frequent saves"
+  },
+  {
+    "name": "Celebration",
+    "category": "Success, error and status",
+    "code": "109",
+    "ms": 551,
+    "path": "08-success-error-and-status/109-celebration.wav",
+    "use": "Milestones, big wins"
+  },
+  {
+    "name": "Saved",
+    "category": "Success, error and status",
+    "code": "110",
+    "ms": 195,
+    "path": "08-success-error-and-status/110-saved.wav",
+    "use": "Document saved"
+  },
+  {
+    "name": "Sync done",
+    "category": "Success, error and status",
+    "code": "111",
+    "ms": 232,
+    "path": "08-success-error-and-status/111-sync-done.wav",
+    "use": "Cloud sync"
+  },
+  {
+    "name": "Verified",
+    "category": "Success, error and status",
+    "code": "112",
+    "ms": 296,
+    "path": "08-success-error-and-status/112-verified.wav",
+    "use": "Account or identity checks"
+  },
+  {
+    "name": "Payment success",
+    "category": "Success, error and status",
+    "code": "113",
+    "ms": 439,
+    "path": "08-success-error-and-status/113-payment-success.wav",
+    "use": "Checkout complete"
+  },
+  {
+    "name": "Error",
+    "category": "Success, error and status",
+    "code": "114",
+    "ms": 206,
+    "path": "08-success-error-and-status/114-error.wav",
+    "use": "Failed actions"
+  },
+  {
+    "name": "Error buzz",
+    "category": "Success, error and status",
+    "code": "115",
+    "ms": 194,
+    "path": "08-success-error-and-status/115-error-buzz.wav",
+    "use": "Hard errors"
+  },
+  {
+    "name": "Denied",
+    "category": "Success, error and status",
+    "code": "116",
+    "ms": 217,
+    "path": "08-success-error-and-status/116-denied.wav",
+    "use": "Permission refused"
+  },
+  {
+    "name": "Warning",
+    "category": "Success, error and status",
+    "code": "117",
+    "ms": 297,
+    "path": "08-success-error-and-status/117-warning.wav",
+    "use": "Caution states"
+  },
+  {
+    "name": "Info",
+    "category": "Success, error and status",
+    "code": "118",
+    "ms": 211,
+    "path": "08-success-error-and-status/118-info.wav",
+    "use": "Neutral notices"
+  },
+  {
+    "name": "Critical error",
+    "category": "Success, error and status",
+    "code": "119",
+    "ms": 348,
+    "path": "08-success-error-and-status/119-critical-error.wav",
+    "use": "Data loss, crashes"
+  },
+  {
+    "name": "Connection lost",
+    "category": "Success, error and status",
+    "code": "120",
+    "ms": 454,
+    "path": "08-success-error-and-status/120-connection-lost.wav",
+    "use": "Offline"
+  },
+  {
+    "name": "Connection restored",
+    "category": "Success, error and status",
+    "code": "121",
+    "ms": 420,
+    "path": "08-success-error-and-status/121-connection-restored.wav",
+    "use": "Back online"
+  },
+  {
+    "name": "Access granted",
+    "category": "Success, error and status",
+    "code": "122",
+    "ms": 299,
+    "path": "08-success-error-and-status/122-access-granted.wav",
+    "use": "Permissions approved"
+  },
+  {
+    "name": "Session expired",
+    "category": "Success, error and status",
+    "code": "123",
+    "ms": 555,
+    "path": "08-success-error-and-status/123-session-expired.wav",
+    "use": "Auto logout"
+  },
+  {
+    "name": "Drag start",
+    "category": "Actions and file handling",
+    "code": "124",
+    "ms": 101,
+    "path": "09-actions-and-file-handling/124-drag-start.wav",
+    "use": "Picking up items"
+  },
+  {
+    "name": "Drop",
+    "category": "Actions and file handling",
+    "code": "125",
+    "ms": 114,
+    "path": "09-actions-and-file-handling/125-drop.wav",
+    "use": "Placing items"
+  },
+  {
+    "name": "Snap to grid",
+    "category": "Actions and file handling",
+    "code": "126",
+    "ms": 44,
+    "path": "09-actions-and-file-handling/126-snap-to-grid.wav",
+    "use": "Layout and design tools"
+  },
+  {
+    "name": "Copy",
+    "category": "Actions and file handling",
+    "code": "127",
+    "ms": 103,
+    "path": "09-actions-and-file-handling/127-copy.wav",
+    "use": "Clipboard copy"
+  },
+  {
+    "name": "Paste",
+    "category": "Actions and file handling",
+    "code": "128",
+    "ms": 90,
+    "path": "09-actions-and-file-handling/128-paste.wav",
+    "use": "Clipboard paste"
+  },
+  {
+    "name": "Cut",
+    "category": "Actions and file handling",
+    "code": "129",
+    "ms": 65,
+    "path": "09-actions-and-file-handling/129-cut.wav",
+    "use": "Clipboard cut"
+  },
+  {
+    "name": "Undo",
+    "category": "Actions and file handling",
+    "code": "130",
+    "ms": 155,
+    "path": "09-actions-and-file-handling/130-undo.wav",
+    "use": "Reverting actions"
+  },
+  {
+    "name": "Redo",
+    "category": "Actions and file handling",
+    "code": "131",
+    "ms": 146,
+    "path": "09-actions-and-file-handling/131-redo.wav",
+    "use": "Reapplying actions"
+  },
+  {
+    "name": "Delete",
+    "category": "Actions and file handling",
+    "code": "132",
+    "ms": 70,
+    "path": "09-actions-and-file-handling/132-delete.wav",
+    "use": "Removing items"
+  },
+  {
+    "name": "Trash empty",
+    "category": "Actions and file handling",
+    "code": "133",
+    "ms": 170,
+    "path": "09-actions-and-file-handling/133-trash-empty.wav",
+    "use": "Emptying the trash"
+  },
+  {
+    "name": "Restore",
+    "category": "Actions and file handling",
+    "code": "134",
+    "ms": 165,
+    "path": "09-actions-and-file-handling/134-restore.wav",
+    "use": "Recovering deleted items"
+  },
+  {
+    "name": "Archive",
+    "category": "Actions and file handling",
+    "code": "135",
+    "ms": 106,
+    "path": "09-actions-and-file-handling/135-archive.wav",
+    "use": "Archiving items"
+  },
+  {
+    "name": "Move",
+    "category": "Actions and file handling",
+    "code": "136",
+    "ms": 128,
+    "path": "09-actions-and-file-handling/136-move.wav",
+    "use": "Moving between folders"
+  },
+  {
+    "name": "Duplicate",
+    "category": "Actions and file handling",
+    "code": "137",
+    "ms": 116,
+    "path": "09-actions-and-file-handling/137-duplicate.wav",
+    "use": "Copying items"
+  },
+  {
+    "name": "Rename",
+    "category": "Actions and file handling",
+    "code": "138",
+    "ms": 68,
+    "path": "09-actions-and-file-handling/138-rename.wav",
+    "use": "Renaming files"
+  },
+  {
+    "name": "Share",
+    "category": "Actions and file handling",
+    "code": "139",
+    "ms": 169,
+    "path": "09-actions-and-file-handling/139-share.wav",
+    "use": "Share sheet"
+  },
+  {
+    "name": "Send",
+    "category": "Actions and file handling",
+    "code": "140",
+    "ms": 102,
+    "path": "09-actions-and-file-handling/140-send.wav",
+    "use": "Sending content"
+  },
+  {
+    "name": "Upload",
+    "category": "Actions and file handling",
+    "code": "141",
+    "ms": 206,
+    "path": "09-actions-and-file-handling/141-upload.wav",
+    "use": "File uploads"
+  },
+  {
+    "name": "Download",
+    "category": "Actions and file handling",
+    "code": "142",
+    "ms": 200,
+    "path": "09-actions-and-file-handling/142-download.wav",
+    "use": "File downloads"
+  },
+  {
+    "name": "Attach file",
+    "category": "Actions and file handling",
+    "code": "143",
+    "ms": 79,
+    "path": "09-actions-and-file-handling/143-attach-file.wav",
+    "use": "Adding attachments"
+  },
+  {
+    "name": "Print",
+    "category": "Actions and file handling",
+    "code": "144",
+    "ms": 302,
+    "path": "09-actions-and-file-handling/144-print.wav",
+    "use": "Print actions"
+  },
+  {
+    "name": "Search",
+    "category": "Actions and file handling",
+    "code": "145",
+    "ms": 138,
+    "path": "09-actions-and-file-handling/145-search.wav",
+    "use": "Starting a search"
+  },
+  {
+    "name": "Refresh",
+    "category": "Actions and file handling",
+    "code": "146",
+    "ms": 229,
+    "path": "09-actions-and-file-handling/146-refresh.wav",
+    "use": "Reload buttons"
+  },
+  {
+    "name": "Pin",
+    "category": "Actions and file handling",
+    "code": "147",
+    "ms": 77,
+    "path": "09-actions-and-file-handling/147-pin.wav",
+    "use": "Pinning items"
+  },
+  {
+    "name": "Bookmark",
+    "category": "Actions and file handling",
+    "code": "148",
+    "ms": 69,
+    "path": "09-actions-and-file-handling/148-bookmark.wav",
+    "use": "Saving for later"
+  },
+  {
+    "name": "Zoom in",
+    "category": "Actions and file handling",
+    "code": "149",
+    "ms": 128,
+    "path": "09-actions-and-file-handling/149-zoom-in.wav",
+    "use": "Maps, images"
+  },
+  {
+    "name": "Zoom out",
+    "category": "Actions and file handling",
+    "code": "150",
+    "ms": 128,
+    "path": "09-actions-and-file-handling/150-zoom-out.wav",
+    "use": "Maps, images"
+  },
+  {
+    "name": "Expand",
+    "category": "Actions and file handling",
+    "code": "151",
+    "ms": 115,
+    "path": "09-actions-and-file-handling/151-expand.wav",
+    "use": "Accordions, panels"
+  },
+  {
+    "name": "Collapse",
+    "category": "Actions and file handling",
+    "code": "152",
+    "ms": 108,
+    "path": "09-actions-and-file-handling/152-collapse.wav",
+    "use": "Accordions, panels"
+  },
+  {
+    "name": "Loading start",
+    "category": "Loading and progress",
+    "code": "153",
+    "ms": 274,
+    "path": "10-loading-and-progress/153-loading-start.wav",
+    "use": "Beginning a process"
+  },
+  {
+    "name": "Loading done",
+    "category": "Loading and progress",
+    "code": "154",
+    "ms": 255,
+    "path": "10-loading-and-progress/154-loading-done.wav",
+    "use": "Process finished"
+  },
+  {
+    "name": "Loading loop",
+    "category": "Loading and progress",
+    "code": "155",
+    "ms": 1200,
+    "path": "10-loading-and-progress/155-loading-loop.wav",
+    "use": "Long waits"
+  },
+  {
+    "name": "Progress tick",
+    "category": "Loading and progress",
+    "code": "156",
+    "ms": 21,
+    "path": "10-loading-and-progress/156-progress-tick.wav",
+    "use": "Step-by-step progress"
+  },
+  {
+    "name": "Progress milestone",
+    "category": "Loading and progress",
+    "code": "157",
+    "ms": 151,
+    "path": "10-loading-and-progress/157-progress-milestone.wav",
+    "use": "Steps at 25, 50 and 75 percent"
+  },
+  {
+    "name": "Progress complete",
+    "category": "Loading and progress",
+    "code": "158",
+    "ms": 439,
+    "path": "10-loading-and-progress/158-progress-complete.wav",
+    "use": "100 percent reached"
+  },
+  {
+    "name": "Pull-to-refresh pull",
+    "category": "Loading and progress",
+    "code": "159",
+    "ms": 222,
+    "path": "10-loading-and-progress/159-pull-to-refresh-pull.wav",
+    "use": "Mobile lists"
+  },
+  {
+    "name": "Pull-to-refresh release",
+    "category": "Loading and progress",
+    "code": "160",
+    "ms": 83,
+    "path": "10-loading-and-progress/160-pull-to-refresh-release.wav",
+    "use": "Mobile lists"
+  },
+  {
+    "name": "Refresh done",
+    "category": "Loading and progress",
+    "code": "161",
+    "ms": 236,
+    "path": "10-loading-and-progress/161-refresh-done.wav",
+    "use": "Content updated"
+  },
+  {
+    "name": "Processing",
+    "category": "Loading and progress",
+    "code": "162",
+    "ms": 497,
+    "path": "10-loading-and-progress/162-processing.wav",
+    "use": "Background work"
+  },
+  {
+    "name": "Install complete",
+    "category": "Loading and progress",
+    "code": "163",
+    "ms": 737,
+    "path": "10-loading-and-progress/163-install-complete.wav",
+    "use": "App or plugin installs"
+  },
+  {
+    "name": "Skeleton shimmer",
+    "category": "Loading and progress",
+    "code": "164",
+    "ms": 447,
+    "path": "10-loading-and-progress/164-skeleton-shimmer.wav",
+    "use": "Loading placeholders"
+  },
+  {
+    "name": "Add to cart",
+    "category": "E-commerce",
+    "code": "165",
+    "ms": 93,
+    "path": "11-e-commerce/165-add-to-cart.wav",
+    "use": "Product pages"
+  },
+  {
+    "name": "Remove from cart",
+    "category": "E-commerce",
+    "code": "166",
+    "ms": 95,
+    "path": "11-e-commerce/166-remove-from-cart.wav",
+    "use": "Cart edits"
+  },
+  {
+    "name": "Cart open",
+    "category": "E-commerce",
+    "code": "167",
+    "ms": 149,
+    "path": "11-e-commerce/167-cart-open.wav",
+    "use": "Mini-cart drawer"
+  },
+  {
+    "name": "Checkout start",
+    "category": "E-commerce",
+    "code": "168",
+    "ms": 207,
+    "path": "11-e-commerce/168-checkout-start.wav",
+    "use": "Beginning checkout"
+  },
+  {
+    "name": "Coupon applied",
+    "category": "E-commerce",
+    "code": "169",
+    "ms": 247,
+    "path": "11-e-commerce/169-coupon-applied.wav",
+    "use": "Discount codes"
+  },
+  {
+    "name": "Order placed",
+    "category": "E-commerce",
+    "code": "170",
+    "ms": 708,
+    "path": "11-e-commerce/170-order-placed.wav",
+    "use": "Order confirmation"
+  },
+  {
+    "name": "Card swipe",
+    "category": "E-commerce",
+    "code": "171",
+    "ms": 160,
+    "path": "11-e-commerce/171-card-swipe.wav",
+    "use": "Payment entry"
+  },
+  {
+    "name": "Payment failed",
+    "category": "E-commerce",
+    "code": "172",
+    "ms": 266,
+    "path": "11-e-commerce/172-payment-failed.wav",
+    "use": "Declined cards"
+  },
+  {
+    "name": "Price drop",
+    "category": "E-commerce",
+    "code": "173",
+    "ms": 132,
+    "path": "11-e-commerce/173-price-drop.wav",
+    "use": "Deal alerts"
+  },
+  {
+    "name": "Wishlist add",
+    "category": "E-commerce",
+    "code": "174",
+    "ms": 165,
+    "path": "11-e-commerce/174-wishlist-add.wav",
+    "use": "Saving items"
+  },
+  {
+    "name": "Cash register",
+    "category": "E-commerce",
+    "code": "175",
+    "ms": 394,
+    "path": "11-e-commerce/175-cash-register.wav",
+    "use": "Sales, retail themes"
+  },
+  {
+    "name": "Delivery update",
+    "category": "E-commerce",
+    "code": "176",
+    "ms": 424,
+    "path": "11-e-commerce/176-delivery-update.wav",
+    "use": "Order tracking"
+  },
+  {
+    "name": "Review submit",
+    "category": "E-commerce",
+    "code": "177",
+    "ms": 271,
+    "path": "11-e-commerce/177-review-submit.wav",
+    "use": "Rating products"
+  },
+  {
+    "name": "Gift unwrap",
+    "category": "E-commerce",
+    "code": "178",
+    "ms": 358,
+    "path": "11-e-commerce/178-gift-unwrap.wav",
+    "use": "Gift or reward reveals"
+  },
+  {
+    "name": "Typing indicator",
+    "category": "Messaging and social",
+    "code": "179",
+    "ms": 343,
+    "path": "12-messaging-and-social/179-typing-indicator.wav",
+    "use": "Someone is typing"
+  },
+  {
+    "name": "Reaction add",
+    "category": "Messaging and social",
+    "code": "180",
+    "ms": 123,
+    "path": "12-messaging-and-social/180-reaction-add.wav",
+    "use": "Emoji reactions"
+  },
+  {
+    "name": "Emoji send",
+    "category": "Messaging and social",
+    "code": "181",
+    "ms": 170,
+    "path": "12-messaging-and-social/181-emoji-send.wav",
+    "use": "Sending emoji"
+  },
+  {
+    "name": "Incoming call",
+    "category": "Messaging and social",
+    "code": "182",
+    "ms": 1254,
+    "path": "12-messaging-and-social/182-incoming-call.wav",
+    "use": "Ringing"
+  },
+  {
+    "name": "Outgoing call",
+    "category": "Messaging and social",
+    "code": "183",
+    "ms": 933,
+    "path": "12-messaging-and-social/183-outgoing-call.wav",
+    "use": "Dialing"
+  },
+  {
+    "name": "Call connected",
+    "category": "Messaging and social",
+    "code": "184",
+    "ms": 286,
+    "path": "12-messaging-and-social/184-call-connected.wav",
+    "use": "Call begins"
+  },
+  {
+    "name": "Call ended",
+    "category": "Messaging and social",
+    "code": "185",
+    "ms": 272,
+    "path": "12-messaging-and-social/185-call-ended.wav",
+    "use": "Call hangs up"
+  },
+  {
+    "name": "Mute",
+    "category": "Messaging and social",
+    "code": "186",
+    "ms": 58,
+    "path": "12-messaging-and-social/186-mute.wav",
+    "use": "Mic off"
+  },
+  {
+    "name": "Unmute",
+    "category": "Messaging and social",
+    "code": "187",
+    "ms": 59,
+    "path": "12-messaging-and-social/187-unmute.wav",
+    "use": "Mic on"
+  },
+  {
+    "name": "Camera on",
+    "category": "Messaging and social",
+    "code": "188",
+    "ms": 90,
+    "path": "12-messaging-and-social/188-camera-on.wav",
+    "use": "Video enabled"
+  },
+  {
+    "name": "Camera off",
+    "category": "Messaging and social",
+    "code": "189",
+    "ms": 97,
+    "path": "12-messaging-and-social/189-camera-off.wav",
+    "use": "Video disabled"
+  },
+  {
+    "name": "Voice message start",
+    "category": "Messaging and social",
+    "code": "190",
+    "ms": 153,
+    "path": "12-messaging-and-social/190-voice-message-start.wav",
+    "use": "Recording begins"
+  },
+  {
+    "name": "Voice message send",
+    "category": "Messaging and social",
+    "code": "191",
+    "ms": 150,
+    "path": "12-messaging-and-social/191-voice-message-send.wav",
+    "use": "Recording sent"
+  },
+  {
+    "name": "Follow",
+    "category": "Messaging and social",
+    "code": "192",
+    "ms": 309,
+    "path": "12-messaging-and-social/192-follow.wav",
+    "use": "Following someone"
+  },
+  {
+    "name": "New comment",
+    "category": "Messaging and social",
+    "code": "193",
+    "ms": 189,
+    "path": "12-messaging-and-social/193-new-comment.wav",
+    "use": "Comment received"
+  },
+  {
+    "name": "New follower",
+    "category": "Messaging and social",
+    "code": "194",
+    "ms": 406,
+    "path": "12-messaging-and-social/194-new-follower.wav",
+    "use": "Follower alert"
+  },
+  {
+    "name": "Coin",
+    "category": "Games and rewards",
+    "code": "195",
+    "ms": 275,
+    "path": "13-games-and-rewards/195-coin.wav",
+    "use": "Currency pickups"
+  },
+  {
+    "name": "Level up",
+    "category": "Games and rewards",
+    "code": "196",
+    "ms": 457,
+    "path": "13-games-and-rewards/196-level-up.wav",
+    "use": "Progression"
+  },
+  {
+    "name": "Chest open",
+    "category": "Games and rewards",
+    "code": "197",
+    "ms": 497,
+    "path": "13-games-and-rewards/197-chest-open.wav",
+    "use": "Loot and rewards"
+  },
+  {
+    "name": "XP gain",
+    "category": "Games and rewards",
+    "code": "198",
+    "ms": 98,
+    "path": "13-games-and-rewards/198-xp-gain.wav",
+    "use": "Experience points"
+  },
+  {
+    "name": "Achievement unlock",
+    "category": "Games and rewards",
+    "code": "199",
+    "ms": 738,
+    "path": "13-games-and-rewards/199-achievement-unlock.wav",
+    "use": "Badges and trophies"
+  },
+  {
+    "name": "Star collect",
+    "category": "Games and rewards",
+    "code": "200",
+    "ms": 215,
+    "path": "13-games-and-rewards/200-star-collect.wav",
+    "use": "Collectibles"
+  },
+  {
+    "name": "Power-up",
+    "category": "Games and rewards",
+    "code": "201",
+    "ms": 241,
+    "path": "13-games-and-rewards/201-power-up.wav",
+    "use": "Boosts"
+  },
+  {
+    "name": "Combo",
+    "category": "Games and rewards",
+    "code": "202",
+    "ms": 198,
+    "path": "13-games-and-rewards/202-combo.wav",
+    "use": "Chained actions"
+  },
+  {
+    "name": "Streak",
+    "category": "Games and rewards",
+    "code": "203",
+    "ms": 266,
+    "path": "13-games-and-rewards/203-streak.wav",
+    "use": "Daily streaks"
+  },
+  {
+    "name": "Score tick",
+    "category": "Games and rewards",
+    "code": "204",
+    "ms": 25,
+    "path": "13-games-and-rewards/204-score-tick.wav",
+    "use": "Score counting"
+  },
+  {
+    "name": "Life lost",
+    "category": "Games and rewards",
+    "code": "205",
+    "ms": 203,
+    "path": "13-games-and-rewards/205-life-lost.wav",
+    "use": "Failure states"
+  },
+  {
+    "name": "Game over",
+    "category": "Games and rewards",
+    "code": "206",
+    "ms": 866,
+    "path": "13-games-and-rewards/206-game-over.wav",
+    "use": "End of play"
+  },
+  {
+    "name": "Victory",
+    "category": "Games and rewards",
+    "code": "207",
+    "ms": 871,
+    "path": "13-games-and-rewards/207-victory.wav",
+    "use": "Winning"
+  },
+  {
+    "name": "Countdown beep",
+    "category": "Games and rewards",
+    "code": "208",
+    "ms": 174,
+    "path": "13-games-and-rewards/208-countdown-beep.wav",
+    "use": "Three-two-one timers"
+  },
+  {
+    "name": "Go / start",
+    "category": "Games and rewards",
+    "code": "209",
+    "ms": 256,
+    "path": "13-games-and-rewards/209-go-start.wav",
+    "use": "Round begins"
+  },
+  {
+    "name": "Menu select",
+    "category": "Games and rewards",
+    "code": "210",
+    "ms": 101,
+    "path": "13-games-and-rewards/210-menu-select.wav",
+    "use": "Game menus"
+  },
+  {
+    "name": "Menu back",
+    "category": "Games and rewards",
+    "code": "211",
+    "ms": 110,
+    "path": "13-games-and-rewards/211-menu-back.wav",
+    "use": "Game menus"
+  },
+  {
+    "name": "Item equip",
+    "category": "Games and rewards",
+    "code": "212",
+    "ms": 150,
+    "path": "13-games-and-rewards/212-item-equip.wav",
+    "use": "Inventory"
+  },
+  {
+    "name": "Item pickup",
+    "category": "Games and rewards",
+    "code": "213",
+    "ms": 136,
+    "path": "13-games-and-rewards/213-item-pickup.wav",
+    "use": "Inventory"
+  },
+  {
+    "name": "Lock",
+    "category": "System and device feel",
+    "code": "214",
+    "ms": 117,
+    "path": "14-system-and-device-feel/214-lock.wav",
+    "use": "Locking a screen or item"
+  },
+  {
+    "name": "Unlock",
+    "category": "System and device feel",
+    "code": "215",
+    "ms": 110,
+    "path": "14-system-and-device-feel/215-unlock.wav",
+    "use": "Unlocking"
+  },
+  {
+    "name": "Biometric success",
+    "category": "System and device feel",
+    "code": "216",
+    "ms": 251,
+    "path": "14-system-and-device-feel/216-biometric-success.wav",
+    "use": "Face or fingerprint pass"
+  },
+  {
+    "name": "Biometric fail",
+    "category": "System and device feel",
+    "code": "217",
+    "ms": 161,
+    "path": "14-system-and-device-feel/217-biometric-fail.wav",
+    "use": "Face or fingerprint fail"
+  },
+  {
+    "name": "Power on",
+    "category": "System and device feel",
+    "code": "218",
+    "ms": 587,
+    "path": "14-system-and-device-feel/218-power-on.wav",
+    "use": "Starting up"
+  },
+  {
+    "name": "Power off",
+    "category": "System and device feel",
+    "code": "219",
+    "ms": 520,
+    "path": "14-system-and-device-feel/219-power-off.wav",
+    "use": "Shutting down"
+  },
+  {
+    "name": "Boot",
+    "category": "System and device feel",
+    "code": "220",
+    "ms": 1063,
+    "path": "14-system-and-device-feel/220-boot.wav",
+    "use": "App or splash launch"
+  },
+  {
+    "name": "Screenshot",
+    "category": "System and device feel",
+    "code": "221",
+    "ms": 75,
+    "path": "14-system-and-device-feel/221-screenshot.wav",
+    "use": "Capturing the screen"
+  },
+  {
+    "name": "Camera shutter",
+    "category": "System and device feel",
+    "code": "222",
+    "ms": 152,
+    "path": "14-system-and-device-feel/222-camera-shutter.wav",
+    "use": "Photos"
+  },
+  {
+    "name": "Camera focus",
+    "category": "System and device feel",
+    "code": "223",
+    "ms": 177,
+    "path": "14-system-and-device-feel/223-camera-focus.wav",
+    "use": "Camera apps"
+  },
+  {
+    "name": "Record start",
+    "category": "System and device feel",
+    "code": "224",
+    "ms": 147,
+    "path": "14-system-and-device-feel/224-record-start.wav",
+    "use": "Recording begins"
+  },
+  {
+    "name": "Record stop",
+    "category": "System and device feel",
+    "code": "225",
+    "ms": 149,
+    "path": "14-system-and-device-feel/225-record-stop.wav",
+    "use": "Recording ends"
+  },
+  {
+    "name": "Plug in",
+    "category": "System and device feel",
+    "code": "226",
+    "ms": 169,
+    "path": "14-system-and-device-feel/226-plug-in.wav",
+    "use": "Charging or connect"
+  },
+  {
+    "name": "Low battery",
+    "category": "System and device feel",
+    "code": "227",
+    "ms": 330,
+    "path": "14-system-and-device-feel/227-low-battery.wav",
+    "use": "Power warnings"
+  },
+  {
+    "name": "Bluetooth connect",
+    "category": "System and device feel",
+    "code": "228",
+    "ms": 410,
+    "path": "14-system-and-device-feel/228-bluetooth-connect.wav",
+    "use": "Device pairing"
+  },
+  {
+    "name": "Bluetooth disconnect",
+    "category": "System and device feel",
+    "code": "229",
+    "ms": 421,
+    "path": "14-system-and-device-feel/229-bluetooth-disconnect.wav",
+    "use": "Device lost"
+  },
+  {
+    "name": "Sparkle",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "230",
+    "ms": 411,
+    "path": "15-atmospheric-and-sci-fi-ui/230-sparkle.wav",
+    "use": "Magic, new features"
+  },
+  {
+    "name": "Shimmer",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "231",
+    "ms": 658,
+    "path": "15-atmospheric-and-sci-fi-ui/231-shimmer.wav",
+    "use": "Premium reveals"
+  },
+  {
+    "name": "Glitch",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "232",
+    "ms": 203,
+    "path": "15-atmospheric-and-sci-fi-ui/232-glitch.wav",
+    "use": "Errors in techy brands"
+  },
+  {
+    "name": "Scan",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "233",
+    "ms": 293,
+    "path": "15-atmospheric-and-sci-fi-ui/233-scan.wav",
+    "use": "Security and AI scans"
+  },
+  {
+    "name": "Data transfer",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "234",
+    "ms": 318,
+    "path": "15-atmospheric-and-sci-fi-ui/234-data-transfer.wav",
+    "use": "Syncing, networking"
+  },
+  {
+    "name": "Hologram open",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "235",
+    "ms": 358,
+    "path": "15-atmospheric-and-sci-fi-ui/235-hologram-open.wav",
+    "use": "Futuristic panels"
+  },
+  {
+    "name": "Magic reveal",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "236",
+    "ms": 624,
+    "path": "15-atmospheric-and-sci-fi-ui/236-magic-reveal.wav",
+    "use": "Onboarding surprises"
+  },
+  {
+    "name": "Energy charge",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "237",
+    "ms": 504,
+    "path": "15-atmospheric-and-sci-fi-ui/237-energy-charge.wav",
+    "use": "Power-ups, loading"
+  },
+  {
+    "name": "Warp",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "238",
+    "ms": 493,
+    "path": "15-atmospheric-and-sci-fi-ui/238-warp.wav",
+    "use": "Big transitions"
+  },
+  {
+    "name": "Soft transition swell",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "239",
+    "ms": 588,
+    "path": "15-atmospheric-and-sci-fi-ui/239-soft-transition-swell.wav",
+    "use": "Section changes"
+  },
+  {
+    "name": "Focus move",
+    "category": "Accessibility earcons",
+    "code": "240",
+    "ms": 67,
+    "path": "16-accessibility-earcons/240-focus-move.wav",
+    "use": "Keyboard navigation"
+  },
+  {
+    "name": "Focus on error",
+    "category": "Accessibility earcons",
+    "code": "241",
+    "ms": 182,
+    "path": "16-accessibility-earcons/241-focus-on-error.wav",
+    "use": "Jumping to a problem"
+  },
+  {
+    "name": "Boundary reached",
+    "category": "Accessibility earcons",
+    "code": "242",
+    "ms": 147,
+    "path": "16-accessibility-earcons/242-boundary-reached.wav",
+    "use": "End of a list"
+  },
+  {
+    "name": "Selection confirm",
+    "category": "Accessibility earcons",
+    "code": "243",
+    "ms": 186,
+    "path": "16-accessibility-earcons/243-selection-confirm.wav",
+    "use": "Confirming a choice"
+  },
+  {
+    "name": "Item count tick",
+    "category": "Accessibility earcons",
+    "code": "244",
+    "ms": 54,
+    "path": "16-accessibility-earcons/244-item-count-tick.wav",
+    "use": "Counting list items"
+  },
+  {
+    "name": "Navigation landmark",
+    "category": "Accessibility earcons",
+    "code": "245",
+    "ms": 309,
+    "path": "16-accessibility-earcons/245-navigation-landmark.wav",
+    "use": "Entering major sections"
+  },
+  {
+    "name": "Read start",
+    "category": "Accessibility earcons",
+    "code": "246",
+    "ms": 275,
+    "path": "16-accessibility-earcons/246-read-start.wav",
+    "use": "Start of reading"
+  },
+  {
+    "name": "Read end",
+    "category": "Accessibility earcons",
+    "code": "247",
+    "ms": 273,
+    "path": "16-accessibility-earcons/247-read-end.wav",
+    "use": "End of reading"
+  }
+]

@@ -1,0 +1,2472 @@
+[
+  {
+    "name": "Click soft",
+    "category": "Clicks and taps",
+    "code": "001",
+    "ms": 44,
+    "path": "sounds/01-clicks-and-taps/001-click-soft.wav",
+    "use": "Default button and link clicks",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/001-click-soft.wav",
+    "sha256": "c7907e8164470dc8800f9a4c1bb240921691fd273f92e4394233752caf9b8f6f"
+  },
+  {
+    "name": "Click crisp",
+    "category": "Clicks and taps",
+    "code": "002",
+    "ms": 25,
+    "path": "sounds/01-clicks-and-taps/002-click-crisp.wav",
+    "use": "Dashboards, data-heavy UI",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/002-click-crisp.wav",
+    "sha256": "c8da837d7f745fa06c7a0fc97002fb93aa168bdd6ad614d972ae5beca6122792"
+  },
+  {
+    "name": "Click deep",
+    "category": "Clicks and taps",
+    "code": "003",
+    "ms": 82,
+    "path": "sounds/01-clicks-and-taps/003-click-deep.wav",
+    "use": "Premium or heavy buttons",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/003-click-deep.wav",
+    "sha256": "7844b83f9412ddd251fe44ad14e57156e51fbc09e7e62b77efd993852591e81e"
+  },
+  {
+    "name": "Click wooden",
+    "category": "Clicks and taps",
+    "code": "004",
+    "ms": 65,
+    "path": "sounds/01-clicks-and-taps/004-click-wooden.wav",
+    "use": "Warm, organic brands",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/004-click-wooden.wav",
+    "sha256": "0d802abdae88ec1cae9ee4f136a88f5f848398256fa51798a3b32afc5680935a"
+  },
+  {
+    "name": "Tap",
+    "category": "Clicks and taps",
+    "code": "005",
+    "ms": 38,
+    "path": "sounds/01-clicks-and-taps/005-tap.wav",
+    "use": "Mobile touch feedback",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/005-tap.wav",
+    "sha256": "750062475bd2130a746e417d0bc1d34e1c28469b54523078df889f4fe3b10f17"
+  },
+  {
+    "name": "Double tap",
+    "category": "Clicks and taps",
+    "code": "006",
+    "ms": 128,
+    "path": "sounds/01-clicks-and-taps/006-double-tap.wav",
+    "use": "Like or zoom gestures",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/006-double-tap.wav",
+    "sha256": "7da5fe5c1c44f93b1f470085b66be7a8a24090cf1ab6d0e3db845583d8e9f175"
+  },
+  {
+    "name": "Pop",
+    "category": "Clicks and taps",
+    "code": "007",
+    "ms": 96,
+    "path": "sounds/01-clicks-and-taps/007-pop.wav",
+    "use": "Playful buttons, bubbles",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/007-pop.wav",
+    "sha256": "82b470f64ed58b923826bf77301074c6c84fe45ec254593fcf040b4543fd3503"
+  },
+  {
+    "name": "Tick",
+    "category": "Clicks and taps",
+    "code": "008",
+    "ms": 16,
+    "path": "sounds/01-clicks-and-taps/008-tick.wav",
+    "use": "Tiny, frequent interactions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/008-tick.wav",
+    "sha256": "fff7ccdcf9e960b1dff083a71d785d43590df94aaa20a96c46b7dfe1a391af07"
+  },
+  {
+    "name": "Button press",
+    "category": "Clicks and taps",
+    "code": "009",
+    "ms": 51,
+    "path": "sounds/01-clicks-and-taps/009-button-press.wav",
+    "use": "Pointer-down state",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/009-button-press.wav",
+    "sha256": "1cc6b0ba2470a26dfc3d60125e4d1c7b1e37dbcc7b3f2df23729c475423e62b0"
+  },
+  {
+    "name": "Button release",
+    "category": "Clicks and taps",
+    "code": "010",
+    "ms": 35,
+    "path": "sounds/01-clicks-and-taps/010-button-release.wav",
+    "use": "Pointer-up state",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/010-button-release.wav",
+    "sha256": "1a39f1874e9c750c9d8585048a1c70c55c6f9da669024d2643ecde06d6640981"
+  },
+  {
+    "name": "Primary button",
+    "category": "Clicks and taps",
+    "code": "011",
+    "ms": 110,
+    "path": "sounds/01-clicks-and-taps/011-primary-button.wav",
+    "use": "Main call-to-action",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/011-primary-button.wav",
+    "sha256": "1513a4dd351877739be1ed03ed75bb7656b6c91c214f5e15dcc6e2d6a9a5fec2"
+  },
+  {
+    "name": "Secondary button",
+    "category": "Clicks and taps",
+    "code": "012",
+    "ms": 42,
+    "path": "sounds/01-clicks-and-taps/012-secondary-button.wav",
+    "use": "Lower-emphasis actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/012-secondary-button.wav",
+    "sha256": "c49cf65c0b7b9bd082dbfebf26d1669861943c7c8c72f62711488e434de8a8f2"
+  },
+  {
+    "name": "Icon button",
+    "category": "Clicks and taps",
+    "code": "013",
+    "ms": 36,
+    "path": "sounds/01-clicks-and-taps/013-icon-button.wav",
+    "use": "Toolbar and icon taps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/013-icon-button.wav",
+    "sha256": "09ce6125633b33d931d45557ef0a0ca880c90aa2ac83e52bbdbd5ce1ce3a3df2"
+  },
+  {
+    "name": "Long press start",
+    "category": "Clicks and taps",
+    "code": "014",
+    "ms": 127,
+    "path": "sounds/01-clicks-and-taps/014-long-press-start.wav",
+    "use": "Start of a hold gesture",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/014-long-press-start.wav",
+    "sha256": "078f9863262d869e1689f1f384cd7067d52df33a6fe1273cd1ae0596f222bd8a"
+  },
+  {
+    "name": "Long press confirm",
+    "category": "Clicks and taps",
+    "code": "015",
+    "ms": 148,
+    "path": "sounds/01-clicks-and-taps/015-long-press-confirm.wav",
+    "use": "Hold completed",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/015-long-press-confirm.wav",
+    "sha256": "a48c70c56c08a0698d365e4b2c33422185629172eec0e4157889a91e12d16678"
+  },
+  {
+    "name": "Hover",
+    "category": "Clicks and taps",
+    "code": "016",
+    "ms": 43,
+    "path": "sounds/01-clicks-and-taps/016-hover.wav",
+    "use": "Desktop hover (use sparingly)",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/01-clicks-and-taps/016-hover.wav",
+    "sha256": "713d81715b249b0bdaef9b65125dfc84b6ca42e88eefec1d1c0c4d35c7318027"
+  },
+  {
+    "name": "Toggle on",
+    "category": "Toggles and selection",
+    "code": "017",
+    "ms": 66,
+    "path": "sounds/02-toggles-and-selection/017-toggle-on.wav",
+    "use": "Switches and settings",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/017-toggle-on.wav",
+    "sha256": "8b3dc9ac28067f074c56b8777a0242d975117d6fe6d5236da5693024a5cbd89d"
+  },
+  {
+    "name": "Toggle off",
+    "category": "Toggles and selection",
+    "code": "018",
+    "ms": 72,
+    "path": "sounds/02-toggles-and-selection/018-toggle-off.wav",
+    "use": "Switches and settings",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/018-toggle-off.wav",
+    "sha256": "e20025ab236abad5c1b4619bf5e31d6853b1db87a490a3d24c6dc4a5e4e49459"
+  },
+  {
+    "name": "Switch flick",
+    "category": "Toggles and selection",
+    "code": "019",
+    "ms": 67,
+    "path": "sounds/02-toggles-and-selection/019-switch-flick.wav",
+    "use": "Physical-feeling switches",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/019-switch-flick.wav",
+    "sha256": "1e9fe3b788d476bc261184fb832f9d582e2fa9b4e9dd03b04827fb1bc676e85f"
+  },
+  {
+    "name": "Checkbox check",
+    "category": "Toggles and selection",
+    "code": "020",
+    "ms": 48,
+    "path": "sounds/02-toggles-and-selection/020-checkbox-check.wav",
+    "use": "Forms, to-do lists",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/020-checkbox-check.wav",
+    "sha256": "bb48297dc1f455aa7fdf0cb17f2c53fbfbf8983aec3852ceaec66879e0a0741c"
+  },
+  {
+    "name": "Checkbox uncheck",
+    "category": "Toggles and selection",
+    "code": "021",
+    "ms": 59,
+    "path": "sounds/02-toggles-and-selection/021-checkbox-uncheck.wav",
+    "use": "Forms, to-do lists",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/021-checkbox-uncheck.wav",
+    "sha256": "344bf3ed0a07d1a083ae4ed5275b35e68f2a0c10ff5433f4170a53f0bf63a184"
+  },
+  {
+    "name": "Radio select",
+    "category": "Toggles and selection",
+    "code": "022",
+    "ms": 52,
+    "path": "sounds/02-toggles-and-selection/022-radio-select.wav",
+    "use": "Single-choice options",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/022-radio-select.wav",
+    "sha256": "ff7db23a0848a529ac0441505b75829ed1fde7e753b2e8967bee147962f61fd5"
+  },
+  {
+    "name": "Select",
+    "category": "Toggles and selection",
+    "code": "023",
+    "ms": 74,
+    "path": "sounds/02-toggles-and-selection/023-select.wav",
+    "use": "Choosing an item",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/023-select.wav",
+    "sha256": "0ee0c2dde1b32ca3ffe38a588fb2605566e5f8b912582e8cca23ba5fc7a8397c"
+  },
+  {
+    "name": "Deselect",
+    "category": "Toggles and selection",
+    "code": "024",
+    "ms": 67,
+    "path": "sounds/02-toggles-and-selection/024-deselect.wav",
+    "use": "Removing a selection",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/024-deselect.wav",
+    "sha256": "51cc09bde9b1fb303c6bcbcfdac19cf7d2b1eaa9b3e98a7f9c8c6c0b65ce41b7"
+  },
+  {
+    "name": "Chip select",
+    "category": "Toggles and selection",
+    "code": "025",
+    "ms": 66,
+    "path": "sounds/02-toggles-and-selection/025-chip-select.wav",
+    "use": "Filters and tags",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/025-chip-select.wav",
+    "sha256": "d4674032785f107bd07d0db82af76e0f42b87eec50a2c96008580136757ec396"
+  },
+  {
+    "name": "Star rating",
+    "category": "Toggles and selection",
+    "code": "026",
+    "ms": 172,
+    "path": "sounds/02-toggles-and-selection/026-star-rating.wav",
+    "use": "Rating inputs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/026-star-rating.wav",
+    "sha256": "d3fd7fa2e59f3e321a1ba3cb047574f786c20d3f2504a59812eeb89efb80cf72"
+  },
+  {
+    "name": "Like",
+    "category": "Toggles and selection",
+    "code": "027",
+    "ms": 146,
+    "path": "sounds/02-toggles-and-selection/027-like.wav",
+    "use": "Social and favorites",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/027-like.wav",
+    "sha256": "5051af209ce1b1b4a6e04ab4051023cc203856d92b7b737668768c4906668bb3"
+  },
+  {
+    "name": "Unlike",
+    "category": "Toggles and selection",
+    "code": "028",
+    "ms": 113,
+    "path": "sounds/02-toggles-and-selection/028-unlike.wav",
+    "use": "Removing a like",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/02-toggles-and-selection/028-unlike.wav",
+    "sha256": "59b030c3ebe04a6c5edbbc9c0ece2f807f848d7153fb422b4d25a7ff4ffe20a4"
+  },
+  {
+    "name": "Key press",
+    "category": "Forms and text input",
+    "code": "029",
+    "ms": 35,
+    "path": "sounds/03-forms-and-text-input/029-key-press.wav",
+    "use": "On-screen keyboards, chat",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/029-key-press.wav",
+    "sha256": "0207d7cf601f790764f9162a04e4ed487a8fcba11d46f62bb0f47582783e22c6"
+  },
+  {
+    "name": "Typing soft",
+    "category": "Forms and text input",
+    "code": "030",
+    "ms": 23,
+    "path": "sounds/03-forms-and-text-input/030-typing-soft.wav",
+    "use": "Text editors, notes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/030-typing-soft.wav",
+    "sha256": "fb57a909b54543c6d686eeb54cea9939ac96eb23ace1db5c5fc566ba0a09fb72"
+  },
+  {
+    "name": "Space bar",
+    "category": "Forms and text input",
+    "code": "031",
+    "ms": 62,
+    "path": "sounds/03-forms-and-text-input/031-space-bar.wav",
+    "use": "Typing variety",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/031-space-bar.wav",
+    "sha256": "85118255e70b36e2039797fe5f553ee22b517b1352713a2ff7155f930ec9f7c3"
+  },
+  {
+    "name": "Backspace",
+    "category": "Forms and text input",
+    "code": "032",
+    "ms": 45,
+    "path": "sounds/03-forms-and-text-input/032-backspace.wav",
+    "use": "Deleting text",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/032-backspace.wav",
+    "sha256": "44393fdaba7afeb4d1d7c924af4a911acc5011ab345348c3594b05fd9da07647"
+  },
+  {
+    "name": "Enter / return",
+    "category": "Forms and text input",
+    "code": "033",
+    "ms": 85,
+    "path": "sounds/03-forms-and-text-input/033-enter-return.wav",
+    "use": "Submitting a line",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/033-enter-return.wav",
+    "sha256": "99c7647c8fb2a220ffb0c90e42bda9fdae8450fee2fc3a8c353cf7432e225b34"
+  },
+  {
+    "name": "Input focus",
+    "category": "Forms and text input",
+    "code": "034",
+    "ms": 86,
+    "path": "sounds/03-forms-and-text-input/034-input-focus.wav",
+    "use": "Field gains focus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/034-input-focus.wav",
+    "sha256": "596ebee28ef71792ba12de113c5f63a216933a7033271d79bcd2a8a2983e2972"
+  },
+  {
+    "name": "Input blur",
+    "category": "Forms and text input",
+    "code": "035",
+    "ms": 103,
+    "path": "sounds/03-forms-and-text-input/035-input-blur.wav",
+    "use": "Field loses focus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/035-input-blur.wav",
+    "sha256": "a2bdafc0aa57838a1f558b9ebfe69840496f746b6ee136060704d2639a92555c"
+  },
+  {
+    "name": "Field valid",
+    "category": "Forms and text input",
+    "code": "036",
+    "ms": 145,
+    "path": "sounds/03-forms-and-text-input/036-field-valid.wav",
+    "use": "Inline validation passed",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/036-field-valid.wav",
+    "sha256": "488f36436784c609b84df2293c5d182543947de806fad3401379c355fc896a88"
+  },
+  {
+    "name": "Invalid",
+    "category": "Forms and text input",
+    "code": "037",
+    "ms": 123,
+    "path": "sounds/03-forms-and-text-input/037-invalid.wav",
+    "use": "Inline validation failed",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/037-invalid.wav",
+    "sha256": "e6c628be84808b4a692c938ccb75f7ffc59f25f0d65d22da4fadc311bf0e42d1"
+  },
+  {
+    "name": "Password reveal",
+    "category": "Forms and text input",
+    "code": "038",
+    "ms": 107,
+    "path": "sounds/03-forms-and-text-input/038-password-reveal.wav",
+    "use": "Show/hide password",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/038-password-reveal.wav",
+    "sha256": "2e3a7138a9cd82522cab51c4489bd72dff9ce45d5ea6e057b2bb76ffd76c3883"
+  },
+  {
+    "name": "Autocomplete pick",
+    "category": "Forms and text input",
+    "code": "039",
+    "ms": 58,
+    "path": "sounds/03-forms-and-text-input/039-autocomplete-pick.wav",
+    "use": "Choosing a suggestion",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/039-autocomplete-pick.wav",
+    "sha256": "81bb405cb90c4fb2eb3fbdcaf2c59f9e9c5ab12c03b2471311edefcf112ba117"
+  },
+  {
+    "name": "Form submit",
+    "category": "Forms and text input",
+    "code": "040",
+    "ms": 151,
+    "path": "sounds/03-forms-and-text-input/040-form-submit.wav",
+    "use": "Sending a form",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/040-form-submit.wav",
+    "sha256": "0dea920d9a52fc43fc1893bbc21b666fc390a965cd432c88c030bf4cece6a90b"
+  },
+  {
+    "name": "Form saved",
+    "category": "Forms and text input",
+    "code": "041",
+    "ms": 194,
+    "path": "sounds/03-forms-and-text-input/041-form-saved.wav",
+    "use": "Autosave confirmation",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/041-form-saved.wav",
+    "sha256": "1f5cc4dc6614375d3dbf52226e761cbb153c93d54ad05d14bd679cd1cae31179"
+  },
+  {
+    "name": "Dropdown open",
+    "category": "Forms and text input",
+    "code": "042",
+    "ms": 76,
+    "path": "sounds/03-forms-and-text-input/042-dropdown-open.wav",
+    "use": "Select menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/042-dropdown-open.wav",
+    "sha256": "5a23c5b1ad742d57e343dc72579b15d137dc0f35ee2f454186e460643b6cdba1"
+  },
+  {
+    "name": "Dropdown close",
+    "category": "Forms and text input",
+    "code": "043",
+    "ms": 79,
+    "path": "sounds/03-forms-and-text-input/043-dropdown-close.wav",
+    "use": "Select menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/03-forms-and-text-input/043-dropdown-close.wav",
+    "sha256": "88743f64cf6cf50d6df3ccc194ac333d9c5af2c165114df36666162e04114420"
+  },
+  {
+    "name": "Slider tick",
+    "category": "Sliders and pickers",
+    "code": "044",
+    "ms": 14,
+    "path": "sounds/04-sliders-and-pickers/044-slider-tick.wav",
+    "use": "Stepped sliders",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/044-slider-tick.wav",
+    "sha256": "a40f033bcdcd0abbc4e8dc8ed592e0621656def3d7b367fc785376035a18ff40"
+  },
+  {
+    "name": "Slider snap",
+    "category": "Sliders and pickers",
+    "code": "045",
+    "ms": 61,
+    "path": "sounds/04-sliders-and-pickers/045-slider-snap.wav",
+    "use": "Snapping to a value",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/045-slider-snap.wav",
+    "sha256": "28e7c273fa7298b8f95c515eeba193f28f21e27fdf0dada7aaa03cb69c627248"
+  },
+  {
+    "name": "Slider min/max",
+    "category": "Sliders and pickers",
+    "code": "046",
+    "ms": 97,
+    "path": "sounds/04-sliders-and-pickers/046-slider-min-max.wav",
+    "use": "Reaching the end",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/046-slider-min-max.wav",
+    "sha256": "7f25ac3f93f826f1c5e30cb3416cb7cb1b3d360360a5dbbe208dc239446549d5"
+  },
+  {
+    "name": "Stepper up",
+    "category": "Sliders and pickers",
+    "code": "047",
+    "ms": 62,
+    "path": "sounds/04-sliders-and-pickers/047-stepper-up.wav",
+    "use": "Quantity increments",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/047-stepper-up.wav",
+    "sha256": "b5ebcba7942ed6de5bcc8ea3a2c3f51dc630b630140b2aa3d7adadd9a4389b86"
+  },
+  {
+    "name": "Stepper down",
+    "category": "Sliders and pickers",
+    "code": "048",
+    "ms": 67,
+    "path": "sounds/04-sliders-and-pickers/048-stepper-down.wav",
+    "use": "Quantity decrements",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/048-stepper-down.wav",
+    "sha256": "eef8dd1d08963311d03c06e55de11c5d452fba916e927ac9ff3b5c852dfb48d3"
+  },
+  {
+    "name": "Picker scroll tick",
+    "category": "Sliders and pickers",
+    "code": "049",
+    "ms": 18,
+    "path": "sounds/04-sliders-and-pickers/049-picker-scroll-tick.wav",
+    "use": "Date and time wheels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/049-picker-scroll-tick.wav",
+    "sha256": "3b0e42875a583c7ecf1b21cd72b5a2a5669e284040b028f54c16b72c929b6709"
+  },
+  {
+    "name": "Date select",
+    "category": "Sliders and pickers",
+    "code": "050",
+    "ms": 130,
+    "path": "sounds/04-sliders-and-pickers/050-date-select.wav",
+    "use": "Calendar pickers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/050-date-select.wav",
+    "sha256": "9946c8dcc6b19593f323e7b03e28f722f8c81cb1c1d1ac18e7a7dd34cc55699b"
+  },
+  {
+    "name": "Time select",
+    "category": "Sliders and pickers",
+    "code": "051",
+    "ms": 120,
+    "path": "sounds/04-sliders-and-pickers/051-time-select.wav",
+    "use": "Time pickers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/051-time-select.wav",
+    "sha256": "1b4f967e20eb2bcf57a33bb7968bc82af896980c8eb93de8d722c6d5fdd1c070"
+  },
+  {
+    "name": "Color pick",
+    "category": "Sliders and pickers",
+    "code": "052",
+    "ms": 76,
+    "path": "sounds/04-sliders-and-pickers/052-color-pick.wav",
+    "use": "Design tools",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/052-color-pick.wav",
+    "sha256": "c48ae0c5639ed4f08f15aade45633b4c1f7cae2e6f188e1ee514568f66bd71ec"
+  },
+  {
+    "name": "Volume change",
+    "category": "Sliders and pickers",
+    "code": "053",
+    "ms": 157,
+    "path": "sounds/04-sliders-and-pickers/053-volume-change.wav",
+    "use": "Media controls",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/04-sliders-and-pickers/053-volume-change.wav",
+    "sha256": "83d95679ec1e056c41e0dc8d7eac9586b0f1e94f00f22e9decfc66c75203c017"
+  },
+  {
+    "name": "Tab switch",
+    "category": "Navigation and transitions",
+    "code": "054",
+    "ms": 53,
+    "path": "sounds/05-navigation-and-transitions/054-tab-switch.wav",
+    "use": "Tab bars",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/054-tab-switch.wav",
+    "sha256": "b6fb921e30dfa576f2bb224531733d61f0c8d19d9aedfa33a7587dee4bc31903"
+  },
+  {
+    "name": "Page transition",
+    "category": "Navigation and transitions",
+    "code": "055",
+    "ms": 243,
+    "path": "sounds/05-navigation-and-transitions/055-page-transition.wav",
+    "use": "Route changes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/055-page-transition.wav",
+    "sha256": "665446998c218e4284e17b1506466827ed0fcf0e8d5e4e47fa0ebf09a2555f82"
+  },
+  {
+    "name": "Page turn",
+    "category": "Navigation and transitions",
+    "code": "056",
+    "ms": 188,
+    "path": "sounds/05-navigation-and-transitions/056-page-turn.wav",
+    "use": "Readers, books, docs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/056-page-turn.wav",
+    "sha256": "05d76483dccfb54fcb4c3fe3956df73e0498986f7762b3c1d4685e6418a18c6d"
+  },
+  {
+    "name": "Back",
+    "category": "Navigation and transitions",
+    "code": "057",
+    "ms": 113,
+    "path": "sounds/05-navigation-and-transitions/057-back.wav",
+    "use": "Back navigation",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/057-back.wav",
+    "sha256": "e4ca4ce7199a288fcd372047c3632689c2e8b3617db398ba5f5ca0623a2776c7"
+  },
+  {
+    "name": "Forward",
+    "category": "Navigation and transitions",
+    "code": "058",
+    "ms": 110,
+    "path": "sounds/05-navigation-and-transitions/058-forward.wav",
+    "use": "Forward navigation",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/058-forward.wav",
+    "sha256": "3062dc7f8667aa4738e075f00114d44ed388b49eb5a26bf66bc7579be09e61ad"
+  },
+  {
+    "name": "Menu open",
+    "category": "Navigation and transitions",
+    "code": "059",
+    "ms": 104,
+    "path": "sounds/05-navigation-and-transitions/059-menu-open.wav",
+    "use": "Hamburger menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/059-menu-open.wav",
+    "sha256": "9109ca0a8133a0625eaa320fdfe08032886d601699318e06159eb98b6b8aa1b8"
+  },
+  {
+    "name": "Menu close",
+    "category": "Navigation and transitions",
+    "code": "060",
+    "ms": 91,
+    "path": "sounds/05-navigation-and-transitions/060-menu-close.wav",
+    "use": "Hamburger menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/060-menu-close.wav",
+    "sha256": "d259c7a71a5101fd1c0d2780e21d455d66c915e3e736d6632c070e4b2be5c8b1"
+  },
+  {
+    "name": "Sidebar open",
+    "category": "Navigation and transitions",
+    "code": "061",
+    "ms": 184,
+    "path": "sounds/05-navigation-and-transitions/061-sidebar-open.wav",
+    "use": "App side panels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/061-sidebar-open.wav",
+    "sha256": "2c2b187a0733778add6d7b4a60b1af4c27e47ebc5b8477c743229cee4cfc52d0"
+  },
+  {
+    "name": "Sidebar close",
+    "category": "Navigation and transitions",
+    "code": "062",
+    "ms": 156,
+    "path": "sounds/05-navigation-and-transitions/062-sidebar-close.wav",
+    "use": "App side panels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/062-sidebar-close.wav",
+    "sha256": "bd4581712186528e596d1fc0f9bb09a8776068e3c16c2ae503df3f64507623be"
+  },
+  {
+    "name": "Drawer open",
+    "category": "Navigation and transitions",
+    "code": "063",
+    "ms": 142,
+    "path": "sounds/05-navigation-and-transitions/063-drawer-open.wav",
+    "use": "Mobile drawers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/063-drawer-open.wav",
+    "sha256": "46432c7d9cb77aa9cf9354357217abcb230da1370432500ea2ed278c941ed27e"
+  },
+  {
+    "name": "Drawer close",
+    "category": "Navigation and transitions",
+    "code": "064",
+    "ms": 128,
+    "path": "sounds/05-navigation-and-transitions/064-drawer-close.wav",
+    "use": "Mobile drawers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/064-drawer-close.wav",
+    "sha256": "8c736f3da26e02786f7fdfc7584fc331775b94e1b5a2765110b83cf9cedf3eab"
+  },
+  {
+    "name": "Bottom sheet up",
+    "category": "Navigation and transitions",
+    "code": "065",
+    "ms": 225,
+    "path": "sounds/05-navigation-and-transitions/065-bottom-sheet-up.wav",
+    "use": "Mobile sheets",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/065-bottom-sheet-up.wav",
+    "sha256": "99f878436b7fd69843a2653b890cc261ade6c4ca0b45713fb1d1b57a60877c6a"
+  },
+  {
+    "name": "Bottom sheet down",
+    "category": "Navigation and transitions",
+    "code": "066",
+    "ms": 220,
+    "path": "sounds/05-navigation-and-transitions/066-bottom-sheet-down.wav",
+    "use": "Mobile sheets",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/066-bottom-sheet-down.wav",
+    "sha256": "e63debca4655f58e592ac812794a338b305dec7bb2c71cfa85f8ff047bdb9528"
+  },
+  {
+    "name": "Swipe left",
+    "category": "Navigation and transitions",
+    "code": "067",
+    "ms": 129,
+    "path": "sounds/05-navigation-and-transitions/067-swipe-left.wav",
+    "use": "Cards, dismiss gestures",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/067-swipe-left.wav",
+    "sha256": "e4c383c15d0e9109f04f785ada3a65b6c3bdbfab9dc8cf12e4b7bfc7965a59fb"
+  },
+  {
+    "name": "Swipe right",
+    "category": "Navigation and transitions",
+    "code": "068",
+    "ms": 126,
+    "path": "sounds/05-navigation-and-transitions/068-swipe-right.wav",
+    "use": "Cards, accept gestures",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/068-swipe-right.wav",
+    "sha256": "9c5508e56c9866d0c8961807364e799041f39d23faa632568b93ef6865267116"
+  },
+  {
+    "name": "Whoosh up",
+    "category": "Navigation and transitions",
+    "code": "069",
+    "ms": 288,
+    "path": "sounds/05-navigation-and-transitions/069-whoosh-up.wav",
+    "use": "Upward transitions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/069-whoosh-up.wav",
+    "sha256": "b092f2e969cc20756cd2fa2199a1b0df60fc89d8d9474f7e42a6026d413fa92d"
+  },
+  {
+    "name": "Whoosh down",
+    "category": "Navigation and transitions",
+    "code": "070",
+    "ms": 275,
+    "path": "sounds/05-navigation-and-transitions/070-whoosh-down.wav",
+    "use": "Downward transitions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/070-whoosh-down.wav",
+    "sha256": "fe86c68d09153d8a43e574658eddbeb9be3ca176292db98d1533eae4fd8f48d7"
+  },
+  {
+    "name": "Scroll to top",
+    "category": "Navigation and transitions",
+    "code": "071",
+    "ms": 202,
+    "path": "sounds/05-navigation-and-transitions/071-scroll-to-top.wav",
+    "use": "Back-to-top buttons",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/071-scroll-to-top.wav",
+    "sha256": "75636bca7570ccba343398c03f70a4385b1e82b21a176d48fcd4ccc306cf2b11"
+  },
+  {
+    "name": "Scroll end bounce",
+    "category": "Navigation and transitions",
+    "code": "072",
+    "ms": 191,
+    "path": "sounds/05-navigation-and-transitions/072-scroll-end-bounce.wav",
+    "use": "Hitting list end",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/072-scroll-end-bounce.wav",
+    "sha256": "22299a424fd47e18e24015e7f56d24b13e7fc51b900306a8705fed383f0b98fb"
+  },
+  {
+    "name": "Carousel next",
+    "category": "Navigation and transitions",
+    "code": "073",
+    "ms": 124,
+    "path": "sounds/05-navigation-and-transitions/073-carousel-next.wav",
+    "use": "Sliders and galleries",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/073-carousel-next.wav",
+    "sha256": "1a20ee94cf984ba1e920ffbbc9662f344ccb667b8b3ea294dab75daaa910388c"
+  },
+  {
+    "name": "Carousel previous",
+    "category": "Navigation and transitions",
+    "code": "074",
+    "ms": 126,
+    "path": "sounds/05-navigation-and-transitions/074-carousel-previous.wav",
+    "use": "Sliders and galleries",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/074-carousel-previous.wav",
+    "sha256": "63d0a86730ae71a1c40a691d8b8b52107a22130aea7fe49e0f6a714136c922ef"
+  },
+  {
+    "name": "Pagination",
+    "category": "Navigation and transitions",
+    "code": "075",
+    "ms": 71,
+    "path": "sounds/05-navigation-and-transitions/075-pagination.wav",
+    "use": "Page-number changes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/05-navigation-and-transitions/075-pagination.wav",
+    "sha256": "b5a4210606847c884762efa2a0bd830d7f1b37e3e5b4be6256b0db2b2ea4484a"
+  },
+  {
+    "name": "Modal open",
+    "category": "Modals and overlays",
+    "code": "076",
+    "ms": 151,
+    "path": "sounds/06-modals-and-overlays/076-modal-open.wav",
+    "use": "Dialogs and popups",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/076-modal-open.wav",
+    "sha256": "1fa6a98a6b243be090f375b0f7758d529caa9bdbe67fdb10bc14d509b74e3adb"
+  },
+  {
+    "name": "Modal close",
+    "category": "Modals and overlays",
+    "code": "077",
+    "ms": 154,
+    "path": "sounds/06-modals-and-overlays/077-modal-close.wav",
+    "use": "Dismissing dialogs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/077-modal-close.wav",
+    "sha256": "e7ab3be2c64d59f4405148edc6dea65e658f4f2cd9dd9bf07b5230463b352f32"
+  },
+  {
+    "name": "Popover open",
+    "category": "Modals and overlays",
+    "code": "078",
+    "ms": 69,
+    "path": "sounds/06-modals-and-overlays/078-popover-open.wav",
+    "use": "Contextual menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/078-popover-open.wav",
+    "sha256": "308e8ded44ae0d686ce97e02d793560f6f5763167438e89374cc443c00b4a30e"
+  },
+  {
+    "name": "Tooltip show",
+    "category": "Modals and overlays",
+    "code": "079",
+    "ms": 51,
+    "path": "sounds/06-modals-and-overlays/079-tooltip-show.wav",
+    "use": "Rich tooltips (use sparingly)",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/079-tooltip-show.wav",
+    "sha256": "a2f23a038bdac367a22a42cc4a9fd9d2e1b61839a930cdebda5fa0cc2da7003c"
+  },
+  {
+    "name": "Toast in",
+    "category": "Modals and overlays",
+    "code": "080",
+    "ms": 97,
+    "path": "sounds/06-modals-and-overlays/080-toast-in.wav",
+    "use": "Snackbar appears",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/080-toast-in.wav",
+    "sha256": "39465de46632de29fb28d4bf4feb50b0bef4a8bfbf1dc0c35dbdd6c85ae9f8de"
+  },
+  {
+    "name": "Toast out",
+    "category": "Modals and overlays",
+    "code": "081",
+    "ms": 86,
+    "path": "sounds/06-modals-and-overlays/081-toast-out.wav",
+    "use": "Snackbar dismissed",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/081-toast-out.wav",
+    "sha256": "c0c48577190de3ca932e988682adc4d7649f5c294c1168e790250603d4c8da64"
+  },
+  {
+    "name": "Dialog confirm",
+    "category": "Modals and overlays",
+    "code": "082",
+    "ms": 176,
+    "path": "sounds/06-modals-and-overlays/082-dialog-confirm.wav",
+    "use": "Confirm button in dialogs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/082-dialog-confirm.wav",
+    "sha256": "5726c7330db44141d4a74cc6bb14dbf3e680b2436c25a06e24907b5f44559716"
+  },
+  {
+    "name": "Dialog cancel",
+    "category": "Modals and overlays",
+    "code": "083",
+    "ms": 127,
+    "path": "sounds/06-modals-and-overlays/083-dialog-cancel.wav",
+    "use": "Cancel button in dialogs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/083-dialog-cancel.wav",
+    "sha256": "fb292e76b2c52eadec0d35f96432990e6fc052cdde038e8ec8b410c21ba7c743"
+  },
+  {
+    "name": "Banner slide in",
+    "category": "Modals and overlays",
+    "code": "084",
+    "ms": 206,
+    "path": "sounds/06-modals-and-overlays/084-banner-slide-in.wav",
+    "use": "Top announcements",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/084-banner-slide-in.wav",
+    "sha256": "bb7aeea5188680fb16e3433894f2160af2ab0fbf1dc40ac765dcaa2d9361ba6f"
+  },
+  {
+    "name": "Lightbox open",
+    "category": "Modals and overlays",
+    "code": "085",
+    "ms": 315,
+    "path": "sounds/06-modals-and-overlays/085-lightbox-open.wav",
+    "use": "Image viewers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/085-lightbox-open.wav",
+    "sha256": "8d7e80753ded5fa1af066bae61fc6a196a1909513901fb1706c449cd52b04b8a"
+  },
+  {
+    "name": "Lightbox close",
+    "category": "Modals and overlays",
+    "code": "086",
+    "ms": 270,
+    "path": "sounds/06-modals-and-overlays/086-lightbox-close.wav",
+    "use": "Image viewers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/06-modals-and-overlays/086-lightbox-close.wav",
+    "sha256": "b25facf1bddd6c2f6d40a40c5f799394b8fa2a82f98ad79e929a1af51c285761"
+  },
+  {
+    "name": "Chime",
+    "category": "Notifications and alerts",
+    "code": "087",
+    "ms": 498,
+    "path": "sounds/07-notifications-and-alerts/087-chime.wav",
+    "use": "General notifications",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/087-chime.wav",
+    "sha256": "f3f6b1fc37ff4961663816a0f8cc1a73cb7b91e306830e2640c4d1ceeac4c854"
+  },
+  {
+    "name": "Ding",
+    "category": "Notifications and alerts",
+    "code": "088",
+    "ms": 353,
+    "path": "sounds/07-notifications-and-alerts/088-ding.wav",
+    "use": "Quick alerts",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/088-ding.wav",
+    "sha256": "8c68578fec8fbc057c82768287aaf36970e97f5b734babaa64ea226b73daec45"
+  },
+  {
+    "name": "Bell",
+    "category": "Notifications and alerts",
+    "code": "089",
+    "ms": 594,
+    "path": "sounds/07-notifications-and-alerts/089-bell.wav",
+    "use": "Important notifications",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/089-bell.wav",
+    "sha256": "398f160e312bdac8a3f2f97da96648dea7e95f568966c0faebeb4c13a24c27a6"
+  },
+  {
+    "name": "Message in",
+    "category": "Notifications and alerts",
+    "code": "090",
+    "ms": 213,
+    "path": "sounds/07-notifications-and-alerts/090-message-in.wav",
+    "use": "Incoming chat",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/090-message-in.wav",
+    "sha256": "24fa054274dba7314d53cc9813692ff1abdcf63356e538cf94354f729f3d219e"
+  },
+  {
+    "name": "Message sent",
+    "category": "Notifications and alerts",
+    "code": "091",
+    "ms": 126,
+    "path": "sounds/07-notifications-and-alerts/091-message-sent.wav",
+    "use": "Outgoing chat",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/091-message-sent.wav",
+    "sha256": "30aa9043b9007ee18c8a00e30713158bcde0deebe65678e6ae3575a7f3d34999"
+  },
+  {
+    "name": "Mention",
+    "category": "Notifications and alerts",
+    "code": "092",
+    "ms": 380,
+    "path": "sounds/07-notifications-and-alerts/092-mention.wav",
+    "use": "Mentions in chat",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/092-mention.wav",
+    "sha256": "2e753a8eaf8d499522aa623f9a882e1dc8ca96f50daee6ed0396ba49f645ff9d"
+  },
+  {
+    "name": "Reminder",
+    "category": "Notifications and alerts",
+    "code": "093",
+    "ms": 462,
+    "path": "sounds/07-notifications-and-alerts/093-reminder.wav",
+    "use": "Tasks and events",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/093-reminder.wav",
+    "sha256": "91f00cb80280a3644080fe231179acf36ea04bc86e9d06c449e537c4d1e64f96"
+  },
+  {
+    "name": "Alert",
+    "category": "Notifications and alerts",
+    "code": "094",
+    "ms": 323,
+    "path": "sounds/07-notifications-and-alerts/094-alert.wav",
+    "use": "Urgent system alerts",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/094-alert.wav",
+    "sha256": "b70e6531e763b924f0a4e58cdd010d0bac6ea3ac7ae4ee00e86c3c7a50f62af4"
+  },
+  {
+    "name": "Soft notification",
+    "category": "Notifications and alerts",
+    "code": "095",
+    "ms": 356,
+    "path": "sounds/07-notifications-and-alerts/095-soft-notification.wav",
+    "use": "Low-priority updates",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/095-soft-notification.wav",
+    "sha256": "3b3e01db2024f952424efd60a53e029ddf1ef931905e276f1415668d689a0716"
+  },
+  {
+    "name": "Priority notification",
+    "category": "Notifications and alerts",
+    "code": "096",
+    "ms": 430,
+    "path": "sounds/07-notifications-and-alerts/096-priority-notification.wav",
+    "use": "High-importance pings",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/096-priority-notification.wav",
+    "sha256": "e37bbb936bdeaaeaa19b33334c40ac9f0a3949f831e3d49944c5f3630019e4b8"
+  },
+  {
+    "name": "Badge pop",
+    "category": "Notifications and alerts",
+    "code": "097",
+    "ms": 61,
+    "path": "sounds/07-notifications-and-alerts/097-badge-pop.wav",
+    "use": "Notification badge appears",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/097-badge-pop.wav",
+    "sha256": "ea4b3b52a72f5fc757683caeb8b43332d1a4a98518d103ebd25585b48e277a24"
+  },
+  {
+    "name": "Badge increment",
+    "category": "Notifications and alerts",
+    "code": "098",
+    "ms": 47,
+    "path": "sounds/07-notifications-and-alerts/098-badge-increment.wav",
+    "use": "Count goes up",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/098-badge-increment.wav",
+    "sha256": "8cbbf46f42894e0ba721e205fff9e2358005e3ef55deea4eba06732fc481a80f"
+  },
+  {
+    "name": "Email received",
+    "category": "Notifications and alerts",
+    "code": "099",
+    "ms": 458,
+    "path": "sounds/07-notifications-and-alerts/099-email-received.wav",
+    "use": "Mail apps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/099-email-received.wav",
+    "sha256": "c0d4513671064e6ff9f554af44d5bd59e63e905ca2ec3782bd71a2dd2c947d5e"
+  },
+  {
+    "name": "Email sent",
+    "category": "Notifications and alerts",
+    "code": "100",
+    "ms": 210,
+    "path": "sounds/07-notifications-and-alerts/100-email-sent.wav",
+    "use": "Mail apps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/100-email-sent.wav",
+    "sha256": "5cb2ebff54ca300804df3264c019b2b5309b763920b6f119f027df228cd62d01"
+  },
+  {
+    "name": "Calendar event",
+    "category": "Notifications and alerts",
+    "code": "101",
+    "ms": 552,
+    "path": "sounds/07-notifications-and-alerts/101-calendar-event.wav",
+    "use": "Meeting starts",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/101-calendar-event.wav",
+    "sha256": "3d9f1f25677070b9c0676069e1ba653abcebf23baa544957e2be7b5bdd6e4b09"
+  },
+  {
+    "name": "Timer done",
+    "category": "Notifications and alerts",
+    "code": "102",
+    "ms": 493,
+    "path": "sounds/07-notifications-and-alerts/102-timer-done.wav",
+    "use": "Timers and countdowns",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/102-timer-done.wav",
+    "sha256": "a04b18cc1caab6d9e53b5a4af4a4e3eb0a439fec3424fa33069c8ce4c64ca7d3"
+  },
+  {
+    "name": "Alarm",
+    "category": "Notifications and alerts",
+    "code": "103",
+    "ms": 670,
+    "path": "sounds/07-notifications-and-alerts/103-alarm.wav",
+    "use": "Clock apps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/103-alarm.wav",
+    "sha256": "e8775d54f4245c5bf05bb15dba4d8c3862023c114a6edc6e67749cc7bc297ab5"
+  },
+  {
+    "name": "Announcement",
+    "category": "Notifications and alerts",
+    "code": "104",
+    "ms": 757,
+    "path": "sounds/07-notifications-and-alerts/104-announcement.wav",
+    "use": "System-wide notices",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/07-notifications-and-alerts/104-announcement.wav",
+    "sha256": "305046430e324eb17d2630469afbf5fdef2160f6913be58c31c1deeb12b3cef1"
+  },
+  {
+    "name": "Success",
+    "category": "Success, error and status",
+    "code": "105",
+    "ms": 373,
+    "path": "sounds/08-success-error-and-status/105-success.wav",
+    "use": "Completed actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/105-success.wav",
+    "sha256": "ffc0844ab41ad8a5a1a4315f09bbd62b828c8e5c146df5cdb0e09beba44af58a"
+  },
+  {
+    "name": "Success double",
+    "category": "Success, error and status",
+    "code": "106",
+    "ms": 287,
+    "path": "sounds/08-success-error-and-status/106-success-double.wav",
+    "use": "Quick confirmations",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/106-success-double.wav",
+    "sha256": "6657187eeca942352fa6f9a5e01240c7a0945fd954ea8ab17148fabe05a7bb23"
+  },
+  {
+    "name": "Complete",
+    "category": "Success, error and status",
+    "code": "107",
+    "ms": 656,
+    "path": "sounds/08-success-error-and-status/107-complete.wav",
+    "use": "Tasks and onboarding steps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/107-complete.wav",
+    "sha256": "08b9a79bd7ddf5fbd75116e26f78507b7de2d391f0de12e1d7ceb84bfda6e026"
+  },
+  {
+    "name": "Success subtle",
+    "category": "Success, error and status",
+    "code": "108",
+    "ms": 92,
+    "path": "sounds/08-success-error-and-status/108-success-subtle.wav",
+    "use": "Frequent saves",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/108-success-subtle.wav",
+    "sha256": "8f3896c6ca4088395a1ea4892cc66c0553e475d2280dbe14a7acb981cd45e93c"
+  },
+  {
+    "name": "Celebration",
+    "category": "Success, error and status",
+    "code": "109",
+    "ms": 551,
+    "path": "sounds/08-success-error-and-status/109-celebration.wav",
+    "use": "Milestones, big wins",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/109-celebration.wav",
+    "sha256": "84e71abf2bab85fa4b9eb26766e24370fda8fbe4ec6911bd8b375b8b154259c3"
+  },
+  {
+    "name": "Saved",
+    "category": "Success, error and status",
+    "code": "110",
+    "ms": 195,
+    "path": "sounds/08-success-error-and-status/110-saved.wav",
+    "use": "Document saved",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/110-saved.wav",
+    "sha256": "5eedeb94095b79c93462f35b54823df08b8156684b59f4d970698f31ade68bfb"
+  },
+  {
+    "name": "Sync done",
+    "category": "Success, error and status",
+    "code": "111",
+    "ms": 232,
+    "path": "sounds/08-success-error-and-status/111-sync-done.wav",
+    "use": "Cloud sync",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/111-sync-done.wav",
+    "sha256": "763daf776a7423a50a449aaae54b4029b66babf4bc4a6685e50864a3b0fa8d9d"
+  },
+  {
+    "name": "Verified",
+    "category": "Success, error and status",
+    "code": "112",
+    "ms": 296,
+    "path": "sounds/08-success-error-and-status/112-verified.wav",
+    "use": "Account or identity checks",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/112-verified.wav",
+    "sha256": "1a6f5de91e4261e58054147f0e2038b073ba5ee5d5d14aa1a0e3bcbe09422c5a"
+  },
+  {
+    "name": "Payment success",
+    "category": "Success, error and status",
+    "code": "113",
+    "ms": 439,
+    "path": "sounds/08-success-error-and-status/113-payment-success.wav",
+    "use": "Checkout complete",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/113-payment-success.wav",
+    "sha256": "5cc40076235aa87f1653260976952bd2fa58583f7cde3f81a05d83d91dcbc5f5"
+  },
+  {
+    "name": "Error",
+    "category": "Success, error and status",
+    "code": "114",
+    "ms": 206,
+    "path": "sounds/08-success-error-and-status/114-error.wav",
+    "use": "Failed actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/114-error.wav",
+    "sha256": "4148a8f9388341aaf7138dfbf8b34d435af1ca212ad0cdada463dd856438b246"
+  },
+  {
+    "name": "Error buzz",
+    "category": "Success, error and status",
+    "code": "115",
+    "ms": 194,
+    "path": "sounds/08-success-error-and-status/115-error-buzz.wav",
+    "use": "Hard errors",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/115-error-buzz.wav",
+    "sha256": "28b13dfb54acf54b0f353ba0b7ac8a5d80ba381ed8c9013c5fe39125214a0c6c"
+  },
+  {
+    "name": "Denied",
+    "category": "Success, error and status",
+    "code": "116",
+    "ms": 217,
+    "path": "sounds/08-success-error-and-status/116-denied.wav",
+    "use": "Permission refused",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/116-denied.wav",
+    "sha256": "f971dcb842e41174c24ebab80a7187f4add08ebc5f10f404a288d4faba579705"
+  },
+  {
+    "name": "Warning",
+    "category": "Success, error and status",
+    "code": "117",
+    "ms": 297,
+    "path": "sounds/08-success-error-and-status/117-warning.wav",
+    "use": "Caution states",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/117-warning.wav",
+    "sha256": "7c576b05bccb490183021558ad44aee84d7c9c3ec173ba53647746207ade9a9a"
+  },
+  {
+    "name": "Info",
+    "category": "Success, error and status",
+    "code": "118",
+    "ms": 211,
+    "path": "sounds/08-success-error-and-status/118-info.wav",
+    "use": "Neutral notices",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/118-info.wav",
+    "sha256": "e8ae2dc53b3925e91833e09092f4114514d6151bd4ff640d803c471add6892be"
+  },
+  {
+    "name": "Critical error",
+    "category": "Success, error and status",
+    "code": "119",
+    "ms": 348,
+    "path": "sounds/08-success-error-and-status/119-critical-error.wav",
+    "use": "Data loss, crashes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/119-critical-error.wav",
+    "sha256": "4c63c85993ce74f72fedd411e3e601ac53348fc3ae9cf5e915826452d3e8c133"
+  },
+  {
+    "name": "Connection lost",
+    "category": "Success, error and status",
+    "code": "120",
+    "ms": 454,
+    "path": "sounds/08-success-error-and-status/120-connection-lost.wav",
+    "use": "Offline",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/120-connection-lost.wav",
+    "sha256": "2d82a4d878d89aea105dfe43da6125f8af6e4b30510a03deab376e0df55b7c5b"
+  },
+  {
+    "name": "Connection restored",
+    "category": "Success, error and status",
+    "code": "121",
+    "ms": 420,
+    "path": "sounds/08-success-error-and-status/121-connection-restored.wav",
+    "use": "Back online",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/121-connection-restored.wav",
+    "sha256": "adeff34114b379cfbc5d9251e2a4c3165bb2beca64ecc6f73a7db024e555d87e"
+  },
+  {
+    "name": "Access granted",
+    "category": "Success, error and status",
+    "code": "122",
+    "ms": 299,
+    "path": "sounds/08-success-error-and-status/122-access-granted.wav",
+    "use": "Permissions approved",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/122-access-granted.wav",
+    "sha256": "81377e19004b6deae59868b0a7b79affd4be08c6774994593f99744ee3a47142"
+  },
+  {
+    "name": "Session expired",
+    "category": "Success, error and status",
+    "code": "123",
+    "ms": 555,
+    "path": "sounds/08-success-error-and-status/123-session-expired.wav",
+    "use": "Auto logout",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/08-success-error-and-status/123-session-expired.wav",
+    "sha256": "c9d0a9ecb4430e2a2a63ce997148174da38cab58ca0771af084e726401cd0ffc"
+  },
+  {
+    "name": "Drag start",
+    "category": "Actions and file handling",
+    "code": "124",
+    "ms": 101,
+    "path": "sounds/09-actions-and-file-handling/124-drag-start.wav",
+    "use": "Picking up items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/124-drag-start.wav",
+    "sha256": "f53ca668d8402040f1915e316381cad8ecbba22fa50d042cf7b0ed9c798d0b14"
+  },
+  {
+    "name": "Drop",
+    "category": "Actions and file handling",
+    "code": "125",
+    "ms": 114,
+    "path": "sounds/09-actions-and-file-handling/125-drop.wav",
+    "use": "Placing items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/125-drop.wav",
+    "sha256": "4386b01ecd81cba848771147e7b65774ae0c87bd816e114f230cf449d9339c26"
+  },
+  {
+    "name": "Snap to grid",
+    "category": "Actions and file handling",
+    "code": "126",
+    "ms": 44,
+    "path": "sounds/09-actions-and-file-handling/126-snap-to-grid.wav",
+    "use": "Layout and design tools",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/126-snap-to-grid.wav",
+    "sha256": "513b371c80d08c13effd3f3d5740997f10356c6ef819dffde62ac617d6254ff5"
+  },
+  {
+    "name": "Copy",
+    "category": "Actions and file handling",
+    "code": "127",
+    "ms": 103,
+    "path": "sounds/09-actions-and-file-handling/127-copy.wav",
+    "use": "Clipboard copy",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/127-copy.wav",
+    "sha256": "6d71dcc4ceec120862675ae5a0a2bad8cf4b49d713bcea1b3cdca010c9a9d145"
+  },
+  {
+    "name": "Paste",
+    "category": "Actions and file handling",
+    "code": "128",
+    "ms": 90,
+    "path": "sounds/09-actions-and-file-handling/128-paste.wav",
+    "use": "Clipboard paste",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/128-paste.wav",
+    "sha256": "dc2082f5e0fca1f6dff06180241222b74474d63f95d896f125cf07a7439d939c"
+  },
+  {
+    "name": "Cut",
+    "category": "Actions and file handling",
+    "code": "129",
+    "ms": 65,
+    "path": "sounds/09-actions-and-file-handling/129-cut.wav",
+    "use": "Clipboard cut",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/129-cut.wav",
+    "sha256": "6f1fbed1b7772d15dbac6ddc8322ede5f5becee134032141348d5932d69f3503"
+  },
+  {
+    "name": "Undo",
+    "category": "Actions and file handling",
+    "code": "130",
+    "ms": 155,
+    "path": "sounds/09-actions-and-file-handling/130-undo.wav",
+    "use": "Reverting actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/130-undo.wav",
+    "sha256": "6ab5d260da3e6d4c68e116683e64dd83820ea604ad1ff80a22538dc6592d619b"
+  },
+  {
+    "name": "Redo",
+    "category": "Actions and file handling",
+    "code": "131",
+    "ms": 146,
+    "path": "sounds/09-actions-and-file-handling/131-redo.wav",
+    "use": "Reapplying actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/131-redo.wav",
+    "sha256": "56857a6fc86d9f26fb6d4cfbc169f6bb2d321c9d9904c644ec04aa4e9ed96572"
+  },
+  {
+    "name": "Delete",
+    "category": "Actions and file handling",
+    "code": "132",
+    "ms": 70,
+    "path": "sounds/09-actions-and-file-handling/132-delete.wav",
+    "use": "Removing items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/132-delete.wav",
+    "sha256": "fb922b02c9d3b4e32233e081c174eaf6f0b6439a1e276b9b63fc64a02e7e4231"
+  },
+  {
+    "name": "Trash empty",
+    "category": "Actions and file handling",
+    "code": "133",
+    "ms": 170,
+    "path": "sounds/09-actions-and-file-handling/133-trash-empty.wav",
+    "use": "Emptying the trash",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/133-trash-empty.wav",
+    "sha256": "f3502c7922a529912bac27a342fcb67eeb74e5e1ab963ad84e5e6cecef1e93ab"
+  },
+  {
+    "name": "Restore",
+    "category": "Actions and file handling",
+    "code": "134",
+    "ms": 165,
+    "path": "sounds/09-actions-and-file-handling/134-restore.wav",
+    "use": "Recovering deleted items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/134-restore.wav",
+    "sha256": "c659712821eb1a25075de4e084595249650cbd5f3a617d3d6476d412b3c988ab"
+  },
+  {
+    "name": "Archive",
+    "category": "Actions and file handling",
+    "code": "135",
+    "ms": 106,
+    "path": "sounds/09-actions-and-file-handling/135-archive.wav",
+    "use": "Archiving items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/135-archive.wav",
+    "sha256": "3d197913f356c5335c8edcf1d870fd56555aa78dfb252e2fe28b8dfdb70b7a7f"
+  },
+  {
+    "name": "Move",
+    "category": "Actions and file handling",
+    "code": "136",
+    "ms": 128,
+    "path": "sounds/09-actions-and-file-handling/136-move.wav",
+    "use": "Moving between folders",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/136-move.wav",
+    "sha256": "bd0f6cdd8c23f7fb656d6770c59b17834fbd47b769066c89f5e042f07ffb8bee"
+  },
+  {
+    "name": "Duplicate",
+    "category": "Actions and file handling",
+    "code": "137",
+    "ms": 116,
+    "path": "sounds/09-actions-and-file-handling/137-duplicate.wav",
+    "use": "Copying items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/137-duplicate.wav",
+    "sha256": "ffb56a4fcd60ce12e83b38fdb7b123d6ab3f56f087ea326f7e6def1cf905ae4b"
+  },
+  {
+    "name": "Rename",
+    "category": "Actions and file handling",
+    "code": "138",
+    "ms": 68,
+    "path": "sounds/09-actions-and-file-handling/138-rename.wav",
+    "use": "Renaming files",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/138-rename.wav",
+    "sha256": "3f9077fed9ea4f944ec02b62f062815f4d4f22e861a91f62f60ed4f87cb293ad"
+  },
+  {
+    "name": "Share",
+    "category": "Actions and file handling",
+    "code": "139",
+    "ms": 169,
+    "path": "sounds/09-actions-and-file-handling/139-share.wav",
+    "use": "Share sheet",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/139-share.wav",
+    "sha256": "fac30a131ca011c64cf7fc3016d7619389cbfee6950a725d4d01aaea86dd23fb"
+  },
+  {
+    "name": "Send",
+    "category": "Actions and file handling",
+    "code": "140",
+    "ms": 102,
+    "path": "sounds/09-actions-and-file-handling/140-send.wav",
+    "use": "Sending content",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/140-send.wav",
+    "sha256": "f0d14738eae43b783f0451a715776ff112e40683fa240f9fe808f7a14bce25b3"
+  },
+  {
+    "name": "Upload",
+    "category": "Actions and file handling",
+    "code": "141",
+    "ms": 206,
+    "path": "sounds/09-actions-and-file-handling/141-upload.wav",
+    "use": "File uploads",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/141-upload.wav",
+    "sha256": "7bf89b2d9c270ec996e81fb0c5d282ee573945dd1d6cf0efef0c17974bacda52"
+  },
+  {
+    "name": "Download",
+    "category": "Actions and file handling",
+    "code": "142",
+    "ms": 200,
+    "path": "sounds/09-actions-and-file-handling/142-download.wav",
+    "use": "File downloads",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/142-download.wav",
+    "sha256": "fba0eb036ca9ece9fc6565eb41aff70bfbade3919538fd6f90b43c043c1a04e6"
+  },
+  {
+    "name": "Attach file",
+    "category": "Actions and file handling",
+    "code": "143",
+    "ms": 79,
+    "path": "sounds/09-actions-and-file-handling/143-attach-file.wav",
+    "use": "Adding attachments",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/143-attach-file.wav",
+    "sha256": "160ca47e3e1063cad48888d4995f9627bf7b370d8f9f4a2bf713996a6a06bac6"
+  },
+  {
+    "name": "Print",
+    "category": "Actions and file handling",
+    "code": "144",
+    "ms": 302,
+    "path": "sounds/09-actions-and-file-handling/144-print.wav",
+    "use": "Print actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/144-print.wav",
+    "sha256": "97ac96a462378e0216fe308d65223bb25fc0c81af66c28e976d1e4c36d260f8e"
+  },
+  {
+    "name": "Search",
+    "category": "Actions and file handling",
+    "code": "145",
+    "ms": 138,
+    "path": "sounds/09-actions-and-file-handling/145-search.wav",
+    "use": "Starting a search",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/145-search.wav",
+    "sha256": "f2b1061ecba125d5978d922515fd4980dd599c38487d3293d9c735d8cd5803f8"
+  },
+  {
+    "name": "Refresh",
+    "category": "Actions and file handling",
+    "code": "146",
+    "ms": 229,
+    "path": "sounds/09-actions-and-file-handling/146-refresh.wav",
+    "use": "Reload buttons",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/146-refresh.wav",
+    "sha256": "f043dbbbda0d596db9c50295d1da8363e17f8c9c063b812864913f56173255c9"
+  },
+  {
+    "name": "Pin",
+    "category": "Actions and file handling",
+    "code": "147",
+    "ms": 77,
+    "path": "sounds/09-actions-and-file-handling/147-pin.wav",
+    "use": "Pinning items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/147-pin.wav",
+    "sha256": "444a4221ae8582674f349e318e3fd3ebd4da60425c814420d666bde1472f43ec"
+  },
+  {
+    "name": "Bookmark",
+    "category": "Actions and file handling",
+    "code": "148",
+    "ms": 69,
+    "path": "sounds/09-actions-and-file-handling/148-bookmark.wav",
+    "use": "Saving for later",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/148-bookmark.wav",
+    "sha256": "8a675c9fe25249d5ef615025eaae2687427c7d9ce83375b7721cda322e933771"
+  },
+  {
+    "name": "Zoom in",
+    "category": "Actions and file handling",
+    "code": "149",
+    "ms": 128,
+    "path": "sounds/09-actions-and-file-handling/149-zoom-in.wav",
+    "use": "Maps, images",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/149-zoom-in.wav",
+    "sha256": "8459ddd5481a184c7c22119350e42a03e6c4d621d5e2307cfa48e6936218b06a"
+  },
+  {
+    "name": "Zoom out",
+    "category": "Actions and file handling",
+    "code": "150",
+    "ms": 128,
+    "path": "sounds/09-actions-and-file-handling/150-zoom-out.wav",
+    "use": "Maps, images",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/150-zoom-out.wav",
+    "sha256": "b2e58297fb7424713332fa18eb3c2b3ba1d0e9b023752974ce528d1f567841f6"
+  },
+  {
+    "name": "Expand",
+    "category": "Actions and file handling",
+    "code": "151",
+    "ms": 115,
+    "path": "sounds/09-actions-and-file-handling/151-expand.wav",
+    "use": "Accordions, panels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/151-expand.wav",
+    "sha256": "c4d0eea61fc3026231377500e1561d29f7ab62c95c8d0d323b2a3b556dd22dfa"
+  },
+  {
+    "name": "Collapse",
+    "category": "Actions and file handling",
+    "code": "152",
+    "ms": 108,
+    "path": "sounds/09-actions-and-file-handling/152-collapse.wav",
+    "use": "Accordions, panels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/09-actions-and-file-handling/152-collapse.wav",
+    "sha256": "87eaea0c25e3caf5c3f06289a1d22bb959ce09d5773292679bddc06e7d80142f"
+  },
+  {
+    "name": "Loading start",
+    "category": "Loading and progress",
+    "code": "153",
+    "ms": 274,
+    "path": "sounds/10-loading-and-progress/153-loading-start.wav",
+    "use": "Beginning a process",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/153-loading-start.wav",
+    "sha256": "d59c3e9ba859de91354e1e0c4bee549eff8463b4515d9ed3afc4ef9d288e7f51"
+  },
+  {
+    "name": "Loading done",
+    "category": "Loading and progress",
+    "code": "154",
+    "ms": 255,
+    "path": "sounds/10-loading-and-progress/154-loading-done.wav",
+    "use": "Process finished",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/154-loading-done.wav",
+    "sha256": "293cfda8cace48ffbce130281a699b1b19faf33e1fb5a66427fe53aa9870e8bb"
+  },
+  {
+    "name": "Loading loop",
+    "category": "Loading and progress",
+    "code": "155",
+    "ms": 1200,
+    "path": "sounds/10-loading-and-progress/155-loading-loop.wav",
+    "use": "Long waits",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/155-loading-loop.wav",
+    "sha256": "0f1ea73b3ac640077889d76cc5690ae6748b52726980ab3597d5b6a166ca795e"
+  },
+  {
+    "name": "Progress tick",
+    "category": "Loading and progress",
+    "code": "156",
+    "ms": 21,
+    "path": "sounds/10-loading-and-progress/156-progress-tick.wav",
+    "use": "Step-by-step progress",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/156-progress-tick.wav",
+    "sha256": "020cbbdbc348a9c4d641428e915db4fe3a2f6e98019e938ae4539332e59882fe"
+  },
+  {
+    "name": "Progress milestone",
+    "category": "Loading and progress",
+    "code": "157",
+    "ms": 151,
+    "path": "sounds/10-loading-and-progress/157-progress-milestone.wav",
+    "use": "Steps at 25, 50 and 75 percent",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/157-progress-milestone.wav",
+    "sha256": "3574a4e46dccece325c22cc8561d5199d2b1072c531884b9f1c056470ea890fb"
+  },
+  {
+    "name": "Progress complete",
+    "category": "Loading and progress",
+    "code": "158",
+    "ms": 439,
+    "path": "sounds/10-loading-and-progress/158-progress-complete.wav",
+    "use": "100 percent reached",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/158-progress-complete.wav",
+    "sha256": "8296987b371d42b80cecea88c8f05783439565cb0de0565c2c5188397df4acd9"
+  },
+  {
+    "name": "Pull-to-refresh pull",
+    "category": "Loading and progress",
+    "code": "159",
+    "ms": 222,
+    "path": "sounds/10-loading-and-progress/159-pull-to-refresh-pull.wav",
+    "use": "Mobile lists",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/159-pull-to-refresh-pull.wav",
+    "sha256": "b40f70c8bf31c63707f29be5fa4aa0718f27b6c5362b1d8312ff07288cf19003"
+  },
+  {
+    "name": "Pull-to-refresh release",
+    "category": "Loading and progress",
+    "code": "160",
+    "ms": 83,
+    "path": "sounds/10-loading-and-progress/160-pull-to-refresh-release.wav",
+    "use": "Mobile lists",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/160-pull-to-refresh-release.wav",
+    "sha256": "e183351864196c9de3acd10bec1b001d8e3d050f02c87e1348b791a454565ca5"
+  },
+  {
+    "name": "Refresh done",
+    "category": "Loading and progress",
+    "code": "161",
+    "ms": 236,
+    "path": "sounds/10-loading-and-progress/161-refresh-done.wav",
+    "use": "Content updated",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/161-refresh-done.wav",
+    "sha256": "ea9aaed3224577fe69778bfa70d11b3e91770202dd38759d6159f2563b043884"
+  },
+  {
+    "name": "Processing",
+    "category": "Loading and progress",
+    "code": "162",
+    "ms": 497,
+    "path": "sounds/10-loading-and-progress/162-processing.wav",
+    "use": "Background work",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/162-processing.wav",
+    "sha256": "f6d16f31acf86480a30d7d4bec67c77f32198b0956ef5d7ef78b5683acf9411b"
+  },
+  {
+    "name": "Install complete",
+    "category": "Loading and progress",
+    "code": "163",
+    "ms": 737,
+    "path": "sounds/10-loading-and-progress/163-install-complete.wav",
+    "use": "App or plugin installs",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/163-install-complete.wav",
+    "sha256": "d5db502d3f66347ac3bc593f6370a45f4142d65106bd3ceed1303607b1420e03"
+  },
+  {
+    "name": "Skeleton shimmer",
+    "category": "Loading and progress",
+    "code": "164",
+    "ms": 447,
+    "path": "sounds/10-loading-and-progress/164-skeleton-shimmer.wav",
+    "use": "Loading placeholders",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/10-loading-and-progress/164-skeleton-shimmer.wav",
+    "sha256": "93b5e34e9814eedcc44cfdd40b8ce4d67f282410822ac1578a98e3a115d20f50"
+  },
+  {
+    "name": "Add to cart",
+    "category": "E-commerce",
+    "code": "165",
+    "ms": 93,
+    "path": "sounds/11-e-commerce/165-add-to-cart.wav",
+    "use": "Product pages",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/165-add-to-cart.wav",
+    "sha256": "1fef50c1515ce373862e771063f93bd369b75350662888da1429c4efe0214c55"
+  },
+  {
+    "name": "Remove from cart",
+    "category": "E-commerce",
+    "code": "166",
+    "ms": 95,
+    "path": "sounds/11-e-commerce/166-remove-from-cart.wav",
+    "use": "Cart edits",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/166-remove-from-cart.wav",
+    "sha256": "e66fca398ffc76c9e32e161c0aedbb5d37cb1cb822fec4fc9a5122002095e5f8"
+  },
+  {
+    "name": "Cart open",
+    "category": "E-commerce",
+    "code": "167",
+    "ms": 149,
+    "path": "sounds/11-e-commerce/167-cart-open.wav",
+    "use": "Mini-cart drawer",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/167-cart-open.wav",
+    "sha256": "69c5ef0e7c3960b397c1168e3bc787d96f762effa0c7ed1f3e2d475b2d9c8e1c"
+  },
+  {
+    "name": "Checkout start",
+    "category": "E-commerce",
+    "code": "168",
+    "ms": 207,
+    "path": "sounds/11-e-commerce/168-checkout-start.wav",
+    "use": "Beginning checkout",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/168-checkout-start.wav",
+    "sha256": "b9cf824131601139ca238e898b47f47968b53c6a31081afe727e16ad4db4f58f"
+  },
+  {
+    "name": "Coupon applied",
+    "category": "E-commerce",
+    "code": "169",
+    "ms": 247,
+    "path": "sounds/11-e-commerce/169-coupon-applied.wav",
+    "use": "Discount codes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/169-coupon-applied.wav",
+    "sha256": "ab30c36f3a92b747764f605656e2fd50ecdda217e01b457b8dc0b196fd1c0c4d"
+  },
+  {
+    "name": "Order placed",
+    "category": "E-commerce",
+    "code": "170",
+    "ms": 708,
+    "path": "sounds/11-e-commerce/170-order-placed.wav",
+    "use": "Order confirmation",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/170-order-placed.wav",
+    "sha256": "c1d91ee7307c544e11943c8fc3de68f0624061db86b9475bae61f91b60aea717"
+  },
+  {
+    "name": "Card swipe",
+    "category": "E-commerce",
+    "code": "171",
+    "ms": 160,
+    "path": "sounds/11-e-commerce/171-card-swipe.wav",
+    "use": "Payment entry",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/171-card-swipe.wav",
+    "sha256": "486cc1117fb2f89f98efc043e787cff276f07e7311d5bf095e6c301b588fc67f"
+  },
+  {
+    "name": "Payment failed",
+    "category": "E-commerce",
+    "code": "172",
+    "ms": 266,
+    "path": "sounds/11-e-commerce/172-payment-failed.wav",
+    "use": "Declined cards",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/172-payment-failed.wav",
+    "sha256": "5d08b6cff971cbd3b57e6b5ab7a53c08a00228dc611425a8a8bbc2c123609bd1"
+  },
+  {
+    "name": "Price drop",
+    "category": "E-commerce",
+    "code": "173",
+    "ms": 132,
+    "path": "sounds/11-e-commerce/173-price-drop.wav",
+    "use": "Deal alerts",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/173-price-drop.wav",
+    "sha256": "9aefabcb8f8f11146e5ca83c7f99885fcf5841af7cbd1f674625f9b73034242f"
+  },
+  {
+    "name": "Wishlist add",
+    "category": "E-commerce",
+    "code": "174",
+    "ms": 165,
+    "path": "sounds/11-e-commerce/174-wishlist-add.wav",
+    "use": "Saving items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/174-wishlist-add.wav",
+    "sha256": "df9bce9547b44c8bac9229b6cce6f078f263191e574195d58d6675f0edb02c86"
+  },
+  {
+    "name": "Cash register",
+    "category": "E-commerce",
+    "code": "175",
+    "ms": 394,
+    "path": "sounds/11-e-commerce/175-cash-register.wav",
+    "use": "Sales, retail themes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/175-cash-register.wav",
+    "sha256": "023186f7434517e9637b1698170d14dca4ba65b43a0271aac8f69a83aba8f9e5"
+  },
+  {
+    "name": "Delivery update",
+    "category": "E-commerce",
+    "code": "176",
+    "ms": 424,
+    "path": "sounds/11-e-commerce/176-delivery-update.wav",
+    "use": "Order tracking",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/176-delivery-update.wav",
+    "sha256": "20914c1568e5c2bfda2aec9d06c57c7c437edd10a18b79d7223544a0df19e961"
+  },
+  {
+    "name": "Review submit",
+    "category": "E-commerce",
+    "code": "177",
+    "ms": 271,
+    "path": "sounds/11-e-commerce/177-review-submit.wav",
+    "use": "Rating products",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/177-review-submit.wav",
+    "sha256": "c9730c3dc06fa96a15a0e20d88164ba3eae11e71f382c961618f888c42046819"
+  },
+  {
+    "name": "Gift unwrap",
+    "category": "E-commerce",
+    "code": "178",
+    "ms": 358,
+    "path": "sounds/11-e-commerce/178-gift-unwrap.wav",
+    "use": "Gift or reward reveals",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/11-e-commerce/178-gift-unwrap.wav",
+    "sha256": "0254cab7204b8682fc71d297399130aedd3a80facb6512024a118cf2f8027fbb"
+  },
+  {
+    "name": "Typing indicator",
+    "category": "Messaging and social",
+    "code": "179",
+    "ms": 343,
+    "path": "sounds/12-messaging-and-social/179-typing-indicator.wav",
+    "use": "Someone is typing",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/179-typing-indicator.wav",
+    "sha256": "c828f509e08a7297db6cefb050734c8ebfc705a4a3c4650b0d5b59381f26a8f5"
+  },
+  {
+    "name": "Reaction add",
+    "category": "Messaging and social",
+    "code": "180",
+    "ms": 123,
+    "path": "sounds/12-messaging-and-social/180-reaction-add.wav",
+    "use": "Emoji reactions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/180-reaction-add.wav",
+    "sha256": "8f4a042f41f83c1eaafffecc5a3166a09cfaea05abab67b989fa253dac21ceb7"
+  },
+  {
+    "name": "Emoji send",
+    "category": "Messaging and social",
+    "code": "181",
+    "ms": 170,
+    "path": "sounds/12-messaging-and-social/181-emoji-send.wav",
+    "use": "Sending emoji",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/181-emoji-send.wav",
+    "sha256": "2481919ee5be040338d52a8a5c0554808445710b535f22ed06297d17471ad6a4"
+  },
+  {
+    "name": "Incoming call",
+    "category": "Messaging and social",
+    "code": "182",
+    "ms": 1254,
+    "path": "sounds/12-messaging-and-social/182-incoming-call.wav",
+    "use": "Ringing",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/182-incoming-call.wav",
+    "sha256": "a7f301ea758df76b34894ef0977d1d63f03b4d46eb7655acbf5200ad497648e1"
+  },
+  {
+    "name": "Outgoing call",
+    "category": "Messaging and social",
+    "code": "183",
+    "ms": 933,
+    "path": "sounds/12-messaging-and-social/183-outgoing-call.wav",
+    "use": "Dialing",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/183-outgoing-call.wav",
+    "sha256": "fa8760e918ab0145b23d93a4ec63918a11939fe03a64aa7eba9cee05ffd6f727"
+  },
+  {
+    "name": "Call connected",
+    "category": "Messaging and social",
+    "code": "184",
+    "ms": 286,
+    "path": "sounds/12-messaging-and-social/184-call-connected.wav",
+    "use": "Call begins",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/184-call-connected.wav",
+    "sha256": "872da1f6793dc37a05573d2cad7a2685c50d6f53831245685d2e1ebfa49f2e6d"
+  },
+  {
+    "name": "Call ended",
+    "category": "Messaging and social",
+    "code": "185",
+    "ms": 272,
+    "path": "sounds/12-messaging-and-social/185-call-ended.wav",
+    "use": "Call hangs up",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/185-call-ended.wav",
+    "sha256": "025250d78eb11a28c4f07130041e2af38169a507d12564c14cacf9a091122675"
+  },
+  {
+    "name": "Mute",
+    "category": "Messaging and social",
+    "code": "186",
+    "ms": 58,
+    "path": "sounds/12-messaging-and-social/186-mute.wav",
+    "use": "Mic off",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/186-mute.wav",
+    "sha256": "98499f2e9f6a81cc0193be6c0820d678d6998b0e64d280b9021e32703a8a57f3"
+  },
+  {
+    "name": "Unmute",
+    "category": "Messaging and social",
+    "code": "187",
+    "ms": 59,
+    "path": "sounds/12-messaging-and-social/187-unmute.wav",
+    "use": "Mic on",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/187-unmute.wav",
+    "sha256": "eb49751b8c1ae3a6ec4953fdf7842e80e476bc83a88de3b6b5321d9ccc47fe5d"
+  },
+  {
+    "name": "Camera on",
+    "category": "Messaging and social",
+    "code": "188",
+    "ms": 90,
+    "path": "sounds/12-messaging-and-social/188-camera-on.wav",
+    "use": "Video enabled",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/188-camera-on.wav",
+    "sha256": "2a8ee970bcd12fa5517814a55b7221a9d2f0cb825203a2b38253677e1826b271"
+  },
+  {
+    "name": "Camera off",
+    "category": "Messaging and social",
+    "code": "189",
+    "ms": 97,
+    "path": "sounds/12-messaging-and-social/189-camera-off.wav",
+    "use": "Video disabled",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/189-camera-off.wav",
+    "sha256": "0bb28ad6da1ac885f10385a4dccb1208b4854e942e205de6f03a530972fef527"
+  },
+  {
+    "name": "Voice message start",
+    "category": "Messaging and social",
+    "code": "190",
+    "ms": 153,
+    "path": "sounds/12-messaging-and-social/190-voice-message-start.wav",
+    "use": "Recording begins",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/190-voice-message-start.wav",
+    "sha256": "2bebd1c09f87373562ec054412dcab6a74140ee72788d660b873c5798627d4ba"
+  },
+  {
+    "name": "Voice message send",
+    "category": "Messaging and social",
+    "code": "191",
+    "ms": 150,
+    "path": "sounds/12-messaging-and-social/191-voice-message-send.wav",
+    "use": "Recording sent",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/191-voice-message-send.wav",
+    "sha256": "8595d11c52ecc87408aa857fa4a1a5dd0f50365072d39b65734898db9673716b"
+  },
+  {
+    "name": "Follow",
+    "category": "Messaging and social",
+    "code": "192",
+    "ms": 309,
+    "path": "sounds/12-messaging-and-social/192-follow.wav",
+    "use": "Following someone",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/192-follow.wav",
+    "sha256": "6db7febecf79e867ac30788e4a827b73adaa4bc3eebd7fa242ba9f6a2f1397d0"
+  },
+  {
+    "name": "New comment",
+    "category": "Messaging and social",
+    "code": "193",
+    "ms": 189,
+    "path": "sounds/12-messaging-and-social/193-new-comment.wav",
+    "use": "Comment received",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/193-new-comment.wav",
+    "sha256": "aaa502360766b2ebbedfd4884f524f338afdb878af155916c4ce301e9cdca116"
+  },
+  {
+    "name": "New follower",
+    "category": "Messaging and social",
+    "code": "194",
+    "ms": 406,
+    "path": "sounds/12-messaging-and-social/194-new-follower.wav",
+    "use": "Follower alert",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/12-messaging-and-social/194-new-follower.wav",
+    "sha256": "a374b7328e01b3f61780f6d5f1d454189bcf77b345a50b380ee59bebd9672333"
+  },
+  {
+    "name": "Coin",
+    "category": "Games and rewards",
+    "code": "195",
+    "ms": 275,
+    "path": "sounds/13-games-and-rewards/195-coin.wav",
+    "use": "Currency pickups",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/195-coin.wav",
+    "sha256": "77bdba610c4e3806e272f72f206c51f9fccc3bf203cdff428d91828c7a1a4dfc"
+  },
+  {
+    "name": "Level up",
+    "category": "Games and rewards",
+    "code": "196",
+    "ms": 457,
+    "path": "sounds/13-games-and-rewards/196-level-up.wav",
+    "use": "Progression",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/196-level-up.wav",
+    "sha256": "ced8c7db3c71cbd4d7950a624ce3bf70cdcc9c639787452ad9ae382765049b73"
+  },
+  {
+    "name": "Chest open",
+    "category": "Games and rewards",
+    "code": "197",
+    "ms": 497,
+    "path": "sounds/13-games-and-rewards/197-chest-open.wav",
+    "use": "Loot and rewards",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/197-chest-open.wav",
+    "sha256": "b7bf394410c623262ddf0a5381fb7f4a30f50b7259f77ddc650974e84ecd5841"
+  },
+  {
+    "name": "XP gain",
+    "category": "Games and rewards",
+    "code": "198",
+    "ms": 98,
+    "path": "sounds/13-games-and-rewards/198-xp-gain.wav",
+    "use": "Experience points",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/198-xp-gain.wav",
+    "sha256": "2df04f8c79a21f63038a49535d624eba36d9a8d22c6fde7dad75756b75f51f63"
+  },
+  {
+    "name": "Achievement unlock",
+    "category": "Games and rewards",
+    "code": "199",
+    "ms": 738,
+    "path": "sounds/13-games-and-rewards/199-achievement-unlock.wav",
+    "use": "Badges and trophies",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/199-achievement-unlock.wav",
+    "sha256": "37bbe1d379e425e69620ea63db1b9cbfc51d8ca4483e55771213eabe25ed28f3"
+  },
+  {
+    "name": "Star collect",
+    "category": "Games and rewards",
+    "code": "200",
+    "ms": 215,
+    "path": "sounds/13-games-and-rewards/200-star-collect.wav",
+    "use": "Collectibles",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/200-star-collect.wav",
+    "sha256": "bd36f205d1d3e1cef3891625dac1af30c2751ae7b4e3d861946c57ad5dcef954"
+  },
+  {
+    "name": "Power-up",
+    "category": "Games and rewards",
+    "code": "201",
+    "ms": 241,
+    "path": "sounds/13-games-and-rewards/201-power-up.wav",
+    "use": "Boosts",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/201-power-up.wav",
+    "sha256": "a27243b6e8cf496b48c3eb8890e176d982003738d2295d25e9a68b504db0e41e"
+  },
+  {
+    "name": "Combo",
+    "category": "Games and rewards",
+    "code": "202",
+    "ms": 198,
+    "path": "sounds/13-games-and-rewards/202-combo.wav",
+    "use": "Chained actions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/202-combo.wav",
+    "sha256": "5c11c65057811b75ba5eb8aa4f686edca32c3b1bbe48631c91b016d4d0134285"
+  },
+  {
+    "name": "Streak",
+    "category": "Games and rewards",
+    "code": "203",
+    "ms": 266,
+    "path": "sounds/13-games-and-rewards/203-streak.wav",
+    "use": "Daily streaks",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/203-streak.wav",
+    "sha256": "beb0c5cefa2cb364aa8d9f5d470d466f751e665d339a16f01f682df877ee6194"
+  },
+  {
+    "name": "Score tick",
+    "category": "Games and rewards",
+    "code": "204",
+    "ms": 25,
+    "path": "sounds/13-games-and-rewards/204-score-tick.wav",
+    "use": "Score counting",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/204-score-tick.wav",
+    "sha256": "fbafecf754b91b0e090856904692ab4f833aad0cbff116572e1e86b51c1eeba8"
+  },
+  {
+    "name": "Life lost",
+    "category": "Games and rewards",
+    "code": "205",
+    "ms": 203,
+    "path": "sounds/13-games-and-rewards/205-life-lost.wav",
+    "use": "Failure states",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/205-life-lost.wav",
+    "sha256": "37d584b4aea8c7a52457e52d9a1db49805bf75c536a0162ed38cee1ae79a4828"
+  },
+  {
+    "name": "Game over",
+    "category": "Games and rewards",
+    "code": "206",
+    "ms": 866,
+    "path": "sounds/13-games-and-rewards/206-game-over.wav",
+    "use": "End of play",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/206-game-over.wav",
+    "sha256": "2ae105468acd17e60afeb0c73421f76b26b2b64346b891ff5add0407d09f73d0"
+  },
+  {
+    "name": "Victory",
+    "category": "Games and rewards",
+    "code": "207",
+    "ms": 871,
+    "path": "sounds/13-games-and-rewards/207-victory.wav",
+    "use": "Winning",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/207-victory.wav",
+    "sha256": "b7b624ebb4a16e2c834fd3ce144d24ce6936a9a5824253a17c21b2d8a3d56d7c"
+  },
+  {
+    "name": "Countdown beep",
+    "category": "Games and rewards",
+    "code": "208",
+    "ms": 174,
+    "path": "sounds/13-games-and-rewards/208-countdown-beep.wav",
+    "use": "Three-two-one timers",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/208-countdown-beep.wav",
+    "sha256": "ca4db62b0f00db85b09df4e9f4935470a7e6ebeacb5d7b1933b65b514442308b"
+  },
+  {
+    "name": "Go / start",
+    "category": "Games and rewards",
+    "code": "209",
+    "ms": 256,
+    "path": "sounds/13-games-and-rewards/209-go-start.wav",
+    "use": "Round begins",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/209-go-start.wav",
+    "sha256": "d31e138c4b2814edcbfd9a67bed4448040bf45bfcb445727826e8354187b091f"
+  },
+  {
+    "name": "Menu select",
+    "category": "Games and rewards",
+    "code": "210",
+    "ms": 101,
+    "path": "sounds/13-games-and-rewards/210-menu-select.wav",
+    "use": "Game menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/210-menu-select.wav",
+    "sha256": "a52fed4fff498297a80a93deabda9da1d3d95d783629be2efc5ed0966c6451e0"
+  },
+  {
+    "name": "Menu back",
+    "category": "Games and rewards",
+    "code": "211",
+    "ms": 110,
+    "path": "sounds/13-games-and-rewards/211-menu-back.wav",
+    "use": "Game menus",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/211-menu-back.wav",
+    "sha256": "2b0e4952696d23b9c6bb3af1248fd51495192f76444a0835bb0056730630d050"
+  },
+  {
+    "name": "Item equip",
+    "category": "Games and rewards",
+    "code": "212",
+    "ms": 150,
+    "path": "sounds/13-games-and-rewards/212-item-equip.wav",
+    "use": "Inventory",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/212-item-equip.wav",
+    "sha256": "19a597758f72ca6583a7e41331ef5455ea7e8be4ac8e59e38e3daf240b2fa005"
+  },
+  {
+    "name": "Item pickup",
+    "category": "Games and rewards",
+    "code": "213",
+    "ms": 136,
+    "path": "sounds/13-games-and-rewards/213-item-pickup.wav",
+    "use": "Inventory",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/13-games-and-rewards/213-item-pickup.wav",
+    "sha256": "0a7500786f6ce9ce6639d6f7989a3070f241efeedcc452e2e576cbab4af1046e"
+  },
+  {
+    "name": "Lock",
+    "category": "System and device feel",
+    "code": "214",
+    "ms": 117,
+    "path": "sounds/14-system-and-device-feel/214-lock.wav",
+    "use": "Locking a screen or item",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/214-lock.wav",
+    "sha256": "41b556fc675c6abf78d2b18388cbdc42e53464d85458023c1b5888c17332af6f"
+  },
+  {
+    "name": "Unlock",
+    "category": "System and device feel",
+    "code": "215",
+    "ms": 110,
+    "path": "sounds/14-system-and-device-feel/215-unlock.wav",
+    "use": "Unlocking",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/215-unlock.wav",
+    "sha256": "3f5864524cb2dacc0530d51a0c1c12fc17dd592a48f5f99daffb4193ca11ed11"
+  },
+  {
+    "name": "Biometric success",
+    "category": "System and device feel",
+    "code": "216",
+    "ms": 251,
+    "path": "sounds/14-system-and-device-feel/216-biometric-success.wav",
+    "use": "Face or fingerprint pass",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/216-biometric-success.wav",
+    "sha256": "8d8baeb78574509e0872bcb4b07d2c6fdb8044ed4b99e182d3f9d0a7adcc76b6"
+  },
+  {
+    "name": "Biometric fail",
+    "category": "System and device feel",
+    "code": "217",
+    "ms": 161,
+    "path": "sounds/14-system-and-device-feel/217-biometric-fail.wav",
+    "use": "Face or fingerprint fail",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/217-biometric-fail.wav",
+    "sha256": "23e026382ba1eda801134b8d1c6312d45129cf09d33f2ad6f0d3cec31a7d176e"
+  },
+  {
+    "name": "Power on",
+    "category": "System and device feel",
+    "code": "218",
+    "ms": 587,
+    "path": "sounds/14-system-and-device-feel/218-power-on.wav",
+    "use": "Starting up",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/218-power-on.wav",
+    "sha256": "c20fbd260f04a22e2a4414b6f6cc8bdc7c9369a2fc9017327fb2aeffa6315ab8"
+  },
+  {
+    "name": "Power off",
+    "category": "System and device feel",
+    "code": "219",
+    "ms": 520,
+    "path": "sounds/14-system-and-device-feel/219-power-off.wav",
+    "use": "Shutting down",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/219-power-off.wav",
+    "sha256": "1cbf6061503322997bfd0262251b59a176e23d402274861dcbb8b03759bb7d45"
+  },
+  {
+    "name": "Boot",
+    "category": "System and device feel",
+    "code": "220",
+    "ms": 1063,
+    "path": "sounds/14-system-and-device-feel/220-boot.wav",
+    "use": "App or splash launch",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/220-boot.wav",
+    "sha256": "102f36959154526d340b5abbdb3a1a267b86cf42d8baf93bcbb279a0c48dcc7c"
+  },
+  {
+    "name": "Screenshot",
+    "category": "System and device feel",
+    "code": "221",
+    "ms": 75,
+    "path": "sounds/14-system-and-device-feel/221-screenshot.wav",
+    "use": "Capturing the screen",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/221-screenshot.wav",
+    "sha256": "54a407f13b0500d5a98473afed37cf6eee9de804313cb2da35f3e8cfed6bf029"
+  },
+  {
+    "name": "Camera shutter",
+    "category": "System and device feel",
+    "code": "222",
+    "ms": 152,
+    "path": "sounds/14-system-and-device-feel/222-camera-shutter.wav",
+    "use": "Photos",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/222-camera-shutter.wav",
+    "sha256": "76bce70f00a2f62504b698b27a27d6eb412950b5d5d42050e183352deb40aeff"
+  },
+  {
+    "name": "Camera focus",
+    "category": "System and device feel",
+    "code": "223",
+    "ms": 177,
+    "path": "sounds/14-system-and-device-feel/223-camera-focus.wav",
+    "use": "Camera apps",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/223-camera-focus.wav",
+    "sha256": "94bdd2cb4fb7fce65c511aa3d754288d061b2c99d216e7ea08018aae21d1e36c"
+  },
+  {
+    "name": "Record start",
+    "category": "System and device feel",
+    "code": "224",
+    "ms": 147,
+    "path": "sounds/14-system-and-device-feel/224-record-start.wav",
+    "use": "Recording begins",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/224-record-start.wav",
+    "sha256": "8952995b867e561cdeddaefcab736f53af2bdbf9524b9c75796218fd94e151c2"
+  },
+  {
+    "name": "Record stop",
+    "category": "System and device feel",
+    "code": "225",
+    "ms": 149,
+    "path": "sounds/14-system-and-device-feel/225-record-stop.wav",
+    "use": "Recording ends",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/225-record-stop.wav",
+    "sha256": "b732a4c04031e4ef783c7c7b4c4d29238e7f8315b7bcd6f9b9d4a3d7c919f30b"
+  },
+  {
+    "name": "Plug in",
+    "category": "System and device feel",
+    "code": "226",
+    "ms": 169,
+    "path": "sounds/14-system-and-device-feel/226-plug-in.wav",
+    "use": "Charging or connect",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/226-plug-in.wav",
+    "sha256": "b708242332d8de108cec98b2bbd1f91107805926c183d5feb1616900d630f5a8"
+  },
+  {
+    "name": "Low battery",
+    "category": "System and device feel",
+    "code": "227",
+    "ms": 330,
+    "path": "sounds/14-system-and-device-feel/227-low-battery.wav",
+    "use": "Power warnings",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/227-low-battery.wav",
+    "sha256": "f48500490af06a687d07af46f1c94b0c024f7da9e74a424546c806cbd8992c65"
+  },
+  {
+    "name": "Bluetooth connect",
+    "category": "System and device feel",
+    "code": "228",
+    "ms": 410,
+    "path": "sounds/14-system-and-device-feel/228-bluetooth-connect.wav",
+    "use": "Device pairing",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/228-bluetooth-connect.wav",
+    "sha256": "4fd1905e2716121abc13c5acb0a846630b58e43dad2c15ad9758fac4df9f47a4"
+  },
+  {
+    "name": "Bluetooth disconnect",
+    "category": "System and device feel",
+    "code": "229",
+    "ms": 421,
+    "path": "sounds/14-system-and-device-feel/229-bluetooth-disconnect.wav",
+    "use": "Device lost",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/14-system-and-device-feel/229-bluetooth-disconnect.wav",
+    "sha256": "4b53ba84b86f03994b3140007fc9ddf0ebf35f25059679d080316d2c54a7cfa6"
+  },
+  {
+    "name": "Sparkle",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "230",
+    "ms": 411,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/230-sparkle.wav",
+    "use": "Magic, new features",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/230-sparkle.wav",
+    "sha256": "1f72b302dd2e99b5294920f7d11dc91cdc5883e9be97926da4fda351ed126bc6"
+  },
+  {
+    "name": "Shimmer",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "231",
+    "ms": 658,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/231-shimmer.wav",
+    "use": "Premium reveals",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/231-shimmer.wav",
+    "sha256": "9a5f9fc1fed4836a0ae50349eb275dd606b5c9cfe619b331459c2df7e03aa000"
+  },
+  {
+    "name": "Glitch",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "232",
+    "ms": 203,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/232-glitch.wav",
+    "use": "Errors in techy brands",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/232-glitch.wav",
+    "sha256": "f442858e2173fff77a7de5968ee5836bb91d768345874d688b9f4d1331797940"
+  },
+  {
+    "name": "Scan",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "233",
+    "ms": 293,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/233-scan.wav",
+    "use": "Security and AI scans",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/233-scan.wav",
+    "sha256": "dea2f9284ceec4ef505bb1bea7ad9dec3301de4d4607b3f1ec32a445c5774758"
+  },
+  {
+    "name": "Data transfer",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "234",
+    "ms": 318,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/234-data-transfer.wav",
+    "use": "Syncing, networking",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/234-data-transfer.wav",
+    "sha256": "8830f87c9fb3f10c8919e5ccfcd96654bf52285d2a18b383558195534c03684d"
+  },
+  {
+    "name": "Hologram open",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "235",
+    "ms": 358,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/235-hologram-open.wav",
+    "use": "Futuristic panels",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/235-hologram-open.wav",
+    "sha256": "e6c20d6843a86e7acc3d28878c46fd5bad1d9fdef8d1c2d57627d43ffa0d2926"
+  },
+  {
+    "name": "Magic reveal",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "236",
+    "ms": 624,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/236-magic-reveal.wav",
+    "use": "Onboarding surprises",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/236-magic-reveal.wav",
+    "sha256": "127139414f0f836cd769e328bbadbc07cbae0025b5ab5ed69607463ce978bafc"
+  },
+  {
+    "name": "Energy charge",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "237",
+    "ms": 504,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/237-energy-charge.wav",
+    "use": "Power-ups, loading",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/237-energy-charge.wav",
+    "sha256": "f4b643db101a615c2b2247f79ca10827c6ad82b67e369d937e725834ecae8b43"
+  },
+  {
+    "name": "Warp",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "238",
+    "ms": 493,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/238-warp.wav",
+    "use": "Big transitions",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/238-warp.wav",
+    "sha256": "f7eaf06afd03775eadb9b2fee2f7c98cec5f524a931aa5b671af4f066ff72993"
+  },
+  {
+    "name": "Soft transition swell",
+    "category": "Atmospheric and sci-fi UI",
+    "code": "239",
+    "ms": 588,
+    "path": "sounds/15-atmospheric-and-sci-fi-ui/239-soft-transition-swell.wav",
+    "use": "Section changes",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/15-atmospheric-and-sci-fi-ui/239-soft-transition-swell.wav",
+    "sha256": "a9e489745b75c5524fe3e99dce75d063eff0a3a167cdf6fbdaa2b03dd0a7f4da"
+  },
+  {
+    "name": "Focus move",
+    "category": "Accessibility earcons",
+    "code": "240",
+    "ms": 67,
+    "path": "sounds/16-accessibility-earcons/240-focus-move.wav",
+    "use": "Keyboard navigation",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/240-focus-move.wav",
+    "sha256": "118228360f8cda96e37d52e5f98f241417999e26a1091220557e7027e41984da"
+  },
+  {
+    "name": "Focus on error",
+    "category": "Accessibility earcons",
+    "code": "241",
+    "ms": 182,
+    "path": "sounds/16-accessibility-earcons/241-focus-on-error.wav",
+    "use": "Jumping to a problem",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/241-focus-on-error.wav",
+    "sha256": "85db4ce63e6241cdb7433cc3fc9502956d1d34704033b76f7cf246752cc11b73"
+  },
+  {
+    "name": "Boundary reached",
+    "category": "Accessibility earcons",
+    "code": "242",
+    "ms": 147,
+    "path": "sounds/16-accessibility-earcons/242-boundary-reached.wav",
+    "use": "End of a list",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/242-boundary-reached.wav",
+    "sha256": "806652ace0514de1465bf69e6f18731002a644dcfda84fe3e5aed5d24d500737"
+  },
+  {
+    "name": "Selection confirm",
+    "category": "Accessibility earcons",
+    "code": "243",
+    "ms": 186,
+    "path": "sounds/16-accessibility-earcons/243-selection-confirm.wav",
+    "use": "Confirming a choice",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/243-selection-confirm.wav",
+    "sha256": "c0d45e137237801ff093f4a61c31a695b148f796c464bb555c5fcae9043d9462"
+  },
+  {
+    "name": "Item count tick",
+    "category": "Accessibility earcons",
+    "code": "244",
+    "ms": 54,
+    "path": "sounds/16-accessibility-earcons/244-item-count-tick.wav",
+    "use": "Counting list items",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/244-item-count-tick.wav",
+    "sha256": "b36c38125f729944ae4205d33f15738236e8edc6f81a8f4c8b87304b9a6b4e9b"
+  },
+  {
+    "name": "Navigation landmark",
+    "category": "Accessibility earcons",
+    "code": "245",
+    "ms": 309,
+    "path": "sounds/16-accessibility-earcons/245-navigation-landmark.wav",
+    "use": "Entering major sections",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/245-navigation-landmark.wav",
+    "sha256": "d25994a30d1dc09792640bf1f4bc5e3bbbfd8f8fca3b44793ea5a3f90eef373c"
+  },
+  {
+    "name": "Read start",
+    "category": "Accessibility earcons",
+    "code": "246",
+    "ms": 275,
+    "path": "sounds/16-accessibility-earcons/246-read-start.wav",
+    "use": "Start of reading",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/246-read-start.wav",
+    "sha256": "aeffe6ca3f148d6763dc834874026e337d85164bba603c484685ae882e2842e2"
+  },
+  {
+    "name": "Read end",
+    "category": "Accessibility earcons",
+    "code": "247",
+    "ms": 273,
+    "path": "sounds/16-accessibility-earcons/247-read-end.wav",
+    "use": "End of reading",
+    "url": "https://raw.githubusercontent.com/abhishek1734/Haptic-Sound/main/sounds/16-accessibility-earcons/247-read-end.wav",
+    "sha256": "d49b3835402ecc1de728dd312e5cad9be1a0f222d07a3b26f8efc0bc64e54456"
+  }
+]

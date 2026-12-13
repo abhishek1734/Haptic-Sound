@@ -193,10 +193,21 @@ main{width:min(1480px,93%)}
 }
 #library #filterbox #create{grid-column:1/-1;width:100%;margin:12px 0 0;min-height:46px}
 #library #results .filters{min-height:24px;margin:0 0 14px}
+#ai{max-width:1120px;margin:auto}
+#ai .panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,72px);padding:clamp(20px,4vw,44px);align-items:center}
+#ai p{font-size:16px;line-height:1.6;color:var(--g);margin:0 0 18px}
+#ai a,.terms a{color:var(--m);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#ai a:hover,.terms a:hover{color:white}
+#ai blockquote{font-size:clamp(17px,1.6vw,21px);line-height:1.5;margin:10px 0 0}
+#ai .source{display:block;font:14px/1.6 monospace}
+.terms{color:var(--g);font-size:14px;margin:-10px 0 24px}
+@media(max-width:780px){#ai .panel{grid-template-columns:1fr}}
+@media(max-width:1190px){nav .row a[href="#ai"]{display:none}}
 </style>
-<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a></div></nav><div id=egg role=status aria-live=polite hidden></div>
+<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a></div></nav><div id=egg role=status aria-live=polite hidden></div>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V3.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>247 original sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
+<div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a> · <a href="#ai">Use with AI</a></div>
 <div class="browse" id="browse">
 <aside id="filterbox" aria-label="Library filters">
 <div class="line filterTitle"><strong>Filters</strong><button id=clear hidden>Reset filters</button></div>
@@ -225,7 +236,14 @@ main{width:min(1480px,93%)}
 <div id=grid></div></div></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
-<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
+<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section>
+<section id="ai"><div class=tag>03 &nbsp; / &nbsp; Integrate</div><h2>Use with AI</h2>
+<div class=panel><div><p>Give your coding agent this public GitHub link and tell it which interactions should have sound.</p>
+<a class=source href="https://github.com/abhishek1734/Haptic-Sound">https://github.com/abhishek1734/Haptic-Sound</a></div>
+<div><div class=tag>Example request</div>
+<blockquote>“Add a soft click to buttons and a subtle chime when a form succeeds. Follow AGENTS.md and include the required credit.”</blockquote></div></div>
+<p style="margin-top:22px">For personal and commercial projects, include a visible link in your footer or credits. Use “Sound effects by <a href="https://haptic-sound.vercel.app/">Haptic Sounds</a>”. &nbsp; <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">Read the licence</a></p>
+</section></main>
 <footer>Haptic Sounds · V3<span class=note><strong>Note:</strong> A few Easter eggs are hiding here. Can you find them all?</span><a href="#">Back to top ↑</a></footer>
 <script src="vendor/motion.js"></script>
 <script>
@@ -384,7 +402,7 @@ reduced.addEventListener('change',syncMotion)
 syncMotion()
 async function init(){
 $('count').textContent='Loading sounds…'
-const response=await fetch('Haptic-Core.zip')
+const response=await fetch('Haptic-Core.zip?v=3.1')
 if(!response.ok)throw Error('Missing sound pack')
 
 const data=new Uint8Array(await response.arrayBuffer()),dv=new DataView(data.buffer),bank=[]
@@ -460,7 +478,11 @@ function pulse(m,rate){
  })
 }
 // Reuse the original uncompressed WAV records including their CRCs.
+// The build stores LICENSE.md immediately after the WAV records.
+const licence = {begin:offset}
+licence.end=offset+30+dv.getUint16(offset+26,true)+dv.getUint16(offset+28,true)+dv.getUint32(offset+18,true)
 function makePack(sounds){
+ sounds=[...sounds,licence]
  const records=[],directory=[]
  let position=0,size=0
  for(const m of sounds){

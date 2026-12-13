@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haptic Sounds playback example</title>
+<h1>Button feedback</h1>
+<button id="play">Try a soft click</button>
+<label><input type="checkbox" id="mute"> Mute sounds</label>
+<audio preload="none" src="../sounds/01-clicks-and-taps/001-click-soft.wav"></audio>
+<footer>Sound effects by <a href="https://haptic-sound.vercel.app/">Haptic Sounds</a></footer>
+<script>
+const sound = document.querySelector('audio')
+const mute = document.querySelector('#mute')
+sound.volume = 0.5
+mute.onchange = () => { if (mute.checked) sound.pause() }
+document.querySelector('#play').onclick = () => {
+  if (mute.checked) return
+  sound.currentTime = 0
+  sound.play().catch(() => {})
+}
+</script>
+</html>
