@@ -86,15 +86,46 @@ html{scroll-behavior:smooth}
 #grid .tile:has(.choose input:checked){background:#172921;border-color:#78be96}
 #grid .choose:has(:checked){color:var(--m)}
 #grid .tile{scroll-margin-top:132px}
-#review{margin:auto;background:#191a1d;color:white;border:1px solid #393c40;border-radius:20px;width:min(450px,94vw);padding:22px;max-height:90dvh}
-#review::backdrop{background:#000b}
-#review h3{margin:0;font-size:23px}
-#packname{display:block;width:100%;background:#101113;border:1px solid #393c40;border-radius:10px;padding:11px;font:16px Arial;margin:6px 0 14px}
-#items{max-height:38dvh;overflow:auto;margin:12px 0 20px}
-#items .line{padding:7px 0;border-bottom:1px solid #343639}
-#items button{padding:10px;font-size:13px}
-#review .line{gap:6px}
-#review #export{width:100%;margin-bottom:5px}
+html:has(#review[open]){overflow:hidden}
+#review{margin:auto;background:#191a1d;color:white;border:1px solid #393c40;border-radius:22px;width:min(960px,95vw);max-width:95vw;max-height:96dvh;padding:22px 24px;overscroll-behavior:contain}
+#review::backdrop{background:#08090bce;backdrop-filter:blur(6px)}
+#review h3{margin:0;font-size:24px;letter-spacing:-.8px}
+#review .line{gap:10px}
+#review input,#review select{font-size:16px;background:#101113;border:1px solid #393c40;border-radius:10px;padding:10px 12px;height:44px;width:100%;min-width:0}
+#review .packFields{display:grid;grid-template-columns:1fr 1fr .8fr;gap:12px;margin:16px 0}
+.packFields label{display:grid;gap:5px;min-width:0;font-size:13px}
+#items{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:8px;align-content:start}
+#items .track{display:flex;align-items:center;gap:7px;height:66px;padding:6px 7px;background:#212326;border:1px solid #35383b;border-radius:13px}
+#items .track span{min-width:0;flex:1}
+#items strong,#items small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#items strong{font-size:15px}
+#items small{font-size:11px}
+#items button,#review .quiet{padding:0 10px;min-width:40px;height:40px;box-shadow:none;border-radius:10px}
+#items button[data-remove]{background:none;color:#b2b5bb;border:0}
+#items button[data-remove]:hover{color:#ffbaba;background:#412a30}
+#items button[data-listen]{background:#1c3027;color:var(--m);border:1px solid #436650}
+#items button[data-listen]:active{background:#559a72}
+#review .packFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 0 4px;border-top:1px solid #343639;padding-top:14px}
+#review .pager{display:flex;align-items:center;gap:10px}
+#review #pageNumber{width:auto;height:40px;font-size:14px;padding:6px}
+#review .empty{grid-column:1/-1;text-align:center;padding:12px}
+@media(max-width:700px){
+ #review{padding:14px}
+ #review .packFields{grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+ .packFields label:first-child{grid-column:1/-1}
+ #review .packFoot{flex-direction:column;margin-top:10px;padding-top:8px}
+ #review #export{width:100%}
+ #review .pager{width:100%;justify-content:space-between}
+ #review .quiet,#items button{height:44px;min-width:44px}
+ #review input,#review select{padding:8px}
+}
+@media(max-height:500px) and (min-width:540px){
+ #review{padding:10px 14px}
+ #review .packFields{grid-template-columns:1fr 1fr 1fr;margin:6px 0}
+ .packFields label:first-child{grid-column:auto}
+ #review .packFoot{flex-direction:row;padding-top:5px;margin-top:5px}
+ #review #export,#review .pager{width:auto}
+}
 @media(max-width:640px){#builder{display:grid;grid-template-columns:1fr 1fr;gap:8px}#builder button,#library #create{padding:11px 7px;font-size:13px}#builder strong{padding-left:5px}#library .filters{flex-wrap:wrap}#library #clear{order:3}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download all</a></nav>
@@ -107,10 +138,18 @@ html{scroll-behavior:smooth}
 <div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button><button id=create>Create pack</button></div>
 <div id=builder hidden><strong id=total aria-live=polite></strong><button class=quiet id=leave>Done</button><button class=quiet id=bulk>Select results</button><button id=openPack>Review pack</button></div>
 <dialog id=review aria-labelledby=reviewTitle>
-<div class=line><h3 id=reviewTitle>Your pack</h3><button class=quiet id=back>Close</button></div>
-<label for=packname>Pack name</label><input id=packname maxlength=64 placeholder="My Haptic Sounds" autocomplete=off>
-<small id=summary></small><div id=items></div>
-<button id=export>Download ZIP</button></dialog>
+<div class=line><div><h3 id=reviewTitle>Your pack</h3><small id=summary aria-live=polite></small></div><button class=quiet id=back>Close</button></div>
+<div class=packFields>
+<label>Pack name<input id=packname maxlength=64 placeholder="My Haptic Sounds" autocomplete=off></label>
+<label>Find a sound<input id=packSearch type=search placeholder="Search pack"></label>
+<label>Category<select id=packCategory></select></label>
+</div>
+<div id=items></div>
+<div class=packFoot><div class=pager>
+<button class=quiet id=prevPage aria-label="Previous page">←</button>
+<select id=pageNumber aria-label="Jump to page"></select>
+<button class=quiet id=nextPage aria-label="Next page">→</button></div>
+<button id=export>Download ZIP</button></div></dialog>
 <div id=grid></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
@@ -1064,6 +1103,7 @@ function easeWheel(now){
  wheelFrame=requestAnimationFrame(easeWheel)
 }
 window.addEventListener('wheel',e=>{
+ if($('review').open)return
  if(motionPref.matches||e.ctrlKey||e.shiftKey||e.metaKey||e.deltaX||!e.cancelable||e.defaultPrevented||e.target.closest('select,input,textarea')||(!e.deltaMode&&Math.abs(e.deltaY)<80)){stopWheel();return}
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
  if(!wheelFrame||delta*(destination-scrollY)<0)destination=scrollY
@@ -1147,20 +1187,60 @@ $('grid').onchange=e=>{
  refreshChecks()
 }
 const contents=()=>bank.filter(m=>selected.has(m.id))
-function review(){
- const a=contents()
- $('summary').textContent=a.length+(a.length===1?' original WAV':' original WAVs')+' · 48 kHz · 24-bit'
- $('items').innerHTML=a.map(m=>'<div class=line><span><small>'+m.category+'</small><br>'+m.name+'</span><button class=quiet data-remove="'+m.id+'" aria-label="Remove '+m.name+'">Remove</button></div>').join('')
- $('export').disabled=!a.length
+let page=0
+function pageLayout(w,h){
+ const compact=h<=500&&w>=540
+ const cols=w>=920?3:w>=620?2:1
+ const reserved=compact?225:w<=700?420:314
+ const rows=Math.max(1,Math.min(4,Math.floor((h-reserved)/74)))
+ return {cols,capacity:cols*rows}
 }
-$('openPack').onclick=()=>{review();$('review').showModal()}
+function review(){
+ const all=contents(),cat=$('packCategory'),previous=cat.value
+ const groups=[...new Set(all.map(m=>m.category))]
+ cat.replaceChildren(new Option('All categories',''),...groups.map(c=>new Option(c,c)))
+ if(groups.includes(previous))cat.value=previous
+ const words=$('packSearch').value.trim().toLowerCase().split(/\s+/)
+ const matches=all.filter(m=>(!cat.value||cat.value===m.category)&&words.every(w=>(m.code+' '+m.category+' '+m.name).toLowerCase().includes(w)))
+ const {cols,capacity}=pageLayout(innerWidth,innerHeight)
+ const pages=Math.max(1,Math.ceil(matches.length/capacity))
+ page=Math.max(0,Math.min(page,pages-1))
+ $('summary').textContent=all.length+' selected'+(matches.length!==all.length?' · '+matches.length+' matching':' · 24-bit WAV')
+ $('export').textContent='Download ZIP ('+all.length+')'
+ $('export').disabled=!all.length
+ $('prevPage').disabled=page===0
+ $('nextPage').disabled=page===pages-1
+ $('pageNumber').replaceChildren(...Array.from({length:pages},(_,i)=>new Option('Page '+(i+1)+' of '+pages,i)))
+ $('pageNumber').value=page
+ $('pageNumber').disabled=pages===1
+ const items=$('items')
+ items.style.setProperty('--cols',cols)
+ items.style.minHeight=(Math.min(capacity/cols,Math.ceil(matches.length/cols))*74-8)+'px'
+ items.innerHTML=matches.slice(page*capacity,(page+1)*capacity).map(m=>
+  '<div class=track><button data-listen="'+m.id+'" aria-label="Play '+m.name+'">'+icon('play',true)+'</button><span title="'+m.name+'"><small>'+m.category+'</small><strong>'+m.name+'</strong></span><button data-remove="'+m.id+'" title="Remove from pack" aria-label="Remove '+m.name+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'
+ ).join('')||'<p class=empty>No matching sounds. <button class=quiet id=resetPackSearch>Clear filters</button></p>'
+}
+function resetReview(){
+ $('packSearch').value='';$('packCategory').value='';page=0;review()
+}
+$('openPack').onclick=()=>{stopWheel();resetReview();$('review').showModal()}
 $('back').onclick=()=>$('review').close()
+$('packSearch').oninput=$('packCategory').onchange=()=>{page=0;review()}
+$('prevPage').onclick=()=>{page--;review()}
+$('nextPage').onclick=()=>{page++;review()}
+$('pageNumber').onchange=e=>{page=Number(e.target.value);review()}
+window.addEventListener('resize',()=>{if($('review').open)review()})
 $('items').onclick=e=>{
- if(e.target.dataset.remove==null)return
- const index=contents().findIndex(m=>m.id===+e.target.dataset.remove)
- selected.delete(+e.target.dataset.remove);refreshChecks();review()
+ const button=e.target.closest('button')
+ if(!button)return
+ if(button.id==='resetPackSearch'){resetReview();$('packSearch').focus();return}
+ if(button.dataset.listen!=null){play(+button.dataset.listen);return}
+ const index=Array.from($('items').querySelectorAll('[data-remove]')).indexOf(button)
+ selected.delete(+button.dataset.remove);refreshChecks()
  if(!selected.size){$('review').close();$('bulk').focus();return}
- $('items').querySelectorAll('button')[Math.min(index,selected.size-1)].focus()
+ review()
+ const controls=$('items').querySelectorAll('[data-remove]')
+ ;(controls[Math.min(index,controls.length-1)]||$('packSearch')).focus({preventScroll:true})
 }
 $('export').onclick=()=>{
  if(!selected.size)return
