@@ -114,7 +114,7 @@ html{scroll-behavior:smooth}
 <div id=grid></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
-<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Master volume <output id=v></output></label><input aria-label="Master volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
+<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
 <footer>Haptic Sounds · Core V2<a href="#">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id)
@@ -295,13 +295,18 @@ async function play(i,n=1,lab=false,track=true){
  const token=++seq,m=bank[i]
  try{
  ctx??=new AudioContext({latencyHint:'interactive'})
- if(!bus){bus=ctx.createGain();bus.gain.value=level/100;bus.connect(ctx.destination)}
+ const channel=lab?playground:masterChannel
+ if(!channel.bus){
+  channel.bus=ctx.createGain()
+  channel.bus.gain.value=channel.level/100
+  channel.bus.connect(ctx.destination)
+ }
  if(ctx.state!=='running')await ctx.resume()
  $('hint').textContent='Hover and click enabled'
  const b=ctx.createBuffer(1,m.x.length,48000);b.copyToChannel(m.x,0)
  const rate=lab?2**($('pitch').value/12):1
  for(let j=0;j<n&&token===seq;j++){
- const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(bus);s.start();pulse(m,rate);if(!j&&track)remember(m.id)
+ const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(channel.bus);s.start();pulse(m,rate);if(!j&&track)remember(m.id)
  if(lab)$('msg').textContent=m.name+' · '+(j+1)+' / '+n
  if(j+1<n)await new Promise(r=>setTimeout(r,Math.max(140,m.ms/rate+15)))
  }
@@ -324,30 +329,34 @@ for(let key of ['demo','hit'])$(key).onpointerenter=e=>{if(e.pointerType==='mous
 $('burst').onclick=()=>play($('pick').value,5,true)
 $('bh').onclick=()=>play(3,5,true)
 $('pick').onchange=()=>$('hit').click()
-let bus,level=70
-try{
- const saved=localStorage.getItem('hapticMasterVolume')
- if(saved!==null&&/^(100|[0-9]{1,2})$/.test(saved))level=Number(saved)
-}catch{}
-function setVolume(value,save=true){
- level=Number(value)
- for(const id of ['vol','master']){
-  $(id).value=level
-  $(id).setAttribute('aria-valuetext',level+'%')
+function volumeControl(id,output,key){
+ const channel={level:70,bus:null}
+ function set(value,save=true){
+  channel.level=Number(value)
+  $(id).value=channel.level
+  $(id).setAttribute('aria-valuetext',channel.level+'%')
+  $(output).textContent=channel.level+'%'
+  if(channel.bus){
+   const gain=channel.bus.gain,now=ctx.currentTime
+   gain.cancelScheduledValues(now)
+   gain.setValueAtTime(gain.value,now)
+   gain.linearRampToValueAtTime(channel.level/100,now+.008)
+  }
+  if(save)try{localStorage.setItem(key,String(channel.level))}catch{}
  }
- $('v').textContent=$('percent').textContent=level+'%'
- if(bus){
-  const now=ctx.currentTime
-  bus.gain.cancelScheduledValues(now)
-  bus.gain.setValueAtTime(bus.gain.value,now)
-  bus.gain.linearRampToValueAtTime(level/100,now+.008)
- }
- if(save)try{localStorage.setItem('hapticMasterVolume',String(level))}catch{}
+ try{
+  const saved=localStorage.getItem(key)
+  if(saved!==null&&/^(100|[0-9]{1,2})$/.test(saved))channel.level=Number(saved)
+ }catch{}
+ set(channel.level,false)
+ $(id).oninput=e=>set(e.target.value)
+ channel.reset=()=>set(70)
+ return channel
 }
-$('master').oninput=$('vol').oninput=e=>setVolume(e.target.value)
+const masterChannel=volumeControl('master','percent','hapticMasterVolume')
+const playground=volumeControl('vol','v','hapticPlaygroundVolume')
 $('pitch').oninput=()=>$('p').textContent=$('pitch').value+' st'
-$('reset').onclick=()=>{setVolume(70);$('pitch').value=0;$('pitch').oninput()}
-setVolume(level,false)
+$('reset').onclick=()=>{playground.reset();$('pitch').value=0;$('pitch').oninput()}
 $('pitch').oninput()
 const c=document.querySelector('canvas'),g=c.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
