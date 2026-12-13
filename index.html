@@ -157,15 +157,57 @@ nav>.row{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white
 footer{gap:16px;flex-wrap:wrap}footer .note{font-size:14px;text-align:center}footer strong{color:var(--m)}
 @media(max-width:980px){nav .row{display:none}footer .note{order:3;width:100%}}
 @media(max-width:610px){#music{position:absolute;right:12px;top:6px;height:38px;min-width:38px}nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1}#egg{padding:15px 18px;font-size:14px}}
+main{width:min(1480px,93%)}
+#lab{max-width:1120px;margin:auto}
+.browse{display:grid;grid-template-columns:clamp(264px,22vw,306px) minmax(0,1fr);align-items:start;gap:clamp(20px,2.2vw,36px);scroll-margin-top:20px}
+#filterbox{position:sticky;top:20px;max-height:calc(100dvh - 40px);overflow:auto;scrollbar-width:thin;scrollbar-color:#559a72 transparent;padding:20px;margin:0;background:linear-gradient(145deg,#1e2023,#17191b)}
+.filterTitle{min-height:34px;font-size:20px;letter-spacing:-.5px}
+#filterbox #clear{font-size:13px;padding:6px 0;color:var(--m)}
+#filterbox>label{display:block;margin:16px 0 7px}
+#filterbox #category,#filterbox #q{font-size:14px;width:100%;min-width:0;background:#111315;min-height:46px;padding:0 10px}
+#views{display:grid;gap:4px;margin:22px 0 16px;padding:16px 0;border-block:1px solid #343638}
+#views button{justify-content:space-between;text-align:left;min-height:42px;padding:10px 12px}
+#views button span{display:inline;font-variant-numeric:tabular-nums}
+#filterbox .volume-bar{display:grid;grid-template-columns:1fr auto;gap:2px;border:0;padding:0}
+#filterbox #master{width:100%;grid-column:1/-1;margin:0}
+#results{min-width:0}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr))}
+#grid .tile{padding:16px}
+#grid .wave{gap:2px}
+#grid .card-actions{gap:7px}
+#grid .card-actions a{padding-inline:7px}
+#library .filters{margin-bottom:16px;min-height:44px}
+#grid .empty{padding:60px 12px}
+@media(min-width:761px) and (max-width:959px){#grid{grid-template-columns:1fr}}
+@media(max-height:550px){#filterbox{padding:12px}#filterbox>label{margin:6px 0 3px}#views{padding:6px 0;margin:8px 0}}
+@media(max-width:760px){
+ .browse{display:block}
+ #filterbox{position:static;max-height:none;padding:14px;margin-bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .filterTitle,#views,.volume-bar{grid-column:1/-1}
+ #filterbox>label{grid-row:2;margin:0}
+ #filterbox #q,#filterbox #category{grid-row:3;font-size:16px}
+ #views{display:flex;flex-wrap:nowrap;margin:4px 0;padding:6px 0}
+ #views button{justify-content:center;font-size:13px;padding:6px;flex:1;text-align:center}
+ #views button span{display:none}
+ #grid{grid-template-columns:1fr}
+}
+#library #filterbox #create{grid-column:1/-1;width:100%;margin:12px 0 0;min-height:46px}
+#library #results .filters{min-height:24px;margin:0 0 14px}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a></div></nav><div id=egg role=status aria-live=polite hidden></div>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V3.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>247 original sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
-<div id=filterbox>
-<div class=tools><input id=q type=search placeholder="Search sounds, e.g. click, swipe or success" aria-label="Search sounds"><select id=category aria-label="Filter by interaction"><option value="">All interactions</option></select></div>
-<div class=filter-bottom><div id=views role=group aria-label="Sound collection"><button id=all>All sounds</button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played</button></div>
-<div class=volume-bar><label for=master>Master volume</label><input id=master type=range min=0 max=100 value=70><output id=percent for=master>70%</output></div></div></div>
-<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button><button id=create aria-controls=builder>Create Your Pack</button></div>
+<div class="browse" id="browse">
+<aside id="filterbox" aria-label="Library filters">
+<div class="line filterTitle"><strong>Filters</strong><button id=clear hidden>Reset filters</button></div>
+<label for=q>Search</label><input id=q type=search placeholder="Try click, swipe or success">
+<label for=category>Interaction</label><select id=category><option value="">All interactions</option></select>
+<div id=views role=group aria-label="Sound collection">
+<button id=all>All sounds <span>247</span></button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played <span id=recentCount></span></button></div>
+<div class=volume-bar><label for=master>Master volume</label><output id=percent for=master>70%</output><input id=master type=range min=0 max=100 value=70></div>
+<button id=create aria-controls=builder>Create Your Pack</button>
+</aside>
+<div id="results"><div class="line filters"><small id=count aria-live=polite></small></div>
 <div id=builder hidden><strong id=total aria-live=polite></strong><button class=quiet id=leave>Done</button><button class=quiet id=bulk>Select results</button><button id=openPack>Review pack</button></div>
 <dialog id=review aria-labelledby=reviewTitle>
 <div class=line><div><h3 id=reviewTitle>Your pack</h3><small id=summary aria-live=polite></small></div><button class=quiet id=back>Close</button></div>
@@ -180,7 +222,7 @@ footer{gap:16px;flex-wrap:wrap}footer .note{font-size:14px;text-align:center}foo
 <select id=pageNumber aria-label="Jump to page"></select>
 <button class=quiet id=nextPage aria-label="Next page">→</button></div>
 <div class=packActions><button type=button id=clearPack>Clear all</button><button id=export>Download ZIP</button></div></div></dialog>
-<div id=grid></div></section>
+<div id=grid></div></div></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
 <div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
@@ -311,10 +353,16 @@ let view='all',historyIds=[]
 try{historyIds=JSON.parse(localStorage.coreRecentV3||'[]').filter(id=>Number.isInteger(id)&&bank[id]).slice(0,20)}catch{}
 function remember(id){
  historyIds=[id,...historyIds.filter(x=>x!==id)].slice(0,20)
- try{localStorage.coreRecentV3=JSON.stringify(historyIds)}catch{}
+ $('recentCount').textContent=historyIds.length;try{localStorage.coreRecentV3=JSON.stringify(historyIds)}catch{}
 }
 const views=['all','saved','recent']
-for(const v of views)$(v).onclick=()=>{view=v;list()}
+function applyFilters(){
+ stopWheel()
+ const top=$('browse').getBoundingClientRect().top
+ if(top<0&&innerWidth>760)window.scrollTo({top:scrollY+top-20,behavior:'instant'})
+ list()
+}
+for(const v of views)$(v).onclick=()=>{view=v;applyFilters()}
 const aliases={'Click':'mouse tap','Hover':'pointer mouseover','Press':'mouse down','Release':'mouse up','Check':'checkbox selection','Uncheck':'checkbox selection','Radio select':'selection','Sheet up':'drawer','Sheet down':'drawer','Modal open':'dialog popup','Modal close':'dialog popup','Expand':'accordion','Collapse':'accordion','Key tap':'keyboard typing','Copy':'clipboard','Paste':'clipboard','Like':'heart favourite favorite','Unlike':'heart favourite favorite','Reminder':'bell','Drop':'card','Drag start':'card','Drag over':'card','Error':'failure status','Success':'status','Alert':'bell'}
 $('pick').value=1
 const paths={download:'M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3',play:'M5.25 5.653c0-.856.917-1.398 1.667-.984l11.54 6.347a1.125 1.125 0 0 1 0 1.968l-11.54 6.347a1.125 1.125 0 0 1-1.667-.984V5.653Z',heart:'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733C11.285 4.876 9.623 3.75 7.687 3.75 5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z'}
@@ -336,7 +384,7 @@ function easeWheel(now){
 }
 window.addEventListener('wheel',e=>{
  if($('review').open)return
- if(motionPref.matches||e.ctrlKey||e.shiftKey||e.metaKey||e.deltaX||!e.cancelable||e.defaultPrevented||e.target.closest('select,input,textarea')||(!e.deltaMode&&Math.abs(e.deltaY)<80)){stopWheel();return}
+ if(motionPref.matches||e.ctrlKey||e.shiftKey||e.metaKey||e.deltaX||!e.cancelable||e.defaultPrevented||e.target.closest('select,input,textarea,#filterbox')||(!e.deltaMode&&Math.abs(e.deltaY)<80)){stopWheel();return}
  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
  if(!wheelFrame||delta*(destination-scrollY)<0)destination=scrollY
  destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,destination+delta))
@@ -515,7 +563,7 @@ function list(){
  const category=$('category').value
  for(const v of views)$(v).setAttribute('aria-pressed',v===view)
  $('clear').hidden=!($('q').value||category||view!=='all')
- $('savedCount').textContent='('+fav.size+')'
+ $('savedCount').textContent=fav.size;$('recentCount').textContent=historyIds.length
  const pool=view==='recent'?historyIds.map(id=>bank[id]):bank
  const a=pool.filter(m=>(view!=='saved'||fav.has(m.id))&&(!category||category===m.category)&&
   words.every(w=>[m.code,m.name,m.category,m.use,aliases[m.name]].join(' ').toLowerCase().includes(w)))
@@ -559,9 +607,9 @@ $('grid').onclick=e=>{
  if(id!=null){activeId=+id;play(id);document.querySelector('.active')?.classList.remove('active');el.closest('article').classList.add('active')}
  if(lab!=null){$('pick').value=lab;$('msg').textContent=bank[lab].name}
 }
-$('q').oninput=list
-$('category').onchange=list
-$('clear').onclick=()=>{view='all';$('category').value='';$('q').value='';list();$('q').focus({preventScroll:true})}
+$('q').oninput=applyFilters
+$('category').onchange=applyFilters
+$('clear').onclick=()=>{view='all';$('category').value='';$('q').value='';applyFilters();$('q').focus({preventScroll:true})}
 list()
 $('demo').onclick=()=>play(1)
 $('hit').onclick=()=>play($('pick').value,1,true)
