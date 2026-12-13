@@ -186,8 +186,8 @@ main{width:min(1480px,93%)}
  .browse{display:block}
  #filterbox{position:static;max-height:none;padding:4px 14px;margin-bottom:16px}
  .filterTitle,#views,.volume-bar{grid-column:1/-1}
- #filterFields>label{grid-row:1;margin:0}
- #filterbox #q,#filterbox #category{grid-row:2;font-size:16px}
+ #filterFields>label{grid-row:1;grid-column:1/-1;margin:0}
+ #filterbox #category{grid-row:2;grid-column:1/-1;font-size:16px}
  #views{display:flex;flex-wrap:nowrap;margin:4px 0;padding:6px 0}
  #views button{justify-content:center;font-size:13px;padding:6px;flex:1;text-align:center}
  #views button span{display:none}
@@ -290,6 +290,15 @@ html[data-theme=light]{--canvas:#f7faf8;--ink:#11271e;--accent:#06734c;--muted:#
  background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat
 }
 
+#mobileSearch{display:none}
+@media(max-width:760px){
+ #mobileSearch{display:block;position:relative;margin-bottom:12px}
+ #mobileSearch label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mobileSearch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--m);pointer-events:none}
+ #mobileSearch #q{display:block;width:100%;min-width:0;min-height:52px;padding:0 14px 0 45px;font-size:16px;border-radius:18px;border:1px solid var(--line,#35383b);background:var(--surface,#181a1c);color:inherit}
+ #mobileSearch #q:focus{outline:2px solid var(--m);outline-offset:1px}
+ #mobileSearch #q::placeholder{color:var(--g);opacity:1}
+}
 /* Collection hero */
 html:not([data-theme=light]) body{--canvas:#070a0c;--accent:#97ffd1}
 nav{background:var(--canvas)}
@@ -367,6 +376,7 @@ header #demo:hover{background:#71ffbc20;color:var(--m)}
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a></div>
 <div class="browse" id="browse">
+<div id="mobileSearch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></div>
 <aside id="filterbox" aria-label="Library filters">
 <div class="line filterTitle"><strong>Filters</strong><button id="filterToggle" aria-controls="filterPanel" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
@@ -453,7 +463,10 @@ function setFilters(open){
  $('filterPanel').inert=!open
 }
 $('filterToggle').onclick=()=>setFilters($('filterPanel').inert)
+const searchLabel=document.querySelector('label[for="q"]')
 function layoutNavigation(){
+ if(mobile.matches)$('mobileSearch').append(searchLabel,$('q'))
+ else $('filterFields').prepend(searchLabel,$('q'))
  setMenu(false)
  setFilters(!mobile.matches)
  if(mobile.matches){
