@@ -262,8 +262,21 @@ html[data-theme=light]{--canvas:#f7faf8;--ink:#11271e;--accent:#06734c;--muted:#
  to{clip-path:circle(var(--radius) at var(--origin))}
 }
 @media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none}}
-</style>
-<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a><button id="theme" type="button" aria-label="Switch to light mode">
+#results .filters h3{display:flex;align-items:center;gap:12px;margin:0;font-size:21px;letter-spacing:-.5px}
+#results .filters h3 small{color:var(--m)}
+@media(min-width:761px){
+ #browse{row-gap:0}
+ #results{display:contents}
+ #results .filters{grid-area:1/1/2/3}
+ #results .filters h3{flex:1}
+ #results .filters h3:after{content:"";height:1px;flex:1;background:var(--line,#303437)}
+ #filterbox{grid-area:2/1}
+ #grid{grid-area:2/2}
+}
+@media(max-width:760px){
+ #results .filters h3{order:1;width:100%}
+}
+</style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
 <path class="moon" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 2.25 12c0 5.385 4.365 9.75 9.75 9.75a9.753 9.753 0 0 0 9.752-6.748Z"/>
@@ -771,6 +784,10 @@ function list(){
  const choose=building?'<label class=choose><input type=checkbox data-choose="'+m.id+'" aria-label="Include '+m.name+' in pack" '+(selected.has(m.id)?'checked':'')+'><span>'+(selected.has(m.id)?'In pack':'Add to pack')+'</span></label>':''
  return heading+'<article class="tile '+(m.id==activeId?'active':'')+'">'+choose+'<div class=line><div><small>'+m.code+' · '+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.split('/').pop()+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
  }).join(''):(view==='recent'&&!historyIds.length?'<p class=empty>Play a sound to see it here.</p>':view==='saved'&&!fav.size?'<p class=empty>Use the heart on a sound to save it here.</p>':'<p class=empty>No sounds match. Try fewer filters.</p>')
+ const bar=$('count').parentElement
+ bar.querySelector('h3')?.remove()
+ const firstHeading=$('grid').querySelector('h3:first-child')
+ if(firstHeading)bar.prepend(firstHeading)
  watchCards(initial)
  initial=false
 }
