@@ -289,7 +289,61 @@ html[data-theme=light]{--canvas:#f7faf8;--ink:#11271e;--accent:#06734c;--muted:#
  content:"";width:14px;height:14px;flex:none;
  background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat
 }
-</style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a><button id="theme" type="button" aria-label="Switch to light mode">
+
+/* Collection hero */
+html:not([data-theme=light]) body{--canvas:#070a0c;--accent:#97ffd1}
+nav{background:var(--canvas)}
+@media(min-width:1201px){
+ nav{height:clamp(78px,5.45vw,92px);padding:0 3.4% 0 4.5%}
+ nav .brand{font-size:clamp(19px,1.43vw,24px);gap:13px;letter-spacing:-.05em}
+ nav .nav-actions{gap:clamp(9px,1vw,17px)}
+ nav #music,nav #theme{flex-basis:clamp(44px,3vw,51px);height:clamp(44px,3vw,51px);border-radius:15px}
+ nav #pack,nav #navCreate{height:clamp(46px,3.2vw,54px);border-radius:18px;font-size:clamp(14px,.95vw,16px);letter-spacing:-.025em;padding-inline:1.2vw}
+ nav #navCreate:not(.has-selection)::before{display:none}
+ nav>.row{font-size:clamp(15px,1.04vw,18px);gap:3.65vw;color:var(--ink,#e3e8e9)}
+}
+@media(min-width:1480px){nav>.row{position:absolute;left:49.5%;transform:translateX(-50%)}}
+html:not([data-theme=light]) nav :is(#music,#theme){background:linear-gradient(125deg,#181f20,#101415);border-color:#2b3838;color:#d0fdec}
+html:not([data-theme=light]) nav #navCreate{background:#0c1b17;border-color:#366a54}
+nav #pack,#exploreLibrary{background:linear-gradient(180deg,#c0ffdf,#95f9c8 55%,#6af3b1);color:#03180f;border:2px solid #bdffdb;box-shadow:inset 0 1px 5px #fff6,0 3px #49d294,0 5px 15px #1cff8d14}
+nav #pack:active,#exploreLibrary:active{box-shadow:none}
+header{--unit:clamp(.76px,.05981vw,1.12px);--u:var(--unit);padding:calc(97 * var(--u)) 0 calc(142 * var(--u));background:radial-gradient(ellipse 56% 75% at 50% 55%,#0c51321f,#0b604825 41%,transparent 84%),var(--canvas)}
+header .tag{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;position:relative;border:1px solid #4fc49730;color:var(--accent,#baffdd);height:calc(47 * var(--u));padding:0 calc(22 * var(--u));font:600 calc(15 * var(--u))/1 monospace;letter-spacing:.095em;background:#64ffc00b;box-shadow:inset 0 0 18px #67ffbe08}
+header .tag:before,header .tag:after{content:"";position:absolute;top:-1px;left:8%;width:65%;height:1px;background:linear-gradient(90deg,transparent,#75ffbfa3,transparent)}
+header .tag:after{top:auto;bottom:-1px;opacity:.65}
+header .tag span:last-child{text-transform:none;margin-left:.6em}
+header .dot{width:.57em;height:.57em;margin:0 .8em 0 0;box-shadow:0 0 7px #62ffb9,0 0 16px #41fda9}
+header h1{font:700 calc(122 * var(--u))/.967 Arial,sans-serif;letter-spacing:-.068em;margin:calc(27 * var(--u)) 0 calc(26 * var(--u));transform-origin:center;scale:1.11 1}
+header h1 em{color:var(--m)}
+header p{font-size:calc(24 * var(--u));letter-spacing:-.023em;line-height:1.35;max-width:none;color:var(--muted,#b1bcbc);text-wrap:initial}
+.heroActions,.heroFacts,.heroFacts span{display:flex;align-items:center;justify-content:center}
+.heroActions{margin-top:calc(48 * var(--u));gap:calc(23 * var(--u))}
+#exploreLibrary{width:calc(343 * var(--u));height:calc(77 * var(--u));border-radius:999px;font-size:calc(21 * var(--u));letter-spacing:-.02em;position:relative}
+#exploreLibrary:before{content:"";position:absolute;inset:-65% -37%;z-index:-1;background:radial-gradient(ellipse,#1fff915c,transparent 68%);pointer-events:none}
+header #demo{margin:0;padding:0;width:calc(70 * var(--u));height:calc(70 * var(--u));background:#89ffcd06;border:1px solid currentColor;border-radius:50%;box-shadow:none;color:var(--ink,#effff9)}
+header #demo svg{width:38%;height:38%}
+header #demo:hover{background:#71ffbc20;color:var(--m)}
+.heroFacts{margin-top:calc(53 * var(--u));color:var(--ink,#def3ee);font-size:calc(17 * var(--u));letter-spacing:-.022em}
+.heroFacts span{gap:.9em;padding:0 2.55em;min-height:1.8em}
+.heroFacts span+span{border-left:1px solid #91afa8a6}
+.heroFacts svg{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){header{--u:clamp(.68px,.077vw,.78px)}header p{font-size:17px}.heroFacts{font-size:14px}}
+@media(max-width:760px){
+ header{--u:1px;padding:75px 0 100px}
+ header .tag{font-size:11px;height:36px;padding:0 16px}
+ header h1{font-size:clamp(48px,16vw,94px);margin:28px 0 23px;scale:1.05 1}
+ header p{font-size:clamp(14px,3.9vw,18px);padding-inline:14px;line-height:1.45;max-width:420px;text-wrap:balance}
+ header p br{display:none}
+ .heroActions{margin-top:52px;gap:14px}
+ #exploreLibrary{width:min(56vw,255px);height:56px;font-size:17px}
+ header #demo{width:50px;height:50px}
+ .heroFacts{margin-top:42px;font-size:clamp(11px,3vw,14px)}
+ .heroFacts span{flex-direction:column;padding:0 3vw;gap:8px}
+ .heroFacts svg{width:22px;height:22px}
+}
+@media(max-width:360px){nav .brand .logo{width:25px}nav .brand{font-size:14px}nav .nav-actions{gap:0}.heroFacts span{padding:0 2vw}}
+
+</style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
 <path class="moon" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 2.25 12c0 5.385 4.365 9.75 9.75 9.75a9.753 9.753 0 0 0 9.752-6.748Z"/>
@@ -297,7 +351,18 @@ html[data-theme=light]{--canvas:#f7faf8;--ink:#11271e;--accent:#06734c;--muted:#
 <button id="menuToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/><path d="M6 6l12 12M6 18 18 6"/></svg>
 </button></div><div id="mobileMenu" hidden><div id="mobileActions"></div></div></nav><div id=egg role=status aria-live=polite hidden></div>
-<header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V3.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>247 original sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
+<header>
+<canvas aria-hidden="true"></canvas>
+<div class="tag"><span class="dot"></span>Core collection &nbsp;/&nbsp; <span>v3.0</span></div>
+<h1>Sound you<br>can <em>feel.</em></h1>
+<p>247 original haptic sound effects for buttons,<br> gestures and the little moments in between.</p>
+<div class="heroActions"><a href="#library" class="btn" id="exploreLibrary">Explore Library</a>
+<button id="demo" type="button" aria-label="Preview a sound" title="Preview a sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.7Q6 2 7.5 2.9l14 8.2q1.4.9 0 1.8l-14 8.2Q6 22 6 20.3Z"/></svg></button></div>
+<div class="heroFacts">
+<span><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-18v22m5-17v12m5-9v6"/></svg>247 Sounds</span>
+<span><svg viewBox="0 0 24 24"><path d="m1 7 11-5 11 5-11 5zM5 10l-4 2 11 5 11-5-4-2M5 15l-4 2 11 5 11-5-4-2"/></svg>Multiple Categories</span>
+<span><svg viewBox="0 0 24 24"><path d="M15 1 4 14h7l-2 9 11-13h-7z"/></svg>Ready to Use</span>
+</div></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a></div>
 <div class="browse" id="browse">
@@ -439,7 +504,7 @@ function watchCards(first){
  },{amount:.025})
 }
 if(window.Motion&&!reduceMotion.matches){
- Motion.inView('nav,header .tag,header h1,header p,header small,section h2,#filterbox,.panel,footer',el=>{
+ Motion.inView('nav,header .tag,header h1,header p,header .heroActions,header .heroFacts,section h2,#filterbox,.panel,footer',el=>{
   const delay=el.closest('header')?['DIV','H1','P','SMALL'].indexOf(el.tagName)*.075:0
   rise(el,el.matches('nav')?-10:18,.82,Math.max(0,delay))
  })
@@ -469,7 +534,7 @@ function setMute(value){
  $('speaker').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':'M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14')
  musicGain.gain.setTargetAtTime(muted?0:.24,ctx.currentTime,.022)
 }
-$('music').onclick=()=>{if(ctx.state!=='running')ctx.resume();setMute(!muted)}
+$('music').onclick=()=>{if(!playing){discover();return}if(ctx.state!=='running')ctx.resume();setMute(!muted)}
 async function discover(){
  if(playing||pending)return
  try{
@@ -526,15 +591,62 @@ function draw(){
   for(let i=10;i<65;i++)treble+=bins[i]/14025
  }
  low+=(bass-low)*.16;high+=(treble-high)*.14
- const phase=reduced.matches?0:elapsed*Math.PI/12000
- for(let side of [-1,1])for(let j=0;j<64;j++){
- const t=j/63;g.beginPath()
- for(let i=0;i<=240;i++){
- let u=i/240,x=w/2+side*w*(.09+.435*u),y=h*(.74-.19*u)+Math.pow(u,1.55)*h*(.29*Math.sin(9*u+2.9*t+side*.65+phase)+.115*Math.cos(15*u-2*t-phase+.26*Math.sin(phase)*side)+.15*(t-.5))
- if(!reduced.matches)y+=h*u*u*(.098*low*Math.sin(11*u+phase*2+side+t*3)+.095*high*Math.cos(19*u-phase*2+side-t*5))
- g.lineTo(x,y)}
- g.strokeStyle=(isLight()?'rgba(9,124,78,':'rgba(150,255,198,')+(.12+.54*t*t+.18*high)+')';g.lineWidth=.78;g.stroke()
- }}
+ const phase=reduced.matches?0:elapsed*Math.PI/6500
+ const light=isLight(),small=w<=760
+ // Control points in the 1672 × 850 hero, measured inward from each edge.
+ const ribbons=[
+ [[610,553,526,540,489,506,431,506,360,506,287,555,244,530,175,495,137,38,-15,180],
+  [610,553,486,546,431,378,322,378,282,378,252,415,222,403,152,372,124,47,-15,169],
+  [610,553,507,540,420,385,322,378,254,373,211,440,157,553,104,661,35,667,-15,629]],
+ [[608,565,475,526,388,580,311,559,237,540,203,451,169,390,105,276,75,219,-15,264],
+  [608,565,410,556,377,366,252,368,207,369,186,392,168,376,131,337,96,206,-15,264],
+  [608,565,434,545,393,414,283,438,201,456,176,538,131,622,94,695,47,744,-15,709]]
+ ]
+ for(let side=0;side<2;side++){
+  g.save()
+  if(side){g.translate(w,0);g.scale(-1,1)}
+  const sx=small?w/2550:w<1100?w/2000:w/1672
+  const sy=small?h/1800:h/850
+  g.translate(0,small?h*.34:0);g.scale(sx,sy)
+  const [base,ridge,edge]=ribbons[side]
+  const color=light?'9,134,89':'102,255,180'
+  function halo(x,y,rx,ry,strength){
+   g.save();g.translate(x,y);g.scale(rx,ry)
+   const glow=g.createRadialGradient(0,0,0,0,0,1)
+   glow.addColorStop(0,'rgba('+color+','+strength+')');glow.addColorStop(1,'rgba('+color+',0)')
+   g.fillStyle=glow;g.fillRect(-1,-1,2,2);g.restore()
+  }
+  const energy=1+.13*Math.sin(phase*2+side)+low
+  halo(side?365:436,side?498:506,199,68,.105*energy)
+  halo(side?250:244,side?375:407,106,70,.09*energy)
+  halo(side?480:478,side?546:518,145,45,.12*energy)
+  const shade=g.createLinearGradient(0,0,610,0)
+  for(const [at,a] of [[0,.29],[.24,.51],[.4,.84],[.58,.61],[.79,1],[1,0]])shade.addColorStop(at,'rgba('+color+','+a+')')
+  const pts=new Float32Array(20)
+  function curve(a,b,t){
+   for(let p=0;p<20;p+=2){
+    const x=a[p]+(b[p]-a[p])*t
+    pts[p]=x
+    pts[p+1]=a[p+1]+(b[p+1]-a[p+1])*t+(1-x/610)*(18*Math.sin(phase+side+x*.012+p*.08)+low*70*Math.sin(phase*3+x*.023)+high*40*Math.cos(phase*4+x*.04))
+   }
+   g.beginPath();g.moveTo(pts[0],pts[1])
+   for(let p=2;p<20;p+=6)g.bezierCurveTo(pts[p],pts[p+1],pts[p+2],pts[p+3],pts[p+4],pts[p+5])
+  }
+  g.strokeStyle=shade
+  for(let j=0;j<=64;j++){
+   const t=j/64
+   curve(base,ridge,t);g.globalAlpha=.12+.32*t;g.lineWidth=.7;g.stroke()
+   curve(ridge,edge,1-Math.cos(t*Math.PI/2));g.globalAlpha=.58+.24*t;g.lineWidth=.91;g.stroke()
+  }
+  for(const path of [ridge,edge]){
+   curve(path,path,0)
+   for(const [width,alpha] of [[32,.025],[15,.045],[7,.07],[3,.14],[1.3,.58]]){
+    g.globalAlpha=Math.min(1,alpha*energy);g.lineWidth=width;g.stroke()
+   }
+  }
+  g.restore()
+ }
+}
 function animate(now){
  if(last)elapsed+=Math.min(50,now-last)
  last=now;draw();frame=requestAnimationFrame(animate)
@@ -816,7 +928,7 @@ async function play(i,n=1,lab=false,track=true){
   channel.bus.connect(ctx.destination)
  }
  if(ctx.state!=='running')await ctx.resume()
- $('hint').textContent='Hover and click enabled'
+
  const b=ctx.createBuffer(1,m.x.length,48000);b.copyToChannel(m.x,0)
  const rate=lab?2**($('pitch').value/12):1
  for(let j=0;j<n&&token===seq;j++){
