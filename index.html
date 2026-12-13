@@ -596,7 +596,23 @@ function draw(){
   const energy=1+.13*Math.sin(phase*2+side)+low
   halo(side?365:436,side?498:506,199,68,.105*energy)
   halo(side?250:244,side?375:407,106,70,.09*energy)
-  const pts=new Float32Array(20)
+  // Sample each guide before displacement, then join the samples with a
+  // uniform cubic B-spline. Position, tangent and curvature stay continuous.
+  g.lineJoin='round'
+  const steps=5, end=3*steps
+  function guide(path){
+   const points=new Float64Array(2*(end+1))
+   for(let i=0;i<=end;i++){
+    const k=Math.min(2,Math.floor(i/steps)),p=k*6,t=i/steps-k,u=1-t
+    const value=j=>u*u*u*path[j]+3*u*u*t*path[j+2]+3*u*t*t*path[j+4]+t*t*t*path[j+6]
+    const x=value(p)
+    points[2*i]=x
+    points[2*i+1]=value(p+1)+(1-x/610)*(18*Math.sin(phase+side+x*.012+i*.096)+low*58*Math.sin(phase*3+x*.016)+high*28*Math.cos(phase*4+x*.022))
+   }
+   return points
+  }
+  const guides=new Map([base,ridge,edge].map(path=>[path,guide(path)]))
+  const pts=new Float64Array(2*(end+2))
   if(!side){
    curve(base,base,0)
    const seam=g.createLinearGradient(320,0,590,0)
@@ -611,13 +627,16 @@ function draw(){
   const shade=g.createLinearGradient(0,0,610,0)
   for(const [at,a] of [[0,.24],[.18,.33],[.4,.80],[.58,.57],[.79,.9],[.93,.51],[1,0]])shade.addColorStop(at,'rgba('+color+','+a+')')
   function curve(a,b,t){
-   for(let p=0;p<20;p+=2){
-    const x=a[p]+(b[p]-a[p])*t
-    pts[p]=x
-    pts[p+1]=a[p+1]+(b[p+1]-a[p+1])*t+(1-x/610)*(18*Math.sin(phase+side+x*.012+p*.08)+low*70*Math.sin(phase*3+x*.023)+high*40*Math.cos(phase*4+x*.04))
-   }
+   const from=guides.get(a),to=guides.get(b)
+   for(let i=0;i<from.length;i++)pts[i]=from[i]+(to[i]-from[i])*t
+   const n=2*end
+   pts[n+2]=2*pts[n]-pts[n-2];pts[n+3]=2*pts[n+1]-pts[n-1]
    g.beginPath();g.moveTo(pts[0],pts[1])
-   for(let p=2;p<20;p+=6)g.bezierCurveTo(pts[p],pts[p+1],pts[p+2],pts[p+3],pts[p+4],pts[p+5])
+   for(let p=0;p<n;p+=2){
+    const x=pts[p],y=pts[p+1],u=pts[p+2],v=pts[p+3]
+    g.bezierCurveTo((2*x+u)/3,(2*y+v)/3,(x+2*u)/3,(y+2*v)/3,
+     (x+4*u+pts[p+4])/6,(y+4*v+pts[p+5])/6)
+   }
   }
   g.strokeStyle=shade
   for(let j=0;j<=64;j++){
