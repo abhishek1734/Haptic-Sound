@@ -67,17 +67,24 @@ html{scroll-behavior:smooth}
  #views button{flex:1;min-height:44px;padding:6px 3px;font-size:13px}
  #views button span{display:none}
 }
+.filter-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.volume-bar{display:flex;gap:12px;align-items:center;flex:1 0 245px;max-width:320px}
+.volume-bar label{white-space:nowrap;color:#fafafa}
+.volume-bar input{flex:1;min-width:0;width:0;height:40px;cursor:pointer;accent-color:var(--m)}
+.volume-bar output{min-width:4ch;text-align:right;color:var(--m)}
+@media(max-width:850px){.filter-bottom{display:grid;grid-template-columns:100%}.volume-bar{max-width:none;border-top:1px solid #343639;padding-top:6px}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download pack</a></nav>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V2.1</div><h1>Sound you<br>can <em>feel.</em></h1><p>100 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div id=filterbox>
 <div class=tools><input id=q type=search placeholder="Search sounds, e.g. click, swipe or success" aria-label="Search sounds"><select id=category aria-label="Filter by interaction"><option value="">All interactions</option></select></div>
-<div id=views role=group aria-label="Sound collection"><button id=all>All sounds</button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played</button></div></div>
+<div class=filter-bottom><div id=views role=group aria-label="Sound collection"><button id=all>All sounds</button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played</button></div>
+<div class=volume-bar><label for=master>Master volume</label><input id=master type=range min=0 max=100 value=70><output id=percent for=master>70%</output></div></div></div>
 <div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button></div><div id=grid></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
-<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line>Volume <output id=v></output></label><input aria-label=Volume type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
+<div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Master volume <output id=v></output></label><input aria-label="Master volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
 <footer>Haptic Sounds · Core V2<a href="#">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id)
@@ -176,12 +183,13 @@ async function play(i,n=1,lab=false,track=true){
  const token=++seq,m=bank[i]
  try{
  ctx??=new AudioContext({latencyHint:'interactive'})
+ if(!bus){bus=ctx.createGain();bus.gain.value=level/100;bus.connect(ctx.destination)}
  if(ctx.state!=='running')await ctx.resume()
  $('hint').textContent='Hover and click enabled'
  const b=ctx.createBuffer(1,m.x.length,48000);b.copyToChannel(m.x,0)
  const rate=lab?2**($('pitch').value/12):1
  for(let j=0;j<n&&token===seq;j++){
- const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=lab?$('vol').value/100:.7;s.connect(g).connect(ctx.destination);s.start();pulse(m,rate);if(!j&&track)remember(m.id)
+ const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(bus);s.start();pulse(m,rate);if(!j&&track)remember(m.id)
  if(lab)$('msg').textContent=m.name+' · '+(j+1)+' / '+n
  if(j+1<n)await new Promise(r=>setTimeout(r,Math.max(140,m.ms/rate+15)))
  }
@@ -204,10 +212,31 @@ for(let key of ['demo','hit'])$(key).onpointerenter=e=>{if(e.pointerType==='mous
 $('burst').onclick=()=>play($('pick').value,5,true)
 $('bh').onclick=()=>play(3,5,true)
 $('pick').onchange=()=>$('hit').click()
-function update(){$('v').textContent=$('vol').value+'%';$('p').textContent=$('pitch').value+' st'}
-$('vol').oninput=$('pitch').oninput=update
-$('reset').onclick=()=>{$('vol').value=70;$('pitch').value=0;update()}
-update()
+let bus,level=70
+try{
+ const saved=localStorage.getItem('hapticMasterVolume')
+ if(saved!==null&&/^(100|[0-9]{1,2})$/.test(saved))level=Number(saved)
+}catch{}
+function setVolume(value,save=true){
+ level=Number(value)
+ for(const id of ['vol','master']){
+  $(id).value=level
+  $(id).setAttribute('aria-valuetext',level+'%')
+ }
+ $('v').textContent=$('percent').textContent=level+'%'
+ if(bus){
+  const now=ctx.currentTime
+  bus.gain.cancelScheduledValues(now)
+  bus.gain.setValueAtTime(bus.gain.value,now)
+  bus.gain.linearRampToValueAtTime(level/100,now+.008)
+ }
+ if(save)try{localStorage.setItem('hapticMasterVolume',String(level))}catch{}
+}
+$('master').oninput=$('vol').oninput=e=>setVolume(e.target.value)
+$('pitch').oninput=()=>$('p').textContent=$('pitch').value+' st'
+$('reset').onclick=()=>{setVolume(70);$('pitch').value=0;$('pitch').oninput()}
+setVolume(level,false)
+$('pitch').oninput()
 const c=document.querySelector('canvas'),g=c.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let visible=true,frame=0,last=0,elapsed=0
