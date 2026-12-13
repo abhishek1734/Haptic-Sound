@@ -73,15 +73,45 @@ html{scroll-behavior:smooth}
 .volume-bar input{flex:1;min-width:0;width:0;height:40px;cursor:pointer;accent-color:var(--m)}
 .volume-bar output{min-width:4ch;text-align:right;color:var(--m)}
 @media(max-width:850px){.filter-bottom{display:grid;grid-template-columns:100%}.volume-bar{max-width:none;border-top:1px solid #343639;padding-top:6px}}
+#library [hidden]{display:none}
+#library .filters{gap:8px}
+#library #create{margin-left:auto;color:var(--m);border-color:#559a72;background:#1c3027;border-radius:12px;box-shadow:none;min-height:42px}
+#library #clear{margin-left:0}
+#builder{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:10px;background:#1b2020;border:1px solid #446350;border-radius:16px;padding:12px;margin-bottom:18px;box-shadow:0 8px 22px #0006}
+#builder strong{margin-right:auto;font-size:15px}
+#library button.quiet{color:#ebefec;background:#25292a;border:1px solid #464c4d;box-shadow:none}
+#library button:disabled{opacity:.48;cursor:default}
+#grid .choose{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;margin:-8px 0 12px;border-bottom:1px solid #383d3c}
+.choose input{width:19px;height:19px;margin:0}
+#grid .tile:has(.choose input:checked){background:#172921;border-color:#78be96}
+#grid .choose:has(:checked){color:var(--m)}
+#grid .tile{scroll-margin-top:132px}
+#review{margin:auto;background:#191a1d;color:white;border:1px solid #393c40;border-radius:20px;width:min(450px,94vw);padding:22px;max-height:90dvh}
+#review::backdrop{background:#000b}
+#review h3{margin:0;font-size:23px}
+#packname{display:block;width:100%;background:#101113;border:1px solid #393c40;border-radius:10px;padding:11px;font:16px Arial;margin:6px 0 14px}
+#items{max-height:38dvh;overflow:auto;margin:12px 0 20px}
+#items .line{padding:7px 0;border-bottom:1px solid #343639}
+#items button{padding:10px;font-size:13px}
+#review .line{gap:6px}
+#review #export{width:100%;margin-bottom:5px}
+@media(max-width:640px){#builder{display:grid;grid-template-columns:1fr 1fr;gap:8px}#builder button,#library #create{padding:11px 7px;font-size:13px}#builder strong{padding-left:5px}#library .filters{flex-wrap:wrap}#library #clear{order:3}}
 </style>
-<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download pack</a></nav>
+<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download all</a></nav>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V2.1</div><h1>Sound you<br>can <em>feel.</em></h1><p>100 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div id=filterbox>
 <div class=tools><input id=q type=search placeholder="Search sounds, e.g. click, swipe or success" aria-label="Search sounds"><select id=category aria-label="Filter by interaction"><option value="">All interactions</option></select></div>
 <div class=filter-bottom><div id=views role=group aria-label="Sound collection"><button id=all>All sounds</button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played</button></div>
 <div class=volume-bar><label for=master>Master volume</label><input id=master type=range min=0 max=100 value=70><output id=percent for=master>70%</output></div></div></div>
-<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button></div><div id=grid></div></section>
+<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button><button id=create>Create pack</button></div>
+<div id=builder hidden><strong id=total aria-live=polite></strong><button class=quiet id=leave>Done</button><button class=quiet id=bulk>Select results</button><button id=openPack>Review pack</button></div>
+<dialog id=review aria-labelledby=reviewTitle>
+<div class=line><h3 id=reviewTitle>Your pack</h3><button class=quiet id=back>Close</button></div>
+<label for=packname>Pack name</label><input id=packname maxlength=64 placeholder="My Haptic Sounds" autocomplete=off>
+<small id=summary></small><div id=items></div>
+<button id=export>Download ZIP</button></dialog>
+<div id=grid></div></section>
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
 <div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Master volume <output id=v></output></label><input aria-label="Master volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
@@ -995,8 +1025,10 @@ for(const m of [
     "path": "10-social/100-achievement.wav"
   }
 ]){
+ m.begin=offset
  const start=offset+30+dv.getUint16(offset+26,true)+dv.getUint16(offset+28,true)
  offset=start+dv.getUint32(offset+18,true)
+ m.end=offset
  const raw=data.slice(start,offset),d=new DataView(raw.buffer)
  m.x=Float32Array.from({length:(raw.length-44)/3},(_,i)=>(d.getUint16(44+3*i,true)+256*256*d.getInt8(46+3*i))/8388608)
  m.url=url(raw,'audio/wav');m.id=bank.length;bank.push(m)
@@ -1060,6 +1092,84 @@ function pulse(m,rate){
   bar.animate([{transform:'scaleY(1)',background:'#adf8ce'},{transform:'scaleY('+peak/height+')',background:'#eafff1',offset:.28},{transform:'scaleY(1)',background:'#adf8ce'}],{duration:255,delay:j/(bars.length-1)*Math.max(110,m.ms/rate),easing:'ease-out'})
  })
 }
+// Reuse the original uncompressed WAV records including their CRCs.
+function makePack(sounds){
+ const records=[],directory=[]
+ let position=0,size=0
+ for(const m of sounds){
+  const record=data.subarray(m.begin,m.end)
+  const header=new DataView(record.buffer,record.byteOffset,record.length)
+  const length=header.getUint16(26,true)
+  const entry=new Uint8Array(46+length),v=new DataView(entry.buffer)
+  v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true)
+  entry.set(record.subarray(4,28),6)
+  entry.set(record.subarray(30,30+length),46)
+  v.setUint32(42,position,true)
+  records.push(record);directory.push(entry)
+  position+=record.length;size+=entry.length
+ }
+ const end=new DataView(new ArrayBuffer(22))
+ end.setUint32(0,0x06054b50,true)
+ for(const at of [8,10])end.setUint16(at,sounds.length,true)
+ end.setUint32(12,size,true);end.setUint32(16,position,true)
+ return new Blob([...records,...directory,end.buffer],{type:'application/zip'})
+}
+let building=false,results=[],selected=new Set()
+try{selected=new Set(JSON.parse(localStorage.hapticDraftV2||'[]').filter(i=>Number.isInteger(i)&&bank[i]))}catch{}
+function syncPack(){
+ const n=selected.size
+ $('builder').hidden=!building;$('create').hidden=building
+ $('create').textContent=n?'Edit pack ('+n+')':'Create pack'
+ $('total').textContent=n+' selected'
+ $('openPack').disabled=!n
+ $('bulk').disabled=!results.length
+ $('bulk').textContent=results.length&&results.every(m=>selected.has(m.id))?'Deselect results':'Select results ('+results.length+')'
+ try{localStorage.hapticDraftV2=JSON.stringify([...selected])}catch{}
+}
+function refreshChecks(){
+ document.querySelectorAll('[data-choose]').forEach(el=>{
+  el.checked=selected.has(+el.dataset.choose)
+  el.nextElementSibling.textContent=el.checked?'In pack':'Add to pack'
+ })
+ syncPack()
+}
+$('create').onclick=()=>{building=true;list();$('leave').focus({preventScroll:true})}
+$('leave').onclick=()=>{building=false;list();$('create').focus({preventScroll:true})}
+$('bulk').onclick=()=>{
+ const remove=results.every(m=>selected.has(m.id))
+ for(const m of results)remove?selected.delete(m.id):selected.add(m.id)
+ refreshChecks()
+}
+$('grid').onchange=e=>{
+ const id=e.target.dataset.choose
+ if(id==null)return
+ e.target.checked?selected.add(+id):selected.delete(+id)
+ refreshChecks()
+}
+const contents=()=>bank.filter(m=>selected.has(m.id))
+function review(){
+ const a=contents()
+ $('summary').textContent=a.length+(a.length===1?' original WAV':' original WAVs')+' · 48 kHz · 24-bit'
+ $('items').innerHTML=a.map(m=>'<div class=line><span><small>'+m.category+'</small><br>'+m.name+'</span><button class=quiet data-remove="'+m.id+'" aria-label="Remove '+m.name+'">Remove</button></div>').join('')
+ $('export').disabled=!a.length
+}
+$('openPack').onclick=()=>{review();$('review').showModal()}
+$('back').onclick=()=>$('review').close()
+$('items').onclick=e=>{
+ if(e.target.dataset.remove==null)return
+ const index=contents().findIndex(m=>m.id===+e.target.dataset.remove)
+ selected.delete(+e.target.dataset.remove);refreshChecks();review()
+ if(!selected.size){$('review').close();$('bulk').focus();return}
+ $('items').querySelectorAll('button')[Math.min(index,selected.size-1)].focus()
+}
+$('export').onclick=()=>{
+ if(!selected.size)return
+ const link=document.createElement('a'),href=URL.createObjectURL(makePack(contents()))
+ link.href=href
+ link.download=($('packname').value.replace(/[^a-zA-Z0-9 _-]/g,'').trim()||'My Haptic Sounds')+'.zip'
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(href),60000)
+}
 function list(){
  document.querySelectorAll('#grid .tile').forEach(el=>enter.unobserve(el))
  const words=$('q').value.trim().toLowerCase().split(/\s+/)
@@ -1070,12 +1180,14 @@ function list(){
  const pool=view==='recent'?historyIds.map(id=>bank[id]):bank
  const a=pool.filter(m=>(view!=='saved'||fav.has(m.id))&&(!category||category===m.category)&&
   words.every(w=>[m.code,m.name,m.category,aliases[m.name]].join(' ').toLowerCase().includes(w)))
+ results=a;syncPack()
  $('count').textContent=a.length+' of '+bank.length+' sounds'
  $('grid').innerHTML=a.length?a.map((m,i)=>{
  const heading=view!=="recent"&&a[i-1]?.category!==m.category?'<h3>'+m.category+' <small>'+a.filter(x=>x.category===m.category).length+'</small></h3>':''
  let bars=''
  for(let i=0;i<54;i++){let peak=Math.max(...m.x.slice(i*m.x.length/54,(i+1)*m.x.length/54).map(Math.abs));bars+='<i style="height:'+Math.min(62,3+82*Math.sqrt(peak))+'px"></i>'}
- return heading+'<article class="tile '+(m.id==activeId?'active':'')+'"><div class=line><div><small>'+m.code+' · '+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.split('/').pop()+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
+ const choose=building?'<label class=choose><input type=checkbox data-choose="'+m.id+'" aria-label="Include '+m.name+' in pack" '+(selected.has(m.id)?'checked':'')+'><span>'+(selected.has(m.id)?'In pack':'Add to pack')+'</span></label>':''
+ return heading+'<article class="tile '+(m.id==activeId?'active':'')+'">'+choose+'<div class=line><div><small>'+m.code+' · '+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.split('/').pop()+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
  }).join(''):(view==='recent'&&!historyIds.length?'<p class=empty>Play a sound to see it here.</p>':view==='saved'&&!fav.size?'<p class=empty>Use the heart on a sound to save it here.</p>':'<p class=empty>No sounds match. Try fewer filters.</p>')
  document.querySelectorAll('#grid .tile').forEach(el=>{if(initial||el.getBoundingClientRect().top>innerHeight)enter.observe(el)})
  initial=false
