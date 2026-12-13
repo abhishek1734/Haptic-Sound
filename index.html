@@ -498,46 +498,53 @@ function rise(el,distance=20,duration=.85,delay=0){
  running.set(el,control)
  control.then(()=>{if(running.get(el)===control)finishReveal(el)})
 }
-// Reveal new rows just before they enter. Cards are visible by default.
+// Use the original rise animation only at the bottom edge of the viewport.
 let cardObserver=null
+const revealStarts=new WeakMap()
+let lastCardY=window.scrollY,lastCardTime=performance.now(),skipUntil=0
+window.addEventListener('scroll',()=>{
+ const now=performance.now(),y=window.scrollY
+ const delta=y-lastCardY
+ if(Math.abs(delta)>Math.min(180,Math.max(40,(now-lastCardTime)*2.2)))skipUntil=now+110
+ lastCardY=y;lastCardTime=now
+ for(const el of running.keys()){
+  const start=revealStarts.get(el)
+  if(start===undefined)continue
+  // Finish before a delayed row can become a blank band above newer cards.
+  if(now<skipUntil||y-start>Math.min(200,innerHeight*.38)||y<start-32)finishReveal(el)
+ }
+},{passive:true})
 function observeSoundCards(){
  if(!window.Motion||!window.IntersectionObserver||reduceMotion.matches)return
- const grid=$('grid')
- const seen=new WeakMap()
- let previousY=window.scrollY,previousTime=performance.now()
- cardObserver=new IntersectionObserver(entries=>{
-  const now=performance.now(),y=window.scrollY
-  const fast=Math.abs(y-previousY)>Math.max(240,(now-previousTime)*1.65)
-  previousY=y;previousTime=now
-  if(fast)for(const el of running.keys())if(el.classList.contains("tile"))finishReveal(el)
+ const grid=$('grid'),order=new WeakMap()
+ const observer=new IntersectionObserver(entries=>{
+  if(observer!==cardObserver)return
+  const fast=performance.now()<skipUntil
+  const columns=Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(' ').length)
   for(const entry of entries){
-   const card=entry.target
-   if(!entry.isIntersecting||!card.isConnected||!cardObserver)continue
-   cardObserver.unobserve(card)
-   // Never hide rows already on screen, including after a filter change or jump.
+   const el=entry.target
+   if(!entry.isIntersecting||entry.intersectionRatio<.025||!el.isConnected)continue
+   observer.unobserve(el)
+   // Skip jumps, restored scroll positions and rows already visible after filtering.
    if(fast||reduceMotion.matches||entry.boundingClientRect.top<innerHeight-90)continue
-   try{
-    const control=Motion.animate(card,
-     {opacity:[.22,1],transform:['translateY(24px)','translateY(0px)']},
-     {duration:.88,delay:seen.get(card)*.045,ease:[.22,.75,.25,1],
-      opacity:{duration:.78,ease:[.25,.46,.45,.94]}})
-    running.set(card,control)
-    control.then(()=>{if(running.get(card)===control)finishReveal(card)})
-   }catch{card.style.removeProperty('opacity');card.style.removeProperty('transform')}
+   revealStarts.set(el,window.scrollY)
+   if(el.matches('h3'))rise(el,12,.65)
+   else rise(el,30,1.05,(order.get(el)%columns)*.075)
   }
- },{rootMargin:'0px 0px 12px 0px'})
- const columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length
- let index=0
+ },{threshold:.025})
+ cardObserver=observer
+ let pos=0
  for(const child of grid.children){
-  if(!child.classList.contains('tile')){index=0;continue}
-  seen.set(child,index++%columns)
-  cardObserver.observe(child)
+  if(child.matches('h3'))pos=0
+  else if(child.matches('.tile'))order.set(child,pos++)
+  else continue
+  observer.observe(child)
  }
 }
 function stopSoundCards(){
  cardObserver?.disconnect()
  cardObserver=null
- for(const el of running.keys())if(el.classList.contains('tile'))finishReveal(el)
+ for(const el of running.keys())if(revealStarts.has(el))finishReveal(el)
 }
 
 if(window.Motion&&!reduceMotion.matches){
