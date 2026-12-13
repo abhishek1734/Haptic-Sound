@@ -533,20 +533,17 @@ $('music').onclick=()=>{if(!playing){discover();return}if(ctx.state!=='running')
 function rewardChime(){
  if(muted||ctx.state!=='running')return
  const start=ctx.currentTime+.025
- if(!masterChannel.bus){
-  masterChannel.bus=ctx.createGain()
-  masterChannel.bus.gain.value=masterChannel.level/100
-  masterChannel.bus.connect(ctx.destination)
- }
+ const volume=Number($('master').value)/100
+ if(!volume)return
  // A quick arcade arpeggio with a soft octave shimmer on the final note.
  for(const [offset,hz,length,amp] of [[0,523.25,.14,.13],[.085,659.25,.14,.13],[.17,784,.16,.13],[.27,1046.5,.38,.15],[.285,2093,.29,.038]]){
   const tone=ctx.createOscillator(),env=ctx.createGain(),at=start+offset
   tone.type=hz>1500?'sine':'triangle'
   tone.frequency.setValueAtTime(hz,at)
   env.gain.setValueAtTime(0,at)
-  env.gain.linearRampToValueAtTime(amp,at+.008)
+  env.gain.linearRampToValueAtTime(amp*volume,at+.008)
   env.gain.exponentialRampToValueAtTime(.0001,at+length)
-  tone.connect(env).connect(masterChannel.bus)
+  tone.connect(env).connect(ctx.destination)
   tone.start(at);tone.stop(at+length+.01)
  }
 }
