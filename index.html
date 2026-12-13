@@ -480,30 +480,7 @@ function rise(el,distance=20,duration=.85,delay=0){
  running.set(el,control)
  control.then(()=>{if(running.get(el)===control)finishReveal(el)})
 }
-let stopWatching=()=>{}
-function stopCards(){
- stopWatching()
- for(const [el,control] of running)if(el.closest('#grid')){running.delete(el);control.cancel()}
-}
-function watchCards(first){
- if(!window.Motion||reduceMotion.matches)return
- const targets=Array.from(document.querySelectorAll('#grid .tile,#grid h3')).filter(el=>first||el.getBoundingClientRect().top>=innerHeight)
- if(!targets.length)return
- const grid=$('grid')
- let columns=1
- function measure(){columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length}
- measure()
- let pos=0
- for(const el of targets){
-  if(el.matches('h3'))pos=0
-  else el.dataset.stagger=pos++
- }
- stopWatching=Motion.inView(targets,el=>{
-  if(!el.isConnected)return
-  if(el.matches('h3'))rise(el,12,.65)
-  else rise(el,30,1.05,(Number(el.dataset.stagger)%columns)*.075)
- },{amount:.025})
-}
+// Keep sound cards and category headings visible during fast scrolling.
 if(window.Motion&&!reduceMotion.matches){
  Motion.inView('nav,header .tag,header h1,header p,header .heroActions,header .heroFacts,section h2,#filterbox,.panel,footer',el=>{
   const delay=el.closest('header')?['DIV','H1','P','SMALL'].indexOf(el.tagName)*.075:0
@@ -514,8 +491,7 @@ document.addEventListener('focusin',e=>{
  for(const el of running.keys())if(el.contains(e.target))finishReveal(el)
 })
 reduceMotion.addEventListener('change',()=>{
- if(reduceMotion.matches){stopWatching();for(const el of running.keys())finishReveal(el)}
- else watchCards(false)
+ if(reduceMotion.matches)for(const el of running.keys())finishReveal(el)
 })
 let ctx,analyser,bins,musicGain,playing=false,muted=false,armed=false,pending=false,low=0,high=0,timer
 const logo=document.querySelector('.brand')
@@ -738,7 +714,7 @@ window.addEventListener('wheel',e=>{
 },{passive:false})
 for(const event of ['pointerdown','touchstart','keydown','hashchange'])window.addEventListener(event,stopWheel,{passive:true})
 motionPref.addEventListener('change',stopWheel)
-let activeId=1,initial=true
+let activeId=1
 function pulse(m,rate){
  const tile=document.querySelector('[data-play="'+m.id+'"]')?.closest('article')
  if(!tile||motionPref.matches)return
@@ -901,7 +877,6 @@ $('export').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(href),60000)
 }
 function list(){
- stopCards()
  const words=$('q').value.trim().toLowerCase().split(/\s+/)
  const category=$('category').value
  for(const v of views)$(v).setAttribute('aria-pressed',v===view)
@@ -925,8 +900,6 @@ function list(){
  bar.querySelector('h3')?.remove()
  const firstHeading=$('grid').querySelector('h3:first-child')
  if(firstHeading)bar.prepend(firstHeading)
- watchCards(initial)
- initial=false
 }
 async function play(i,n=1,lab=false,track=true){
  const token=++seq,m=bank[i]
