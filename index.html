@@ -146,10 +146,17 @@ nav{position:relative}
 #music:hover{border-color:var(--m)}
 #music[aria-pressed=true]{color:#b2b5bb}
 #music[hidden],#egg[hidden]{display:none}
-#egg{position:fixed;top:94px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:20;border:1px solid #47755c;background:#15271ff5;padding:13px 18px;border-radius:15px;color:var(--m);box-shadow:0 10px 40px #0007;text-align:center;font-size:14px;pointer-events:none}
+nav>.row{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+@media(min-width:981px) and (max-width:1120px){nav{padding-inline:22px}nav .nav-actions{gap:10px}nav #navCreate,nav #pack{padding-inline:12px}}
+#egg{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:20;background:#fff;padding:17px 23px;border-radius:18px;color:#141b18;box-shadow:0 14px 42px #0006;text-align:center;font:600 15px/1.5 system-ui;pointer-events:none;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+ #egg:not([hidden]){animation:eggIn 1.05s cubic-bezier(.22,.75,.3,1) both,eggOut .45s ease-in 4.35s forwards}
+ @keyframes eggIn{from{opacity:0;transform:translate(-50%,calc(100% + 48px + env(safe-area-inset-bottom,0px)))}to{opacity:1;transform:translate(-50%,0)}}
+ @keyframes eggOut{to{opacity:0;transform:translate(-50%,12px)}}
+}
 footer{gap:16px;flex-wrap:wrap}footer .note{font-size:14px;text-align:center}footer strong{color:var(--m)}
 @media(max-width:980px){nav .row{display:none}footer .note{order:3;width:100%}}
-@media(max-width:610px){#music{position:absolute;right:12px;top:6px;height:38px;min-width:38px}nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1}#egg{top:117px}}
+@media(max-width:610px){#music{position:absolute;right:12px;top:6px;height:38px;min-width:38px}nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1}#egg{padding:15px 18px;font-size:14px}}
 </style>
 <body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a></div></nav><div id=egg role=status aria-live=polite hidden></div>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V3.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>247 original sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
@@ -184,6 +191,8 @@ let ctx,analyser,bins,musicGain,playing=false,muted=false,armed=false,pending=fa
 const logo=document.querySelector('.brand')
 function message(text){
  clearTimeout(timer)
+ $('egg').hidden=true
+ void $('egg').offsetWidth
  $('egg').hidden=false
  $('egg').textContent=text
  timer=setTimeout(()=>$('egg').hidden=true,4800)
@@ -203,7 +212,7 @@ async function discover(){
  ctx??=new AudioContext({latencyHint:'interactive'})
  if(ctx.state!=='running'){
   ctx.resume().then(()=>{if(armed)discover()}).catch(()=>{})
-  if(!armed)message('You found a hidden track! Tap the logo to play it.')
+  if(!armed)message('🎉 You found a hidden track! Tap the logo to play it.')
   armed=true
   return
  }
@@ -221,7 +230,7 @@ async function discover(){
  source.connect(analyser).connect(musicGain).connect(ctx.destination)
  source.start();playing=true;setMute(false)
  $('music').hidden=false
- message('Easter egg found! You unlocked a little lo-fi for your session.')
+ message('🎉 You found an Easter egg! Enjoy the lo-fi loop.')
  }catch(e){armed=false;message('Couldn’t play the track. Tap the logo to retry.')}
  finally{pending=false}
 }
