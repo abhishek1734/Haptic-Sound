@@ -227,8 +227,62 @@ main{width:min(1480px,93%)}
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
 <div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
 <footer>Haptic Sounds · V3<span class=note><strong>Note:</strong> A few Easter eggs are hiding here. Can you find them all?</span><a href="#">Back to top ↑</a></footer>
+<script src="vendor/motion.js"></script>
 <script>
 const $=id=>document.getElementById(id)
+// Motion 12.23.24 (Framer Motion's browser build). Keep native playback and canvas timing.
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const running=new Map()
+function finishReveal(el){
+ const control=running.get(el)
+ if(control){control.complete();running.delete(el)}
+ el.style.removeProperty('opacity')
+ el.style.removeProperty('transform')
+}
+function rise(el,distance=20,duration=.85,delay=0){
+ if(!window.Motion||reduceMotion.matches||el.matches(':focus-within'))return
+ const control=Motion.animate(el,{opacity:[0,1],transform:['translateY('+distance+'px)','translateY(0px)']},
+  {duration,delay,ease:[.22,.7,.3,1],opacity:{duration:duration*.96,delay,ease:'easeInOut'}})
+ running.set(el,control)
+ control.then(()=>{if(running.get(el)===control)finishReveal(el)})
+}
+let stopWatching=()=>{}
+function stopCards(){
+ stopWatching()
+ for(const [el,control] of running)if(el.closest('#grid')){running.delete(el);control.cancel()}
+}
+function watchCards(first){
+ if(!window.Motion||reduceMotion.matches)return
+ const targets=Array.from(document.querySelectorAll('#grid .tile,#grid h3')).filter(el=>first||el.getBoundingClientRect().top>=innerHeight)
+ if(!targets.length)return
+ const grid=$('grid')
+ let columns=1
+ function measure(){columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length}
+ measure()
+ let pos=0
+ for(const el of targets){
+  if(el.matches('h3'))pos=0
+  else el.dataset.stagger=pos++
+ }
+ stopWatching=Motion.inView(targets,el=>{
+  if(!el.isConnected)return
+  if(el.matches('h3'))rise(el,12,.65)
+  else rise(el,30,1.05,(Number(el.dataset.stagger)%columns)*.075)
+ },{amount:.025})
+}
+if(window.Motion&&!reduceMotion.matches){
+ Motion.inView('nav,header .tag,header h1,header p,header small,section h2,#filterbox,.panel,footer',el=>{
+  const delay=el.closest('header')?['DIV','H1','P','SMALL'].indexOf(el.tagName)*.075:0
+  rise(el,el.matches('nav')?-10:18,.82,Math.max(0,delay))
+ })
+}
+document.addEventListener('focusin',e=>{
+ for(const el of running.keys())if(el.contains(e.target))finishReveal(el)
+})
+reduceMotion.addEventListener('change',()=>{
+ if(reduceMotion.matches){stopWatching();for(const el of running.keys())finishReveal(el)}
+ else watchCards(false)
+})
 let ctx,analyser,bins,musicGain,playing=false,muted=false,armed=false,pending=false,low=0,high=0,timer
 const logo=document.querySelector('.brand')
 function message(text){
@@ -393,13 +447,6 @@ window.addEventListener('wheel',e=>{
 },{passive:false})
 for(const event of ['pointerdown','touchstart','keydown','hashchange'])window.addEventListener(event,stopWheel,{passive:true})
 motionPref.addEventListener('change',stopWheel)
-const enter=new IntersectionObserver(entries=>{
- for(const e of entries)if(e.isIntersecting){
-  enter.unobserve(e.target)
-  if(!motionPref.matches)e.target.animate([{opacity:.2,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.21,.8,.24,1)'})
- }
-},{rootMargin:'0px 0px 20px 0px'})
-document.querySelectorAll('header h1,header p,.tools,section h2,.panel,footer').forEach(el=>enter.observe(el))
 let activeId=1,initial=true
 function pulse(m,rate){
  const tile=document.querySelector('[data-play="'+m.id+'"]')?.closest('article')
@@ -530,7 +577,7 @@ $('clearPack').onclick=()=>{
  refreshChecks()
  review()
 }
-$('openPack').onclick=()=>{clearedPack=null;stopWheel();resetReview();$('review').showModal()}
+$('openPack').onclick=()=>{clearedPack=null;stopWheel();resetReview();$('review').showModal();rise($('review'),18,.42)}
 $('back').onclick=()=>$('review').close()
 $('packSearch').oninput=$('packCategory').onchange=()=>{page=0;review()}
 $('prevPage').onclick=()=>{page--;review()}
@@ -558,7 +605,7 @@ $('export').onclick=()=>{
  setTimeout(()=>URL.revokeObjectURL(href),60000)
 }
 function list(){
- document.querySelectorAll('#grid .tile').forEach(el=>enter.unobserve(el))
+ stopCards()
  const words=$('q').value.trim().toLowerCase().split(/\s+/)
  const category=$('category').value
  for(const v of views)$(v).setAttribute('aria-pressed',v===view)
@@ -576,7 +623,7 @@ function list(){
  const choose=building?'<label class=choose><input type=checkbox data-choose="'+m.id+'" aria-label="Include '+m.name+' in pack" '+(selected.has(m.id)?'checked':'')+'><span>'+(selected.has(m.id)?'In pack':'Add to pack')+'</span></label>':''
  return heading+'<article class="tile '+(m.id==activeId?'active':'')+'">'+choose+'<div class=line><div><small>'+m.code+' · '+m.category+'</small><strong>'+m.name+'</strong></div><small>'+m.ms+' ms</small></div><div class=wave data-play="'+m.id+'" title="Play sound">'+bars+'</div><div class="card-actions"><a download="'+m.path.split('/').pop()+'" href="'+m.url+'" aria-label="Download '+m.category+' '+m.name+'">'+icon('download')+'</a><a href="#lab" data-lab="'+m.id+'">Try in lab</a><button data-save="'+m.id+'" aria-pressed="'+fav.has(m.id)+'" aria-label="Favourite '+m.category+' '+m.name+'">'+icon('heart',fav.has(m.id))+'</button><button data-play="'+m.id+'" aria-label="Play '+m.category+' '+m.name+'">'+icon('play',true)+'</button></div></article>'
  }).join(''):(view==='recent'&&!historyIds.length?'<p class=empty>Play a sound to see it here.</p>':view==='saved'&&!fav.size?'<p class=empty>Use the heart on a sound to save it here.</p>':'<p class=empty>No sounds match. Try fewer filters.</p>')
- document.querySelectorAll('#grid .tile').forEach(el=>{if(initial||el.getBoundingClientRect().top>innerHeight)enter.observe(el)})
+ watchCards(initial)
  initial=false
 }
 async function play(i,n=1,lab=false,track=true){
