@@ -1,6 +1,3 @@
-Core V2 • 100 UI sounds
-Run python source/core.py with NumPy and SciPy, then python source/build.py.
-The first script creates Haptic-Core.zip, including folders 01–10 and a manifest.
-The second embeds the pack in index.html for playback and downloads offline.
-Edit template.html for interface changes. IDs 002 and 004 drive click and hover.
-Each score entry sets name, character, intensity, length (ms), pitches (Hz) and sweep (semitones).
+Core V3 · 247 sounds
+Run python render.py then python build.py from this directory with NumPy and SciPy.
+Serve the repository root via HTTP. The website loads Haptic-Core.zip for sound previews and packs. The separate waiting-lofi.wav is only used for the hidden music player.

@@ -141,9 +141,18 @@ nav .nav-actions{display:flex;align-items:center;gap:14px}
 @media(max-width:870px){nav .row{display:none}}
 @media(max-width:640px){nav .nav-actions{gap:10px}#navCreate{padding:10px;font-size:12px;min-height:40px}}
 @media(max-width:530px){nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1;min-height:42px}nav .nav-actions .btn{white-space:nowrap}}
+nav{position:relative}
+#music{background:#202225;color:var(--m);box-shadow:none;border:1px solid #41534b;min-width:42px;height:44px;flex:0 0 44px;padding:0}
+#music:hover{border-color:var(--m)}
+#music[aria-pressed=true]{color:#b2b5bb}
+#music[hidden],#egg[hidden]{display:none}
+#egg{position:fixed;top:94px;left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:20;border:1px solid #47755c;background:#15271ff5;padding:13px 18px;border-radius:15px;color:var(--m);box-shadow:0 10px 40px #0007;text-align:center;font-size:14px;pointer-events:none}
+footer{gap:16px;flex-wrap:wrap}footer .note{font-size:14px;text-align:center}footer strong{color:var(--m)}
+@media(max-width:980px){nav .row{display:none}footer .note{order:3;width:100%}}
+@media(max-width:610px){#music{position:absolute;right:12px;top:6px;height:38px;min-width:38px}nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1}#egg{top:117px}}
 </style>
-<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack download="Haptic-Core.zip">Download all</a></div></nav>
-<header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V2.1</div><h1>Sound you<br>can <em>feel.</em></h1><p>100 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
+<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=music hidden aria-label="Mute music" aria-pressed=false title="Mute music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download all</a></div></nav><div id=egg role=status aria-live=polite hidden></div>
+<header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V3.0</div><h1>Sound you<br>can <em>feel.</em></h1><p>247 original sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div id=filterbox>
 <div class=tools><input id=q type=search placeholder="Search sounds, e.g. click, swipe or success" aria-label="Search sounds"><select id=category aria-label="Filter by interaction"><option value="">All interactions</option></select></div>
@@ -168,11 +177,112 @@ nav .nav-actions{display:flex;align-items:center;gap:14px}
 <section id=lab><div class=tag>02 &nbsp; / &nbsp; Experiment</div><h2>Playground</h2>
 <div class=panel><div class=pad><button id=hit>Click me</button><small id=msg aria-live=polite>Hover enabled</small></div>
 <div class=controls><label for=pick>Button sound</label><select id=pick></select><label class=line for=vol>Playground volume <output id=v></output></label><input aria-label="Playground volume" type=range id=vol value=70><label class=line>Pitch <output id=p></output></label><input aria-label=Pitch type=range id=pitch min=-6 max=6 step=.5 value=0><label><input type=checkbox checked id=hover> Play sound on hover</label><div class=row><button id=burst>5 repeats</button><button id=bh>5 hovers</button><button id=reset>Reset</button></div><small>Pitch changes playback speed. Downloads keep the original audio.</small></div></div></section></main>
-<footer>Haptic Sounds · Core V2<a href="#">Back to top ↑</a></footer>
+<footer>Haptic Sounds · V3<span class=note><strong>Note:</strong> A few Easter eggs are hiding here. Can you find them all?</span><a href="#">Back to top ↑</a></footer>
 <script>
 const $=id=>document.getElementById(id)
+let ctx,analyser,bins,musicGain,playing=false,muted=false,armed=false,pending=false,low=0,high=0,timer
+const logo=document.querySelector('.brand')
+function message(text){
+ clearTimeout(timer)
+ $('egg').hidden=false
+ $('egg').textContent=text
+ timer=setTimeout(()=>$('egg').hidden=true,4800)
+}
+function setMute(value){
+ muted=value
+ const button=$('music'),label=muted?'Unmute music':'Mute music'
+ button.setAttribute('aria-label',label);button.title=label
+ button.setAttribute('aria-pressed',String(muted))
+ $('speaker').setAttribute('d',muted?'M16 9l6 6m0-6-6 6':'M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14')
+ musicGain.gain.setTargetAtTime(muted?0:.24,ctx.currentTime,.022)
+}
+$('music').onclick=()=>{if(ctx.state!=='running')ctx.resume();setMute(!muted)}
+async function discover(){
+ if(playing||pending)return
+ try{
+ ctx??=new AudioContext({latencyHint:'interactive'})
+ if(ctx.state!=='running'){
+  ctx.resume().then(()=>{if(armed)discover()}).catch(()=>{})
+  if(!armed)message('You found a hidden track! Tap the logo to play it.')
+  armed=true
+  return
+ }
+ armed=false
+ pending=true
+ const response=await fetch('waiting-lofi.wav')
+ if(!response.ok)throw Error('Track unavailable')
+ const buffer=await ctx.decodeAudioData(await response.arrayBuffer())
+ const source=ctx.createBufferSource()
+ source.buffer=buffer;source.loop=true
+ analyser=ctx.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.65
+ analyser.minDecibels=-88;analyser.maxDecibels=-15
+ bins=new Uint8Array(analyser.frequencyBinCount)
+ musicGain=ctx.createGain();musicGain.gain.value=0
+ source.connect(analyser).connect(musicGain).connect(ctx.destination)
+ source.start();playing=true;setMute(false)
+ $('music').hidden=false
+ message('Easter egg found! You unlocked a little lo-fi for your session.')
+ }catch(e){armed=false;message('Couldn’t play the track. Tap the logo to retry.')}
+ finally{pending=false}
+}
+logo.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')discover()})
+logo.addEventListener('click',()=>{if(!playing)discover()})
+function unlock(e){
+ if(!e.isTrusted)return
+ try{
+ ctx??=new AudioContext({latencyHint:'interactive'})
+ if(ctx.state!=='running')ctx.resume().then(()=>{if(armed&&logo.matches(':hover'))discover()}).catch(()=>{})
+ }catch{}
+}
+window.addEventListener('pointerdown',unlock,{once:true})
+window.addEventListener('keydown',unlock,{once:true})
+logo.addEventListener('pointerleave',()=>{if(armed){armed=false;$('egg').hidden=true}})
+
+const c=document.querySelector('canvas'),g=c.getContext('2d')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let visible=true,frame=0,last=0,elapsed=0
+function draw(){
+ const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
+ if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
+ let bass=0,treble=0
+ if(playing&&!muted&&!reduced.matches&&ctx.state==='running'){
+  analyser.getByteFrequencyData(bins)
+  for(let i=1;i<7;i++)bass+=bins[i]/1530
+  for(let i=10;i<65;i++)treble+=bins[i]/14025
+ }
+ low+=(bass-low)*.16;high+=(treble-high)*.14
+ const phase=reduced.matches?0:elapsed*Math.PI/12000
+ for(let side of [-1,1])for(let j=0;j<64;j++){
+ const t=j/63;g.beginPath()
+ for(let i=0;i<=240;i++){
+ let u=i/240,x=w/2+side*w*(.09+.435*u),y=h*(.74-.19*u)+Math.pow(u,1.55)*h*(.29*Math.sin(9*u+2.9*t+side*.65+phase)+.115*Math.cos(15*u-2*t-phase+.26*Math.sin(phase)*side)+.15*(t-.5))
+ if(!reduced.matches)y+=h*u*u*(.098*low*Math.sin(11*u+phase*2+side+t*3)+.095*high*Math.cos(19*u-phase*2+side-t*5))
+ g.lineTo(x,y)}
+ g.strokeStyle='rgba(150,255,198,'+(.12+.54*t*t+.18*high)+')';g.lineWidth=.78;g.stroke()
+ }}
+function animate(now){
+ if(last)elapsed+=Math.min(50,now-last)
+ last=now;draw();frame=requestAnimationFrame(animate)
+}
+function syncMotion(){
+ cancelAnimationFrame(frame);last=0
+ if(!visible||document.hidden)return
+ draw()
+ if(!reduced.matches)frame=requestAnimationFrame(animate)
+}
+new ResizeObserver(syncMotion).observe(c)
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(c)
+document.addEventListener('visibilitychange',syncMotion)
+reduced.addEventListener('change',syncMotion)
+syncMotion()
 async function init(){
-const data=PACK_BYTES,dv=new DataView(data.buffer),bank=[]
+$('count').textContent='Loading sounds…'
+const response=await fetch('Haptic-Core.zip')
+if(!response.ok)throw Error('Missing sound pack')
+
+const data=new Uint8Array(await response.arrayBuffer()),dv=new DataView(data.buffer),bank=[]
 const url=(x,type)=>URL.createObjectURL(new Blob([x],{type}))
 $('pack').href=url(data,'application/zip')
 let offset=0
@@ -189,10 +299,10 @@ for(const m of META){
 const categories=[...new Set(bank.map(m=>m.category))]
 for(const c of categories)$('category').add(new Option(c,c))
 let view='all',historyIds=[]
-try{historyIds=JSON.parse(localStorage.coreRecent||'[]').filter(id=>Number.isInteger(id)&&bank[id]).slice(0,20)}catch{}
+try{historyIds=JSON.parse(localStorage.coreRecentV3||'[]').filter(id=>Number.isInteger(id)&&bank[id]).slice(0,20)}catch{}
 function remember(id){
  historyIds=[id,...historyIds.filter(x=>x!==id)].slice(0,20)
- try{localStorage.coreRecent=JSON.stringify(historyIds)}catch{}
+ try{localStorage.coreRecentV3=JSON.stringify(historyIds)}catch{}
 }
 const views=['all','saved','recent']
 for(const v of views)$(v).onclick=()=>{view=v;list()}
@@ -201,8 +311,8 @@ $('pick').value=1
 const paths={download:'M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3',play:'M5.25 5.653c0-.856.917-1.398 1.667-.984l11.54 6.347a1.125 1.125 0 0 1 0 1.968l-11.54 6.347a1.125 1.125 0 0 1-1.667-.984V5.653Z',heart:'M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733C11.285 4.876 9.623 3.75 7.687 3.75 5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z'}
 function icon(k,fill=false){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(fill?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'}
 $('pack').insertAdjacentHTML('afterbegin',icon('download'))
-let fav=new Set(),ctx,seq=0
-try{fav=new Set(JSON.parse(localStorage.hapticCoreV2||'[]'))}catch{}
+let fav=new Set(),seq=0
+try{fav=new Set(JSON.parse(localStorage.hapticCoreV3||'[]'))}catch{}
 const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
 // Ease stepped mouse wheels. Preserve native trackpad, touch and keyboard scrolling.
 let wheelFrame=0,destination=0,wheelTime=0
@@ -268,7 +378,7 @@ function makePack(sounds){
  return new Blob([...records,...directory,end.buffer],{type:'application/zip'})
 }
 let building=false,results=[],selected=new Set()
-try{selected=new Set(JSON.parse(localStorage.hapticDraftV2||'[]').filter(i=>Number.isInteger(i)&&bank[i]))}catch{}
+try{selected=new Set(JSON.parse(localStorage.hapticDraftV3||'[]').filter(i=>Number.isInteger(i)&&bank[i]))}catch{}
 function syncPack(){
  const n=selected.size
  $('builder').hidden=!building;$('create').hidden=building
@@ -281,7 +391,7 @@ function syncPack(){
  $('openPack').disabled=!n
  $('bulk').disabled=!results.length
  $('bulk').textContent=results.length&&results.every(m=>selected.has(m.id))?'Deselect results':'Select results ('+results.length+')'
- try{localStorage.hapticDraftV2=JSON.stringify([...selected])}catch{}
+ try{localStorage.hapticDraftV3=JSON.stringify([...selected])}catch{}
 }
 function refreshChecks(){
  document.querySelectorAll('[data-choose]').forEach(el=>{
@@ -399,7 +509,7 @@ function list(){
  $('savedCount').textContent='('+fav.size+')'
  const pool=view==='recent'?historyIds.map(id=>bank[id]):bank
  const a=pool.filter(m=>(view!=='saved'||fav.has(m.id))&&(!category||category===m.category)&&
-  words.every(w=>[m.code,m.name,m.category,aliases[m.name]].join(' ').toLowerCase().includes(w)))
+  words.every(w=>[m.code,m.name,m.category,m.use,aliases[m.name]].join(' ').toLowerCase().includes(w)))
  results=a;syncPack()
  $('count').textContent=a.length+' of '+bank.length+' sounds'
  $('grid').innerHTML=a.length?a.map((m,i)=>{
@@ -436,7 +546,7 @@ async function play(i,n=1,lab=false,track=true){
 $('grid').onclick=e=>{
  let el=e.target.closest('button,a,.wave');if(!el)return
  let {save,play:id,lab}=el.dataset
- if(save!=null){fav.has(+save)?fav.delete(+save):fav.add(+save);try{localStorage.hapticCoreV2=JSON.stringify([...fav])}catch{}list();document.querySelector('[data-save="'+save+'"]')?.focus({preventScroll:true})}
+ if(save!=null){fav.has(+save)?fav.delete(+save):fav.add(+save);try{localStorage.hapticCoreV3=JSON.stringify([...fav])}catch{}list();document.querySelector('[data-save="'+save+'"]')?.focus({preventScroll:true})}
  if(id!=null){activeId=+id;play(id);document.querySelector('.active')?.classList.remove('active');el.closest('article').classList.add('active')}
  if(lab!=null){$('pick').value=lab;$('msg').textContent=bank[lab].name}
 }
@@ -446,9 +556,9 @@ $('clear').onclick=()=>{view='all';$('category').value='';$('q').value='';list()
 list()
 $('demo').onclick=()=>play(1)
 $('hit').onclick=()=>play($('pick').value,1,true)
-for(let key of ['demo','hit'])$(key).onpointerenter=e=>{if(e.pointerType==='mouse'&&ctx?.state==='running'&&(key==='demo'||$('hover').checked))play(3,1,key==='hit',false)}
+for(let key of ['demo','hit'])$(key).onpointerenter=e=>{if(e.pointerType==='mouse'&&ctx?.state==='running'&&(key==='demo'||$('hover').checked))play(15,1,key==='hit',false)}
 $('burst').onclick=()=>play($('pick').value,5,true)
-$('bh').onclick=()=>play(3,5,true)
+$('bh').onclick=()=>play(15,5,true)
 $('pick').onchange=()=>$('hit').click()
 function volumeControl(id,output,key){
  const channel={level:70,bus:null}
@@ -479,37 +589,7 @@ const playground=volumeControl('vol','v','hapticPlaygroundVolume')
 $('pitch').oninput=()=>$('p').textContent=$('pitch').value+' st'
 $('reset').onclick=()=>{playground.reset();$('pitch').value=0;$('pitch').oninput()}
 $('pitch').oninput()
-const c=document.querySelector('canvas'),g=c.getContext('2d')
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let visible=true,frame=0,last=0,elapsed=0
-function draw(){
- const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
- if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
- c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
- g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h)
- const phase=reduced.matches?0:elapsed*Math.PI/12000
- for(let side of [-1,1])for(let j=0;j<64;j++){
- const t=j/63;g.beginPath()
- for(let i=0;i<=240;i++){
- let u=i/240,x=w/2+side*w*(.09+.435*u),y=h*(.74-.19*u)+Math.pow(u,1.55)*h*(.29*Math.sin(9*u+2.9*t+side*.65+phase)+.115*Math.cos(15*u-2*t-phase+.26*Math.sin(phase)*side)+.15*(t-.5))
- g.lineTo(x,y)}
- g.strokeStyle='rgba(150,255,198,'+(.12+.54*t*t)+')';g.lineWidth=.78;g.stroke()
- }}
-function animate(now){
- if(last)elapsed+=Math.min(50,now-last)
- last=now;draw();frame=requestAnimationFrame(animate)
-}
-function syncMotion(){
- cancelAnimationFrame(frame);last=0
- if(!visible||document.hidden)return
- draw()
- if(!reduced.matches)frame=requestAnimationFrame(animate)
-}
-new ResizeObserver(syncMotion).observe(c)
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;syncMotion()}).observe(c)
-document.addEventListener('visibilitychange',syncMotion)
-reduced.addEventListener('change',syncMotion)
-syncMotion()
+
 }
 init().catch(e=>{console.error(e);$('count').textContent='Could not load the sound pack. Refresh to retry.'})
 </script></body></html>
