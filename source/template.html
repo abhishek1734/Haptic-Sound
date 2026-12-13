@@ -133,15 +133,23 @@ html:has(#review[open]){overflow:hidden}
 #review #clearPack.undo{color:var(--m)}
 @media(max-width:700px){#review .packActions{width:100%;justify-content:space-between;gap:10px}#review #export{width:auto;flex:1;padding-inline:10px}}
 @media(max-height:500px) and (min-width:540px){#review .packActions{width:auto}}
+nav .nav-actions{display:flex;align-items:center;gap:14px}
+#navCreate{color:#adf8ce;background:#1c3027;border:1px solid #559a72;box-shadow:none;min-height:46px;white-space:nowrap}
+#navCreate:hover{background:#254133;border-color:var(--m)}
+#navCreate:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+#library{scroll-margin-top:10px}
+@media(max-width:870px){nav .row{display:none}}
+@media(max-width:640px){nav .nav-actions{gap:10px}#navCreate{padding:10px;font-size:12px;min-height:40px}}
+@media(max-width:530px){nav{height:auto;flex-direction:column;align-items:stretch;gap:12px;padding-block:14px 18px}nav .brand{align-self:center}nav .nav-actions>*{flex:1;min-height:42px}nav .nav-actions .btn{white-space:nowrap}}
 </style>
-<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><a class=btn id=pack download="Haptic-Core.zip">Download all</a></nav>
+<body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a></div><div class=nav-actions><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack download="Haptic-Core.zip">Download all</a></div></nav>
 <header><canvas></canvas><div class=tag><span class=dot></span>Core collection &nbsp; / &nbsp; V2.1</div><h1>Sound you<br>can <em>feel.</em></h1><p>100 tactile sound effects for buttons, gestures and the little moments in between.</p><button id=demo>Click me</button><small id=hint>Click to enable hover sound</small></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div id=filterbox>
 <div class=tools><input id=q type=search placeholder="Search sounds, e.g. click, swipe or success" aria-label="Search sounds"><select id=category aria-label="Filter by interaction"><option value="">All interactions</option></select></div>
 <div class=filter-bottom><div id=views role=group aria-label="Sound collection"><button id=all>All sounds</button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played</button></div>
 <div class=volume-bar><label for=master>Master volume</label><input id=master type=range min=0 max=100 value=70><output id=percent for=master>70%</output></div></div></div>
-<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button><button id=create>Create pack</button></div>
+<div class="line filters"><small id=count aria-live=polite></small><button id=clear hidden>Reset filters</button><button id=create aria-controls=builder>Create Your Pack</button></div>
 <div id=builder hidden><strong id=total aria-live=polite></strong><button class=quiet id=leave>Done</button><button class=quiet id=bulk>Select results</button><button id=openPack>Review pack</button></div>
 <dialog id=review aria-labelledby=reviewTitle>
 <div class=line><div><h3 id=reviewTitle>Your pack</h3><small id=summary aria-live=polite></small></div><button class=quiet id=back>Close</button></div>
@@ -264,7 +272,11 @@ try{selected=new Set(JSON.parse(localStorage.hapticDraftV2||'[]').filter(i=>Numb
 function syncPack(){
  const n=selected.size
  $('builder').hidden=!building;$('create').hidden=building
- $('create').textContent=n?'Edit pack ('+n+')':'Create pack'
+ const label=n?'Edit pack ('+n+')':'Create Your Pack'
+ for(const id of ['create','navCreate']){
+  $(id).textContent=label
+  $(id).setAttribute('aria-expanded',String(building))
+ }
  $('total').textContent=n+' selected'
  $('openPack').disabled=!n
  $('bulk').disabled=!results.length
@@ -278,7 +290,15 @@ function refreshChecks(){
  })
  syncPack()
 }
-$('create').onclick=()=>{building=true;list();$('leave').focus({preventScroll:true})}
+function startPack(event){
+ if(!building){building=true;list()}
+ $('leave').focus({preventScroll:true})
+ if(event.currentTarget===$('navCreate')){
+  stopWheel()
+  $('library').scrollIntoView({block:'start',behavior:motionPref.matches?'instant':'smooth'})
+ }
+}
+$('create').onclick=$('navCreate').onclick=startPack
 $('leave').onclick=()=>{building=false;list();$('create').focus({preventScroll:true})}
 $('bulk').onclick=()=>{
  const remove=results.every(m=>selected.has(m.id))
