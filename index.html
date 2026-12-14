@@ -296,16 +296,17 @@ html[data-theme=light]{--canvas:#fff;--ink:#181d1c;--accent:#076849;--muted:#545
  background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat
 }
 
-#searchField{position:relative}
-#searchField svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--g);pointer-events:none}
-#searchField:focus-within svg{color:var(--m)}
-#filterbox #q{display:block;padding-left:40px}
+#searchField{position:relative;isolation:isolate}
+#q:placeholder-shown::-webkit-search-cancel-button{display:none}
+#searchField svg{position:absolute;z-index:1;right:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--g);pointer-events:none}
+#filterbox #q{display:block;padding:0 38px 0 12px;text-align:left}
+@media(min-width:761px) and (max-width:1330px){#filterbox #q::placeholder{font-size:12px}}
 #mobileSearch{display:none}
 @media(max-width:760px){
  #mobileSearch{display:block;position:relative;margin-bottom:12px}
  #mobileSearch label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #mobileSearch svg{left:16px;color:var(--m)}
- #mobileSearch #q{display:block;width:100%;min-width:0;min-height:52px;padding:0 14px 0 45px;font-size:16px;border-radius:18px;border:1px solid var(--line,#35383b);background:var(--surface,#181a1c);color:inherit}
+ #mobileSearch svg{right:16px;color:var(--m)}
+ #mobileSearch #q{display:block;width:100%;min-width:0;min-height:52px;padding:0 45px 0 14px;font-size:16px;border-radius:18px;border:1px solid var(--line,#35383b);background:var(--surface,#181a1c);color:inherit}
  #mobileSearch #q:focus{outline:2px solid var(--m);outline-offset:1px}
  #mobileSearch #q::placeholder{color:var(--g);opacity:1}
 }
@@ -435,8 +436,8 @@ html[data-theme=light] #lab .pad{border:1px solid var(--line)}
 html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 /* Shared feedback without overriding the card reveal transform. */
 @media (any-hover:hover){
- :where(button,a,select,input):not(:disabled):not(:where(.btn,#navCreate,#create,#openPack,#export,#hit,#demo,button[data-play])):hover{filter:brightness(1.07)}
- html[data-theme=light] :where(a,button,select,input):not(:disabled):not(:where(.btn,#navCreate,#create,#openPack,#export,#hit,#demo,button[data-play])):hover{filter:brightness(.96)}
+ :where(button,a,select,input):not(:disabled):not(:where(#q,.btn,#navCreate,#create,#openPack,#export,#hit,#demo,button[data-play])):hover{filter:brightness(1.07)}
+ html[data-theme=light] :where(a,button,select,input):not(:disabled):not(:where(#q,.btn,#navCreate,#create,#openPack,#export,#hit,#demo,button[data-play])):hover{filter:brightness(.96)}
 }
 @media (prefers-reduced-motion:no-preference){
  :where(a,button,select,input,.wave,.tile){transition:scale .14s ease,filter .14s ease}
@@ -473,7 +474,7 @@ html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
 Filters <span id="filterCount"></span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button><button id=clear hidden>Reset filters</button></div>
-<div id="filterPanel"><div id="filterFields"><label for=q>Search</label><div id="searchField"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id=q type=search placeholder="Try click, swipe or success"></div>
+<div id="filterPanel"><div id="filterFields"><label for=q>Search</label><div id="searchField"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id=q type=search placeholder="Enter any detail or sound effect"></div>
 <label for=category>Interaction</label><select id=category><option value="">All interactions</option></select>
 <div id=views role=group aria-label="Sound collection">
 <button id=all>All sounds <span>247</span></button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played <span id=recentCount></span></button></div>
