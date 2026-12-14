@@ -361,6 +361,8 @@ header #demo:hover{background:#71ffbc20;color:var(--m)}
 #grid{isolation:isolate}
 @media(min-width:981px) and (max-width:1090px){nav>.row{left:43%;gap:16px}nav #navCreate,nav #pack{padding-inline:7px}}
 @media(min-width:1091px) and (max-width:1430px){nav>.row{left:46%;gap:25px}}
+@property --card-fade{syntax:"<number>";inherits:false;initial-value:1}
+#grid .entering{opacity:max(var(--card-fade),var(--visibility-floor,0))}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
@@ -490,6 +492,8 @@ mobile.addEventListener('change',layoutNavigation)
 layoutNavigation()
 const running=new Map()
 function finishReveal(el){
+ el.classList.remove('entering')
+ el.style.removeProperty('--visibility-floor')
  const control=running.get(el)
  if(control){control.complete();running.delete(el)}
  el.style.removeProperty('opacity')
@@ -497,6 +501,17 @@ function finishReveal(el){
 }
 function rise(el,distance=20,duration=.85,delay=0){
  if(!window.Motion||reduceMotion.matches||el.matches(':focus-within'))return
+ if(el.closest('#grid')&&window.CSS?.registerProperty){
+  el.classList.add('entering')
+  const timing={duration:duration*1000,delay:delay*1000,fill:'both'}
+  const slide=el.animate({transform:['translateY('+distance+'px)','translateY(0px)']},{...timing,easing:'cubic-bezier(.22,.7,.3,1)'})
+  const fade=el.animate({'--card-fade':['0','1']},{...timing,duration:timing.duration*.96,easing:'ease-in-out'})
+  const cancel=()=>{slide.cancel();fade.cancel()}
+  const control={cancel,complete:cancel}
+  running.set(el,control)
+  slide.onfinish=()=>{if(running.get(el)===control)finishReveal(el)}
+  return
+ }
  const control=Motion.animate(el,{opacity:[0,1],transform:['translateY('+distance+'px)','translateY(0px)']},
   {duration,delay,ease:[.22,.7,.3,1],opacity:{duration:duration*.96,delay,ease:'easeInOut'}})
  running.set(el,control)
@@ -507,18 +522,22 @@ function stopCards(){
  stopWatching()
  for(const [el,control] of running)if(el.closest('#grid')){running.delete(el);control.cancel()}
 }
-// Keep the original entry animation. A scroll that outruns it must not
-// leave a still-transparent row behind the incoming row.
+// Only lift the lower bound of opacity when scrolling outruns the fade.
 const rowEntryY=new WeakMap()
-function settlePassedRows(){
+function keepRowsReadable(){
  const y=window.scrollY
- const limit=Math.min(210,innerHeight*.35)
  for(const el of running.keys()){
-  const entered=rowEntryY.get(el)
-  if(entered!==undefined&&(y-entered>=limit||y<entered-48))finishReveal(el)
+  const row=rowEntryY.get(el)
+  if(!row)continue
+  const progress=(y-row.y)/innerHeight
+  const floor=Math.min(.78,Math.max(0,(progress-.13)*2.35))
+  if(floor>row.floor){
+   row.floor=floor
+   el.style.setProperty('--visibility-floor',floor)
+  }
  }
 }
-window.addEventListener('scroll',settlePassedRows,{passive:true})
+window.addEventListener('scroll',keepRowsReadable,{passive:true})
 function watchCards(first){
  if(!window.Motion||reduceMotion.matches)return
  const targets=Array.from(document.querySelectorAll('#grid .tile,#grid h3')).filter(el=>first||el.getBoundingClientRect().top>=innerHeight)
@@ -538,9 +557,10 @@ function watchCards(first){
   // Never turn a row that is already well inside the viewport transparent.
   const box=el.getBoundingClientRect()
   if(box.top<innerHeight-box.height*.65||box.top>=innerHeight)return
-  rowEntryY.set(el,window.scrollY-Math.max(0,innerHeight-box.top))
+  rowEntryY.set(el,{y:window.scrollY-(innerHeight-box.top),floor:0})
   if(el.matches('h3'))rise(el,12,.65)
   else rise(el,30,1.05,(Number(el.dataset.stagger)%columns)*.075)
+  keepRowsReadable()
  },{amount:.025})
 }
 if(window.Motion&&!reduceMotion.matches){
