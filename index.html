@@ -50,7 +50,6 @@ html{scroll-behavior:smooth}
 #views button,#clear{background:transparent;color:var(--muted,#c5c8cd);box-shadow:none;border:1px solid transparent;border-radius:11px;font:500 14px Arial;padding:10px 14px}
 #views button:hover{background:var(--soft,#242729)}
 #views button[aria-pressed=true]{background:#303033;color:#f2f2f3;font-weight:600}
-html[data-theme=light] #views button[aria-pressed=true]{background:#e6e6e8;color:#242426}
 #views button[aria-pressed=true] span{font-weight:400}
 @media(forced-colors:active){#views button[aria-pressed=true]{border-color:Highlight}}
 #views button span{font-size:12px;opacity:.85}
@@ -208,7 +207,7 @@ main{width:min(1480px,93%)}
 .terms{color:var(--g);font-size:14px;margin:-10px 0 24px}
 @media(max-width:780px){#ai .panel{grid-template-columns:1fr}}
 @media(max-width:1190px){nav .row a[href="#ai"]{display:none}}
-html[data-theme=light]{--canvas:#fff;--ink:#11271e;--accent:#06734c;--muted:#52645c;--line:#d4e1da;--surface:#fff;--soft:#f1f7f4;--selected:#def7ea;--hover:#cbf0de;--wave:#388763;--glow:#b6f3d354;--shadow:#15382721;--alert:#9e2636;--alert-bg:#ffe9ea;}
+html[data-theme=light]{--canvas:#fff;--ink:#181d1c;--accent:#076849;--muted:#545e64;--line:#dfe3e5;--surface:#fff;--soft:#f6f7f8;--selected:#e5f6ee;--hover:#d4f1e4;--wave:#78928b;--glow:#b6f3d354;--shadow:#15382721;--alert:#9e2636;--alert-bg:#ffe9ea;}
 [data-theme=light] body{color-scheme:light}
 [data-theme=light] #review::backdrop{background:#0d261e70}
 [data-theme=light] #items button[data-listen]{border-color:#90bda6}
@@ -385,6 +384,46 @@ html[data-theme=light] header canvas{filter:brightness(.28);opacity:.65}
 }
 @property --card-fade{syntax:"<number>";inherits:false;initial-value:1}
 #grid .entering{opacity:max(var(--card-fade),var(--visibility-floor,0))}
+/* Light surfaces and controls */
+html[data-theme=light] :is(#exploreLibrary,#pack,#hit,#openPack,#export,.card-actions button[data-play]){
+ background:#076849;color:white;border:1px solid #065e43;
+ box-shadow:inset 0 1px #ffffff21,0 2px 3px #142d2314
+}
+html[data-theme=light] :is(#exploreLibrary,#pack,#hit,#openPack,#export,.card-actions button[data-play]):hover{
+ background:#04553c;filter:none
+}
+html[data-theme=light] :is(#exploreLibrary,#pack,#hit,#openPack,#export,.card-actions button[data-play]):active{
+ transform:translateY(1px);box-shadow:none
+}
+html[data-theme=light] :is(#navCreate,#library #create){
+ color:#065d41;background:#e3f6ed;border-color:#aadbc5;box-shadow:none
+}
+html[data-theme=light] :is(#navCreate,#library #create):hover{background:#cfefdf;border-color:#75b99b;filter:none}
+html[data-theme=light] :is(#music,#theme,#demo){color:var(--ink);background:#fff;border-color:#cdd4d5}
+html[data-theme=light] :is(#music,#theme,#demo):hover{background:var(--soft);color:var(--accent)}
+html[data-theme=light] #filterbox,html[data-theme=light] #lab .panel{background:#f7f8f9;border-color:#e2e5e7}
+html[data-theme=light] :is(#q,#category,#pick){border-color:#ced4d8;background-color:white;color:var(--ink)}
+html[data-theme=light] #q::placeholder{color:#687179}
+html[data-theme=light] #views button:hover{background:#eceff1;filter:none}
+html[data-theme=light] #views button[aria-pressed=true]{
+ color:var(--ink);background:white;border-color:#d6dcdf;box-shadow:0 1px 3px #1018280d
+}
+html[data-theme=light] #views button span{color:var(--muted);opacity:1}
+html[data-theme=light] .tile{
+ background:white;border-color:#dfe3e5;box-shadow:0 1px 2px #18242a08,0 4px 12px #18242a06
+}
+html[data-theme=light] .tile:hover{border-color:#bbc9c5;box-shadow:0 3px 12px #172a2310}
+html[data-theme=light] .tile.active{border-color:#70b49c;background:#f8fdfa}
+html[data-theme=light] .tile .card-actions :is(a,button[data-save]):not([aria-pressed=true]),
+html[data-theme=light] #lab .controls button{
+ background:#fff;border:1px solid #dbe0e2;color:#374249;box-shadow:0 1px 2px #18242a08
+}
+html[data-theme=light] .tile .card-actions :is(a,button[data-save]):not([aria-pressed=true]):hover,
+html[data-theme=light] #lab .controls button:hover{
+ background:#f0f6f3;color:var(--accent);border-color:#b9cdc5;filter:none
+}
+html[data-theme=light] #lab .pad{border:1px solid var(--line)}
+html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
