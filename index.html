@@ -317,15 +317,10 @@ html:not([data-theme=light]) nav #navCreate{background:#0c1b17;border-color:#366
 nav #pack,#exploreLibrary{background:linear-gradient(180deg,#c0ffdf,#95f9c8 55%,#6af3b1);color:#03180f;border:2px solid #bdffdb;box-shadow:inset 0 1px 5px #fff6,0 3px #49d294,0 5px 15px #1cff8d14}
 @media(min-width:1201px){nav #pack svg{display:block}}
 nav #pack:active,#exploreLibrary:active{box-shadow:none}
-header{--unit:clamp(.7px,.053vw,.78px);--u:var(--unit);padding:calc(80 * var(--u) + 20px) 0 calc(106 * var(--u) + 20px);background:radial-gradient(ellipse 56% 75% at 50% 55%,#0c51321f,#0b604825 41%,transparent 84%),var(--canvas)}
-header .tag{display:inline-flex;align-items:center;justify-content:center;border-radius:50px;position:relative;border:1px solid #4fc49730;color:var(--accent,#baffdd);height:calc(47 * var(--u));padding:0 calc(22 * var(--u));font:600 calc(15 * var(--u))/1 monospace;letter-spacing:.095em;background:#64ffc00b;box-shadow:inset 0 0 18px #67ffbe08}
-header .tag:before,header .tag:after{content:"";position:absolute;top:-1px;left:8%;width:65%;height:1px;background:linear-gradient(90deg,transparent,#75ffbfa3,transparent)}
-header .tag:after{top:auto;bottom:-1px;opacity:.65}
-header .tag span:last-child{text-transform:none;margin-left:.6em}
-header .dot{width:.57em;height:.57em;margin:0 .8em 0 0;box-shadow:0 0 7px #62ffb9,0 0 16px #41fda9}
-header h1{font:700 calc(122 * var(--u))/.967 Arial,sans-serif;letter-spacing:-.068em;margin:calc(27 * var(--u)) 0 calc(26 * var(--u));transform-origin:center;scale:1.045 1}
+header{--unit:clamp(.7px,.053vw,.78px);--u:var(--unit);display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:90vh;min-height:90dvh;padding:16px 0;background:radial-gradient(ellipse 56% 75% at 50% 55%,#0c51321f,#0b604825 41%,transparent 84%),var(--canvas)}
+header h1{font:700 calc(122 * var(--u))/.967 Arial,sans-serif;letter-spacing:-.068em;margin:0 0 calc(26 * var(--u));transform-origin:center;scale:1.045 1}
 header h1 em{color:var(--m)}
-header p{font-size:calc(24 * var(--u));letter-spacing:0;line-height:1.35;max-width:none;color:var(--muted,#b1bcbc);text-wrap:initial}
+header p{margin:0;font-size:calc(24 * var(--u));letter-spacing:0;line-height:1.35;max-width:none;color:var(--muted,#b1bcbc);text-wrap:initial}
 .heroActions,.heroFacts,.heroFacts span{display:flex;align-items:center;justify-content:center}
 .heroActions{margin-top:calc(48 * var(--u));gap:calc(23 * var(--u))}
 #exploreLibrary{width:calc(306 * var(--u));height:calc(77 * var(--u));border-radius:999px;font-size:calc(21 * var(--u));letter-spacing:-.02em;position:relative}
@@ -339,9 +334,8 @@ header #demo:hover{background:#71ffbc20;color:var(--m)}
 .heroFacts svg{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1100px){header{--u:clamp(.68px,.07vw,.7px)}header p{font-size:17px}.heroFacts{font-size:14px}}
 @media(max-width:760px){
- header{--u:1px;padding:75px 0 100px}
- header .tag{font-size:11px;height:36px;padding:0 16px}
- header h1{font-size:clamp(48px,16vw,94px);margin:28px 0 23px;scale:1.05 1}
+ header{--u:1px}
+ header h1{font-size:clamp(48px,16vw,94px);margin:0 0 23px;scale:1.05 1}
  header p{font-size:clamp(14px,3.9vw,18px);padding-inline:14px;line-height:1.45;max-width:420px;text-wrap:balance}
  header p br{display:none}
  .heroActions{margin-top:52px;gap:14px}
@@ -361,6 +355,24 @@ header #demo:hover{background:#71ffbc20;color:var(--m)}
 #grid{isolation:isolate}
 @media(min-width:981px) and (max-width:1090px){nav>.row{left:43%;gap:16px}nav #navCreate,nav #pack{padding-inline:7px}}
 @media(min-width:1091px) and (max-width:1430px){nav>.row{left:46%;gap:25px}}
+header canvas{
+ opacity:.54;
+ --fade-start:24%;--fade-end:36.5%;
+ mask-image:linear-gradient(to right,#000 var(--fade-start),transparent var(--fade-end),transparent calc(100% - var(--fade-end)),#000 calc(100% - var(--fade-start)));
+ mask-position:center;mask-size:100% 100%
+}
+@media(max-width:1099px){header canvas{--fade-start:20%;--fade-end:30.5%}}
+@media(max-width:760px){header canvas{--fade-start:clamp(3%,calc(13% - 32px),15%);--fade-end:min(24%,max(calc(22% - 32px),calc(50% - 159.5px)))}}
+@media(prefers-reduced-motion:no-preference){
+ header canvas{animation:waveTips 1.25s ease-out both}
+ @keyframes waveTips{from{mask-size:144% 100%}to{mask-size:100% 100%}}
+}
+@media(max-height:540px){
+ header{padding:8px 0}
+ header h1{font-size:clamp(32px,15dvh,76px);margin-bottom:3dvh}
+ header p{font-size:clamp(13px,3.6dvh,16px)}
+ .heroActions,.heroFacts{margin-top:4dvh}
+}
 @property --card-fade{syntax:"<number>";inherits:false;initial-value:1}
 #grid .entering{opacity:max(var(--card-fade),var(--visibility-floor,0))}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
@@ -373,7 +385,6 @@ header #demo:hover{background:#71ffbc20;color:var(--m)}
 </button></div><div id="mobileMenu" hidden><div id="mobileActions"></div></div></nav><div id=egg role=status aria-live=polite hidden></div>
 <header>
 <canvas aria-hidden="true"></canvas>
-<div class="tag"><span class="dot"></span>Core collection &nbsp;/&nbsp; <span>v3.0</span></div>
 <h1>Sound you<br>can <em>feel.</em></h1>
 <p>247 original haptic sound effects for buttons,<br> gestures and the little moments in between.</p>
 <div class="heroActions"><a href="#library" class="btn" id="exploreLibrary">Explore Library</a>
@@ -581,8 +592,8 @@ function watchCards(first){
  stopWatching=()=>{observer.disconnect();observer.takeRecords()}
 }
 if(window.Motion&&!reduceMotion.matches){
- Motion.inView('nav,header .tag,header h1,header p,header .heroActions,header .heroFacts,section h2,#filterbox,.panel,footer',el=>{
-  const delay=el.closest('header')?['DIV','H1','P','SMALL'].indexOf(el.tagName)*.075:0
+ Motion.inView('nav,header h1,header p,header .heroActions,header .heroFacts,section h2,#filterbox,.panel,footer',el=>{
+  const delay=el.closest('header')?(Array.from(el.parentNode.children).indexOf(el)-1)*.075:0
   rise(el,el.matches('nav')?-10:18,.82,Math.max(0,delay))
  })
 }
@@ -715,7 +726,7 @@ function draw(){
  const age=Math.min(.9,Math.max(0,(performance.now()-previewAt)/1000))
  const beat=reduced.matches||age>=.9?0:Math.sin(Math.PI*Math.min(1,age/.9)**.55)*Math.exp(-age*1.45)
  const phase=reduced.matches?0:elapsed*Math.PI/6500
- const light=isLight(),small=w<=760
+ const small=w<=760
  // Control points in the 1672 × 850 hero, measured inward from each edge.
  const ribbons=[
  [[610,553,526,540,489,506,431,506,360,506,287,555,244,530,175,495,137,38,-15,180],
@@ -732,7 +743,7 @@ function draw(){
   const sy=small?h/1800:h/850
   g.translate(0,small?h*.34:0);g.scale(sx,sy)
   const [base,ridge,edge]=ribbons[side]
-  const color=light?'9,134,89':'102,255,180'
+  const color='255,255,255'
   function halo(x,y,rx,ry,strength){
    g.save();g.translate(x,y);g.scale(rx,ry)
    const glow=g.createRadialGradient(0,0,0,0,0,1)
