@@ -296,11 +296,15 @@ html[data-theme=light]{--canvas:#fff;--ink:#181d1c;--accent:#076849;--muted:#545
  background:linear-gradient(currentColor,currentColor) center/12px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 12px no-repeat
 }
 
+#searchField{position:relative}
+#searchField svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--g);pointer-events:none}
+#searchField:focus-within svg{color:var(--m)}
+#filterbox #q{display:block;padding-left:40px}
 #mobileSearch{display:none}
 @media(max-width:760px){
  #mobileSearch{display:block;position:relative;margin-bottom:12px}
  #mobileSearch label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- #mobileSearch svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--m);pointer-events:none}
+ #mobileSearch svg{left:16px;color:var(--m)}
  #mobileSearch #q{display:block;width:100%;min-width:0;min-height:52px;padding:0 14px 0 45px;font-size:16px;border-radius:18px;border:1px solid var(--line,#35383b);background:var(--surface,#181a1c);color:inherit}
  #mobileSearch #q:focus{outline:2px solid var(--m);outline-offset:1px}
  #mobileSearch #q::placeholder{color:var(--g);opacity:1}
@@ -469,13 +473,13 @@ html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a></div>
 <div class="browse" id="browse">
-<div id="mobileSearch"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></div>
+<div id="mobileSearch"></div>
 <aside id="filterbox" aria-label="Library filters">
 <div class="line filterTitle"><strong>Filters</strong><button id="filterToggle" aria-controls="filterPanel" aria-expanded="false">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg>
 Filters <span id="filterCount"></span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button><button id=clear hidden>Reset filters</button></div>
-<div id="filterPanel"><div id="filterFields"><label for=q>Search</label><input id=q type=search placeholder="Try click, swipe or success">
+<div id="filterPanel"><div id="filterFields"><label for=q>Search</label><div id="searchField"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input id=q type=search placeholder="Try click, swipe or success"></div>
 <label for=category>Interaction</label><select id=category><option value="">All interactions</option></select>
 <div id=views role=group aria-label="Sound collection">
 <button id=all>All sounds <span>247</span></button><button id=saved>Favourites <span id=savedCount></span></button><button id=recent>Recently played <span id=recentCount></span></button></div>
@@ -559,8 +563,8 @@ function setFilters(open){
 $('filterToggle').onclick=()=>setFilters($('filterPanel').inert)
 const searchLabel=document.querySelector('label[for="q"]')
 function layoutNavigation(){
- if(mobile.matches)$('mobileSearch').append(searchLabel,$('q'))
- else $('filterFields').prepend(searchLabel,$('q'))
+ if(mobile.matches)$('mobileSearch').append(searchLabel,$('searchField'))
+ else $('filterFields').prepend(searchLabel,$('searchField'))
  setMenu(false)
  setFilters(!mobile.matches)
  if(mobile.matches){
