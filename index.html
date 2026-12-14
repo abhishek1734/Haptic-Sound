@@ -529,7 +529,7 @@ function keepRowsReadable(){
  for(const el of running.keys()){
   const row=rowEntryY.get(el)
   if(!row)continue
-  const progress=(y-row.y)/innerHeight
+  const progress=(row.depth+Math.abs(y-row.y))/innerHeight
   const floor=Math.min(.78,Math.max(0,(progress-.13)*2.35))
   if(floor>row.floor){
    row.floor=floor
@@ -539,8 +539,12 @@ function keepRowsReadable(){
 }
 window.addEventListener('scroll',keepRowsReadable,{passive:true})
 function watchCards(first){
- if(!window.Motion||reduceMotion.matches)return
- const targets=Array.from(document.querySelectorAll('#grid .tile,#grid h3')).filter(el=>first||el.getBoundingClientRect().top>=innerHeight)
+ if(!window.Motion||reduceMotion.matches||!window.IntersectionObserver)return
+ const targets=Array.from(document.querySelectorAll('#grid .tile,#grid h3')).filter(el=>{
+  if(first)return true
+  const box=el.getBoundingClientRect()
+  return box.top>=innerHeight||box.bottom<=0
+ })
  if(!targets.length)return
  const grid=$('grid')
  let columns=1
@@ -551,17 +555,30 @@ function watchCards(first){
   if(el.matches('h3'))pos=0
   else el.dataset.stagger=pos++
  }
- stopWatching=Motion.inView(targets,(el,entry)=>{
-  if(!el.isConnected||running.has(el))return
-  // Ignore stale entry notifications after a jump or scroll restoration.
-  // Never turn a row that is already well inside the viewport transparent.
-  const box=el.getBoundingClientRect()
-  if(box.top<innerHeight-box.height*.65||box.top>=innerHeight)return
-  rowEntryY.set(el,{y:window.scrollY-(innerHeight-box.top),floor:0})
-  if(el.matches('h3'))rise(el,12,.65)
-  else rise(el,30,1.05,(Number(el.dataset.stagger)%columns)*.075)
+ // Watch each untransformed card until its first visible pixel, then
+ // detach before the slide can move it outside the viewport again.
+ const observer=new IntersectionObserver(entries=>{
+  const entering=[]
+  for(const entry of entries){
+   const el=entry.target
+   if(!entry.isIntersecting||!entry.intersectionRect.height||!el.isConnected)continue
+   const box=el.getBoundingClientRect()
+   if(box.bottom<=0||box.top>=innerHeight)continue
+   observer.unobserve(el)
+   if(!running.has(el))entering.push({el,depth:Math.min(innerHeight-box.top,box.bottom)})
+  }
+  if(!entering.length)return
+  measure()
+  const y=window.scrollY
+  for(const {el,depth} of entering){
+   rowEntryY.set(el,{y,depth,floor:0})
+   if(el.matches('h3'))rise(el,12,.65)
+   else rise(el,30,1.05,(Number(el.dataset.stagger)%columns)*.075)
+  }
   keepRowsReadable()
- },{amount:.025})
+ },{root:null,rootMargin:'0px',threshold:[0,.001]})
+ for(const el of targets)observer.observe(el)
+ stopWatching=()=>{observer.disconnect();observer.takeRecords()}
 }
 if(window.Motion&&!reduceMotion.matches){
  Motion.inView('nav,header .tag,header h1,header p,header .heroActions,header .heroFacts,section h2,#filterbox,.panel,footer',el=>{
