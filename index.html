@@ -1309,8 +1309,10 @@ document.addEventListener('click',e=>{
  if(!e.isTrusted||!el||el.matches(':disabled')||(e.target.closest('label')&&el.matches('.tile')))return
  quietUntil=performance.now()+200
  if(el.matches(ownAudio))return
- if(ctx?.state==='suspended')ctx.resume().then(()=>feedback('Click soft',.43)).catch(()=>{})
- else feedback('Click soft',.43)
+ // Capture the heart's state before the grid refreshes.
+ const sound=el.matches('[data-save][aria-pressed="false"]')?'Like':'Click soft'
+ if(ctx?.state==='suspended')ctx.resume().then(()=>feedback(sound,.43)).catch(()=>{})
+ else feedback(sound,.43)
 },true)
 $('pitch').oninput=()=>$('p').textContent=$('pitch').value+' st'
 $('reset').onclick=()=>{playground.reset();$('pitch').value=0;$('pitch').oninput()}
