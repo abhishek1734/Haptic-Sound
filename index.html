@@ -407,12 +407,17 @@ html[data-theme=light] :is(#music,#theme,#demo){color:var(--ink);background:#fff
 html[data-theme=light] :is(#music,#theme,#demo):hover{background:var(--soft);color:var(--accent)}
 html[data-theme=light] #filterbox,html[data-theme=light] #lab .panel{background:#f7f8f9;border-color:#e2e5e7}
 html[data-theme=light] :is(#q,#category,#pick){border-color:#ced4d8;background-color:white;color:var(--ink)}
-html[data-theme=light] #q::placeholder{color:#687179}
+html[data-theme=light] :is(#filterbox,#mobileSearch) #q{background-color:#fff;border-color:#b7c1ca}
+html[data-theme=light] #q::placeholder{color:#636d77}
+html[data-theme=light] #filterbox #category{background-color:#ebeff2;border-color:#d7dee4;color:#29343e;font-weight:500}
+html[data-theme=light] #filterbox #category:hover{background-color:#e3e9ee;border-color:#bdc8d1}
+html[data-theme=light] #filterbox #category option{background:#fff;color:#202b35}
 html[data-theme=light] #views button:hover{background:#eceff1;filter:none}
 html[data-theme=light] #views button[aria-pressed=true]{
- color:var(--ink);background:white;border-color:#d6dcdf;box-shadow:0 1px 3px #1018280d
+ color:#192633;background:#d6dfe7;border-color:transparent;box-shadow:none
 }
 html[data-theme=light] #views button span{color:var(--muted);opacity:1}
+html[data-theme=light] #views button[aria-pressed=true] span{color:#384958;font-weight:600}
 html[data-theme=light] .tile{
  background:white;border-color:#dfe3e5;box-shadow:0 1px 2px #18242a08,0 4px 12px #18242a06
 }
