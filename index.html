@@ -468,8 +468,6 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 }
 #soundcheck{grid-column:1/-1}
 #soundcheck p{margin:.5em 0 1.25em}
-#soundcheckTracks{margin-top:20px}
-#soundcheckTracks button{margin:4px}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
@@ -705,6 +703,15 @@ reduceMotion.addEventListener('change',()=>{
 })
 let ctx,analyser,bins,musicGain,playing=false,muted=false,armed=false,pending=false,low=0,high=0,timer
 const logo=document.querySelector('.brand')
+const discoveries=new Set()
+function rememberEgg(name){
+ discoveries.add(name)
+ try{localStorage.setItem('haptic-egg-'+name,'1')}catch{}
+}
+function foundEgg(name){
+ if(discoveries.has(name))return true
+ try{return localStorage.getItem('haptic-egg-'+name)==='1'}catch{return false}
+}
 function message(text){
  clearTimeout(timer)
  $('egg').hidden=true
@@ -788,6 +795,7 @@ async function discover(){
  musicGain=ctx.createGain();musicGain.gain.value=0
  source.connect(analyser).connect(musicGain).connect(ctx.destination)
  source.start();playing=true;setMute(false)
+ rememberEgg('lofi')
  $('music').hidden=false
  message('🎉 You found an Easter egg! Enjoy the lo-fi loop.')
  celebrateDiscovery()
@@ -1208,7 +1216,10 @@ function list(){
  $('count').textContent=a.length+' of '+bank.length+' sounds'
  if(words.length===1&&words[0]==='soundcheck'){
   $('count').textContent='Soundcheck unlocked'
-  $('grid').innerHTML='<div id="soundcheck" class="panel"><strong>Soundcheck unlocked</strong><p>A three-second beat made from sounds in the library.</p><button id="soundcheckPlay">Play demo</button><div id="soundcheckTracks" hidden><strong>Sounds used</strong><div></div></div></div>'
+  const another=foundEgg('lofi')||foundEgg('wave')
+  const greeting=another?'Congratulations, you found another Easter egg':'You found an Easter egg.'
+  rememberEgg('soundcheck')
+  $('grid').innerHTML='<div id="soundcheck" class="panel"><strong role="status">'+greeting+'</strong><p>Press play for a little arcade music.</p><button id="soundcheckPlay">Play music</button></div>'
   return
  }
  $('grid').innerHTML=a.length?a.map((m,i)=>{
@@ -1352,49 +1363,67 @@ document.addEventListener('click',e=>{
  else feedback(sound,.43)
 },true)
 
-const soundcheckSamples=['Click soft','Pop','Soft notification'].map(name=>bank.find(m=>m.name===name))
-let soundcheckSources=[]
+// Two bars at 160 BPM, with a square-wave lead and triangle bass.
+let soundcheckPlaying=false
 async function playSoundcheck(){
  const button=$('soundcheckPlay')
+ if(!button||button.disabled||soundcheckPlaying)return
+ soundcheckPlaying=true
  button.disabled=true
  try{
   ctx??=new AudioContext({latencyHint:'interactive'})
   if(ctx.state!=='running')await ctx.resume()
-  if(!await audioReady||!button.isConnected)return
-  soundcheckSources.forEach(source=>{try{source.stop()}catch{}})
-  soundcheckSources=[]
+  if(!button.isConnected){soundcheckPlaying=false;return}
   if(!masterChannel.bus){
    masterChannel.bus=ctx.createGain()
    masterChannel.bus.gain.value=masterChannel.level/100
    masterChannel.bus.connect(ctx.destination)
   }
-  const level=ctx.createGain()
-  level.gain.value=.7
-  level.connect(masterChannel.bus)
-  const start=ctx.currentTime+.04
-  const rhythm=[[0,0],[1,.25],[0,.5],[1,.75],[0,1],[1,1.25],[0,1.5],[2,1.75],[1,2],[0,2.25],[1,2.5],[2,2.75]]
-  rhythm.forEach(([index,time],i)=>{
-   const sample=soundcheckSamples[index]
-   const buffer=ctx.createBuffer(1,sample.x.length,48000)
-   buffer.copyToChannel(sample.x,0)
-   const source=ctx.createBufferSource()
-   source.buffer=buffer
-   source.connect(level)
-   source.start(start+time)
-   if(i===rhythm.length-1)source.onended=()=>level.disconnect()
-   soundcheckSources.push(source)
+  const start=ctx.currentTime+.025
+  const step=60/160/4
+  const mix=ctx.createGain()
+  mix.connect(masterChannel.bus)
+  function note(type,pitch,position,length,volume){
+   const time=start+position*step
+   const end=time+length*step
+   const oscillator=ctx.createOscillator()
+   const envelope=ctx.createGain()
+   oscillator.type=type
+   oscillator.frequency.value=440*2**((pitch-69)/12)
+   envelope.gain.setValueAtTime(0,time)
+   envelope.gain.linearRampToValueAtTime(volume,time+.005)
+   envelope.gain.exponentialRampToValueAtTime(volume*.45,end-.023)
+   envelope.gain.linearRampToValueAtTime(0,end)
+   oscillator.connect(envelope).connect(mix)
+   oscillator.start(time)
+   oscillator.stop(end)
+   return oscillator
+  }
+  const melody=[72,76,79,84,0,79,76,0,74,77,81,86,0,81,77,74,
+                76,79,83,88,0,86,83,79,81,83,84,88]
+  melody.forEach((pitch,i)=>{if(pitch)note('square',pitch,i,.86,.085)})
+  const bass=[48,55,50,53,52,55,55]
+  bass.forEach((pitch,i)=>{
+   note('triangle',pitch,i*4,1.85,.24)
+   note('triangle',pitch+12,i*4+2,1.25,.14)
   })
-  const tracks=$('soundcheckTracks')
-  tracks.hidden=false
-  tracks.lastElementChild.replaceChildren(...soundcheckSamples.map(sample=>{
-   const link=document.createElement('button')
-   link.textContent=sample.name
-   link.onclick=()=>{$('q').value=sample.name;view='all';$('category').value='';applyFilters()}
-   return link
-  }))
-  button.textContent='Replay demo'
- }catch{button.textContent='Try demo again'}
- finally{button.disabled=false}
+  note('triangle',48,28,4,.24)
+  note('sine',79,28,4,.12)
+  const finale=note('square',84,28,4,.085)
+  if(playing&&!muted)musicGain.gain.setTargetAtTime(.025,ctx.currentTime,.04)
+  button.textContent='Playing…'
+  finale.onended=()=>{
+   soundcheckPlaying=false
+   mix.disconnect()
+   if(playing&&!muted)musicGain.gain.setTargetAtTime(.24,ctx.currentTime,.1)
+   button.textContent='Replay music'
+   button.disabled=false
+  }
+ }catch{
+  button.disabled=false
+  soundcheckPlaying=false
+  button.textContent='Try again'
+ }
 }
 
 let visitorNumber
@@ -1506,6 +1535,7 @@ function speakGreeting(number){
 }
 function waveHello(right){
  if(hello)return
+ rememberEgg('wave')
  const greeting=$('waveGreeting')
  const hero=$('waveSketch').parentElement
  const top=hero.querySelector('h1').offsetTop
