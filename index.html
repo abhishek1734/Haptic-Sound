@@ -447,14 +447,25 @@ html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 }
 :is(input,select):focus-visible{outline:2px solid var(--m);outline-offset:2px}
 #waveSketch{opacity:0;z-index:0;mask:none;animation:none;filter:none}
-header.wave-greeting canvas:not(#waveSketch){opacity:.13}
+
 header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 .wave-trigger{position:absolute;top:35%;width:12%;height:42%;padding:0;box-shadow:none;border:0;background:transparent;z-index:1;border-radius:0}
 .wave-trigger:hover{filter:none!important}
 .wave-trigger:active{transform:none;scale:1;box-shadow:none}
 #waveLeft{left:0} #waveRight{right:0}
 @media(max-width:760px){.wave-trigger{width:9%}}
-#waveGreeting{position:absolute;bottom:18px;z-index:2;color:var(--ink);background:var(--canvas);border:1px solid var(--line,#343638);border-radius:50px;padding:7px 15px;font:600 13px Arial}
+#waveGreeting{
+ position:fixed;bottom:max(32px,calc(18px + env(safe-area-inset-bottom)));left:50%;z-index:20;
+ transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+ background:#fff;color:#111b18;border:1px solid #162e2429;border-radius:999px;
+ padding:16px 26px;box-shadow:0 8px 30px #071d1630,0 2px 6px #071d1614;
+ font:700 clamp(16px,1.35vw,21px)/1.25 Arial;letter-spacing:-.025em
+}
+#waveGreeting strong{color:#076849;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ #waveGreeting:not([hidden]){animation:greetingPop .48s cubic-bezier(.18,1.5,.4,1) both}
+ @keyframes greetingPop{from{opacity:0;transform:translate(-50%,22px) scale(.84)}}
+}
 #soundcheck{grid-column:1/-1}
 #soundcheck p{margin:.5em 0 1.25em}
 #soundcheckTracks{margin-top:20px}
@@ -472,7 +483,7 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 <canvas id="waveSketch" aria-hidden="true"></canvas>
 <button class="wave-trigger" id="waveLeft" type="button" aria-label="Wave hello from the left"></button>
 <button class="wave-trigger" id="waveRight" type="button" aria-label="Wave hello from the right"></button>
-<div id="waveGreeting" role="status" hidden></div>
+
 <h1>Free UI sound effects<br> for your <em>next project.</em></h1>
 <p>A curated collection of 247 original UI sounds,<br> ready to preview, download and use in your designs.</p>
 <div class="heroActions"><a href="#library" class="btn" id="exploreLibrary">Explore Library</a>
@@ -481,7 +492,7 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 <span><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-18v22m5-17v12m5-9v6"/></svg>247 Sounds</span>
 <span><svg viewBox="0 0 24 24"><path d="m1 7 11-5 11 5-11 5zM5 10l-4 2 11 5 11-5-4-2M5 15l-4 2 11 5 11-5-4-2"/></svg>Multiple Categories</span>
 <span><svg viewBox="0 0 24 24"><path d="M15 1 4 14h7l-2 9 11-13h-7z"/></svg>Ready to Use</span>
-</div></header>
+</div></header><div id="waveGreeting" role="status" hidden></div>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a></div>
 <div class="browse" id="browse">
@@ -799,6 +810,7 @@ logo.addEventListener('pointerleave',()=>{if(armed){armed=false;$('egg').hidden=
 const c=document.querySelector('canvas'),g=c.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let visible=true,frame=0,last=0,elapsed=0,previewAt=-Infinity
+let hello=null
 function draw(){
  const w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1)
  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
@@ -896,6 +908,9 @@ function draw(){
    }
   }
   g.restore()
+  if(hello && hello.side===side){
+   hello.drawHand(w,h,dpr,sx,sy,[...guides.values()])
+  }
  }
 }
 function animate(now){
@@ -1403,72 +1418,118 @@ function getVisitorNumber(){
 if(location.protocol==='https:'&&'requestIdleCallback' in window)requestIdleCallback(getVisitorNumber,{timeout:2000})
 else if(location.protocol==='https:')setTimeout(getVisitorNumber,1000)
 
-const handOutline=[[.34,.92],[.33,.75],[.12,.51],[.1,.44],[.14,.4],[.2,.42],[.34,.54],
- [.28,.2],[.3,.13],[.36,.13],[.4,.19],[.45,.42],[.45,.1],[.49,.04],[.55,.05],[.58,.1],
- [.58,.41],[.63,.14],[.68,.1],[.73,.13],[.74,.19],[.7,.45],[.78,.26],[.84,.24],
- [.88,.29],[.86,.36],[.79,.61],[.75,.74],[.67,.92],[.34,.92]]
-let waving=false
-function waveHello(right){
- if(waving)return
- waving=true
- const sketch=$('waveSketch'),hero=sketch.parentElement,context=sketch.getContext('2d')
- const greeting=$('waveGreeting')
- const still=reduced.matches,w=hero.clientWidth,h=hero.clientHeight
- const dpr=Math.min(devicePixelRatio||1,2)
- sketch.width=w*dpr
- sketch.height=h*dpr
- context.scale(dpr,dpr)
- hero.classList.add('wave-greeting')
- greeting.textContent='Hello, Visitor'
- greeting.hidden=false
- getVisitorNumber().then(number=>{
-  if(number)greeting.textContent='Hello, Visitor #'+String(number).padStart(3,'0')
-  else visitorNumber=null
- })
- const size=Math.min(155,w*.3,h*.28)
- const x=right?w-size*.66:size*.66
- const compact=w<=760
- const title=hero.querySelector("h1")
- const y=compact?Math.max(size*.6,(title.getBoundingClientRect().top-hero.getBoundingClientRect().top)*.52):h*.52
- const waveCenter=h*.52
- const start=performance.now()
- const ink=isLight()?'#53595c':'#fff'
- function frame(now){
-  const age=now-start
-  if(age>3200){
-   hero.classList.remove('wave-greeting')
-   greeting.hidden=true
-   waving=false
-   return
-  }
-  const progress=still?1:Math.min(age/660,1,Math.max(0,(3200-age)/450))
-  const morph=progress*progress*(3-2*progress)
-  const angle=still?0:Math.sin(age/120)*Math.min(1,Math.max(0,(age-600)/300))*.27*morph
-  context.clearRect(0,0,w,h)
-  context.strokeStyle=ink
-  context.lineJoin='round'
-  context.lineCap='round'
-  for(let strand=0;strand<13;strand++){
-   context.beginPath()
-   context.globalAlpha=strand===6?.8:.15
-   context.lineWidth=strand===6?2:1
-   handOutline.forEach(([px,py],i)=>{
-    const t=i/(handOutline.length-1)
-    const offset=(strand-6)*.012
-    const hx=(px-.5)*(1+offset)*size,hy=(py-.5)*(1+offset)*size
-    const waveX=(right?w:0)+(right?-1:1)*t*w*.28
-    const waveY=waveCenter+(Math.sin(t*10)+Math.sin(t*3)*.45)*size*.33+(strand-6)*size*.035*(1-t)
-    const handX=x+hx*Math.cos(angle)-hy*Math.sin(angle)
-    const handY=y+hx*Math.sin(angle)+hy*Math.cos(angle)
-    context[i?'lineTo':'moveTo'](waveX+(handX-waveX)*morph,waveY+(handY-waveY)*morph)
-   })
-   context.stroke()
-  }
-  if(still)setTimeout(()=>frame(start+3201),3200)
-  else requestAnimationFrame(frame)
+// Sample the rounded silhouette at equal distances, starting at the wrist.
+const handPath=document.createElementNS('http://www.w3.org/2000/svg','path')
+handPath.setAttribute('d',`M 48 95 Q 36 95 31 86 L 9 56
+ C 2 46 11 39 20 47 L 30 57 L 18 23
+ C 15 13 26 10 30 19 L 40 43 L 36 12
+ C 35 2 48 1 49 11 L 53 40 L 57 14
+ C 59 4 71 7 70 17 L 66 44 L 76 26
+ C 81 18 91 23 87 32 L 78 56
+ C 75 70 77 77 69 88 Q 64 95 48 95 Z`)
+const handLength=handPath.getTotalLength()
+const contour=Array.from({length:161},(_,i)=>handPath.getPointAtLength(i*handLength/160))
+function easeWave(value){
+ const t=Math.max(0,Math.min(1,value))
+ return t*t*(3-2*t)
+}
+
+function drawHand(w,h,dpr,sx,sy,guides){
+ const {side,start,top}=hello
+ const age=performance.now()-start
+ const still=reduced.matches
+ const morph=still?1:easeWave(age/1150)*easeWave((5000-age)/1050)
+ const turn=still?0:.24*Math.sin((age-1100)*.0065)*easeWave((age-1050)/400)*easeWave((3940-age)/400)
+ const sketch=$('waveSketch'),pen=sketch.getContext('2d')
+ if(sketch.width!==c.width||sketch.height!==c.height){
+  sketch.width=c.width
+  sketch.height=c.height
  }
- feedback('Pop',.27)
- requestAnimationFrame(frame)
+ pen.setTransform(dpr,0,0,dpr,0,0)
+ pen.clearRect(0,0,w,h)
+ const compact=w<=760
+ const size=compact?Math.max(42,Math.min(w*.32,top*.8)):Math.min(200,w*.19,h*.42)
+ const centerX=compact?w/2:w*.139
+ const centerY=compact?top/2:h*.5
+ const sin=Math.sin(turn),cos=Math.cos(turn)
+ const fade=easeWave(morph*2.4)
+ g.save()
+ g.globalCompositeOperation='destination-out'
+ g.globalAlpha=fade
+ g.fillRect(side?w/2:0,0,w/2,h)
+ g.restore()
+ if(side){pen.translate(w,0);pen.scale(-1,1)}
+ pen.strokeStyle=isLight()?'#125441':'#c1ffe2'
+ pen.lineJoin='round'
+ pen.lineCap='round'
+ const [base,ridge,edge]=guides
+ const lastPoint=base.length/2-1
+ for(let strand=0;strand<=20;strand++){
+  const offset=(strand-10)/10
+  const outer=offset<0?base:edge
+  const spread=1+offset*.088
+  pen.globalAlpha=fade*(strand===10?.95:.18)
+  pen.lineWidth=strand===10?1.9:1
+  pen.beginPath()
+  for(let i=0;i<contour.length;i++){
+   const point=contour[i]
+   const t=i/(contour.length-1)
+   const u=t*lastPoint
+   const index=Math.min(lastPoint-1,Math.floor(u))
+   const k=index*2
+   const f=u-index
+   const mix=Math.abs(offset)
+   const a=(1-f)*(1-mix),b=f*(1-mix),d=(1-f)*mix,e=f*mix
+   const waveX=sx*(a*ridge[k]+b*ridge[k+2]+d*outer[k]+e*outer[k+2])
+   const waveY=sy*(a*ridge[k+1]+b*ridge[k+3]+d*outer[k+1]+e*outer[k+3])+(compact?h*.34:0)
+   const dx=(point.x-49)*spread*size/100
+   const dy=((point.y-50)*spread-36)*size/100
+   const handX=centerX+dx*cos-dy*sin
+   const handY=centerY+size*.36+dx*sin+dy*cos
+   const x=waveX+(handX-waveX)*morph
+   const y=waveY+(handY-waveY)*morph
+   if(i)pen.lineTo(x,y)
+   else pen.moveTo(x,y)
+  }
+  pen.stroke()
+ }
+}
+
+function speakGreeting(number){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance||muted||!masterChannel.level)return
+ const words=number?'Hello, visitor number '+number+'!':'Hello, visitor!'
+ const voice=new SpeechSynthesisUtterance(words)
+ voice.lang='en-US'
+ voice.rate=.93
+ voice.volume=masterChannel.level/100
+ window.speechSynthesis.speak(voice)
+}
+function waveHello(right){
+ if(hello)return
+ const greeting=$('waveGreeting')
+ const hero=$('waveSketch').parentElement
+ const top=hero.querySelector('h1').offsetTop
+ const current={side:Number(right),start:performance.now(),top,drawHand}
+ hello=current
+ hero.classList.add('wave-greeting')
+ getVisitorNumber().then(number=>{
+  if(hello!==current)return
+  greeting.textContent='Hello, Visitor'
+  if(number){
+   const tag=document.createElement('strong')
+   tag.textContent=' #'+String(number).padStart(3,'0')
+   greeting.append(tag)
+  }else visitorNumber=null
+  greeting.hidden=false
+  speakGreeting(number)
+ })
+ syncMotion()
+ setTimeout(()=>{
+  hello=null
+  hero.classList.remove('wave-greeting')
+  greeting.hidden=true
+  syncMotion()
+ },5000)
 }
 $('waveLeft').onclick=()=>waveHello(false)
 $('waveRight').onclick=()=>waveHello(true)
