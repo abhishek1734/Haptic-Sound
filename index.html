@@ -446,6 +446,19 @@ html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
  .tile:active:not(:has(:is(a,button,input,.wave,label):active)){scale:.992}
 }
 :is(input,select):focus-visible{outline:2px solid var(--m);outline-offset:2px}
+#waveSketch{opacity:0;z-index:0;mask:none;animation:none;filter:none}
+header.wave-greeting canvas:not(#waveSketch){opacity:.13}
+header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
+.wave-trigger{position:absolute;top:35%;width:12%;height:42%;padding:0;box-shadow:none;border:0;background:transparent;z-index:1;border-radius:0}
+.wave-trigger:hover{filter:none!important}
+.wave-trigger:active{transform:none;scale:1;box-shadow:none}
+#waveLeft{left:0} #waveRight{right:0}
+@media(max-width:760px){.wave-trigger{width:9%}}
+#waveGreeting{position:absolute;bottom:18px;z-index:2;color:var(--ink);background:var(--canvas);border:1px solid var(--line,#343638);border-radius:50px;padding:7px 15px;font:600 13px Arial}
+#soundcheck{grid-column:1/-1}
+#soundcheck p{margin:.5em 0 1.25em}
+#soundcheckTracks{margin-top:20px}
+#soundcheckTracks button{margin:4px}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
@@ -456,6 +469,10 @@ html[data-theme=light] #lab .controls button:active{transform:translateY(1px)}
 </button></div><div id="mobileMenu" hidden><div id="mobileActions"></div></div></nav><div id=egg role=status aria-live=polite hidden></div>
 <header>
 <canvas aria-hidden="true"></canvas>
+<canvas id="waveSketch" aria-hidden="true"></canvas>
+<button class="wave-trigger" id="waveLeft" type="button" aria-label="Wave hello from the left"></button>
+<button class="wave-trigger" id="waveRight" type="button" aria-label="Wave hello from the right"></button>
+<div id="waveGreeting" role="status" hidden></div>
 <h1>Free UI sound effects<br> for your <em>next project.</em></h1>
 <p>A curated collection of 247 original UI sounds,<br> ready to preview, download and use in your designs.</p>
 <div class="heroActions"><a href="#library" class="btn" id="exploreLibrary">Explore Library</a>
@@ -507,7 +524,7 @@ Filters <span id="filterCount"></span>
 <blockquote>“Add a soft click to buttons and a subtle chime when a form succeeds. Follow AGENTS.md and include the required credit.”</blockquote></div></div>
 <p style="margin-top:22px">For personal and commercial projects, include a visible link in your footer or credits. Use “Sound effects by <a href="https://haptic-sound.vercel.app/">Haptic Sounds</a>”. &nbsp; <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">Read the licence</a></p>
 </section></main>
-<footer>Haptic Sounds · V3<span class=note><strong>Note:</strong> A few Easter eggs are hiding here. Can you find them all?</span><a href="#">Back to top ↑</a></footer>
+<footer>Haptic Sounds · V3<span class=note><strong>Note:</strong> Even buttons need a soundcheck.</span><a href="#">Back to top ↑</a></footer>
 <script defer src="vendor/party-popper.js"></script>
 <script src="vendor/motion.js"></script>
 <script>
@@ -1174,6 +1191,11 @@ function list(){
   words.every(w=>[m.code,m.name,m.category,m.use,aliases[m.name]].join(' ').toLowerCase().includes(w)))
  results=a;syncPack()
  $('count').textContent=a.length+' of '+bank.length+' sounds'
+ if(words.length===1&&words[0]==='soundcheck'){
+  $('count').textContent='Soundcheck unlocked'
+  $('grid').innerHTML='<div id="soundcheck" class="panel"><strong>Soundcheck unlocked</strong><p>A three-second beat made from sounds in the library.</p><button id="soundcheckPlay">Play demo</button><div id="soundcheckTracks" hidden><strong>Sounds used</strong><div></div></div></div>'
+  return
+ }
  $('grid').innerHTML=a.length?a.map((m,i)=>{
  const heading=view!=="recent"&&a[i-1]?.category!==m.category?'<h3>'+m.category+' <small>'+a.filter(x=>x.category===m.category).length+'</small></h3>':''
  const bars=waveform(m)
@@ -1212,6 +1234,7 @@ async function play(i,n=1,lab=false,track=true,hero=false){
  }catch{alert('Open this file in a browser with Web Audio enabled.')}
 }
 $('grid').onclick=e=>{
+ if(e.target.closest('#soundcheckPlay')){playSoundcheck();return}
  const card=e.target.closest('article[data-sound]')
  if(card){
   activeId=Number(card.dataset.sound)
@@ -1272,7 +1295,7 @@ const masterChannel=volumeControl('master','percent','hapticMasterVolume')
 const playground=volumeControl('vol','v','hapticPlaygroundVolume')
 // UI feedback uses the original bank without changing preview history or repeats.
 const feedbackTargets='a,button,select,input,.wave,.tile'
-const ownAudio='.brand,#music,#demo,#hit,#burst,#bh,[data-play],[data-listen]'
+const ownAudio='#waveLeft,#waveRight,#soundcheckPlay,.brand,#music,#demo,#hit,#burst,#bh,[data-play],[data-listen]'
 const feedbackBuffers=new Map()
 let lastHover=-Infinity,quietUntil=0
 window.addEventListener('scroll',()=>{quietUntil=Math.max(quietUntil,performance.now()+120)},{passive:true,capture:true})
@@ -1313,6 +1336,143 @@ document.addEventListener('click',e=>{
  if(ctx?.state==='suspended')ctx.resume().then(()=>feedback(sound,.43)).catch(()=>{})
  else feedback(sound,.43)
 },true)
+
+const soundcheckSamples=['Click soft','Pop','Soft notification'].map(name=>bank.find(m=>m.name===name))
+let soundcheckSources=[]
+async function playSoundcheck(){
+ const button=$('soundcheckPlay')
+ button.disabled=true
+ try{
+  ctx??=new AudioContext({latencyHint:'interactive'})
+  if(ctx.state!=='running')await ctx.resume()
+  if(!await audioReady||!button.isConnected)return
+  soundcheckSources.forEach(source=>{try{source.stop()}catch{}})
+  soundcheckSources=[]
+  if(!masterChannel.bus){
+   masterChannel.bus=ctx.createGain()
+   masterChannel.bus.gain.value=masterChannel.level/100
+   masterChannel.bus.connect(ctx.destination)
+  }
+  const level=ctx.createGain()
+  level.gain.value=.7
+  level.connect(masterChannel.bus)
+  const start=ctx.currentTime+.04
+  const rhythm=[[0,0],[1,.25],[0,.5],[1,.75],[0,1],[1,1.25],[0,1.5],[2,1.75],[1,2],[0,2.25],[1,2.5],[2,2.75]]
+  rhythm.forEach(([index,time],i)=>{
+   const sample=soundcheckSamples[index]
+   const buffer=ctx.createBuffer(1,sample.x.length,48000)
+   buffer.copyToChannel(sample.x,0)
+   const source=ctx.createBufferSource()
+   source.buffer=buffer
+   source.connect(level)
+   source.start(start+time)
+   if(i===rhythm.length-1)source.onended=()=>level.disconnect()
+   soundcheckSources.push(source)
+  })
+  const tracks=$('soundcheckTracks')
+  tracks.hidden=false
+  tracks.lastElementChild.replaceChildren(...soundcheckSamples.map(sample=>{
+   const link=document.createElement('button')
+   link.textContent=sample.name
+   link.onclick=()=>{$('q').value=sample.name;view='all';$('category').value='';applyFilters()}
+   return link
+  }))
+  button.textContent='Replay demo'
+ }catch{button.textContent='Try demo again'}
+ finally{button.disabled=false}
+}
+
+let visitorNumber
+function registerVisitor(){
+ return fetch('/api/visitor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:visitorId()})})
+  .then(response=>response.ok?response.json():null)
+  .then(result=>Number.isSafeInteger(result?.number)?result.number:null).catch(()=>null)
+}
+function visitorId(){
+ const id=crypto.randomUUID()
+ try{
+  const saved=localStorage.getItem('haptic-visitor-id')
+  if(saved)return saved
+  localStorage.setItem('haptic-visitor-id',id)
+ }catch{}
+ return id
+}
+function getVisitorNumber(){
+ return visitorNumber??=(navigator.locks?navigator.locks.request('haptic-visitor',registerVisitor):registerVisitor())
+}
+if(location.protocol==='https:'&&'requestIdleCallback' in window)requestIdleCallback(getVisitorNumber,{timeout:2000})
+else if(location.protocol==='https:')setTimeout(getVisitorNumber,1000)
+
+const handOutline=[[.34,.92],[.33,.75],[.12,.51],[.1,.44],[.14,.4],[.2,.42],[.34,.54],
+ [.28,.2],[.3,.13],[.36,.13],[.4,.19],[.45,.42],[.45,.1],[.49,.04],[.55,.05],[.58,.1],
+ [.58,.41],[.63,.14],[.68,.1],[.73,.13],[.74,.19],[.7,.45],[.78,.26],[.84,.24],
+ [.88,.29],[.86,.36],[.79,.61],[.75,.74],[.67,.92],[.34,.92]]
+let waving=false
+function waveHello(right){
+ if(waving)return
+ waving=true
+ const sketch=$('waveSketch'),hero=sketch.parentElement,context=sketch.getContext('2d')
+ const greeting=$('waveGreeting')
+ const still=reduced.matches,w=hero.clientWidth,h=hero.clientHeight
+ const dpr=Math.min(devicePixelRatio||1,2)
+ sketch.width=w*dpr
+ sketch.height=h*dpr
+ context.scale(dpr,dpr)
+ hero.classList.add('wave-greeting')
+ greeting.textContent='Hello, Visitor'
+ greeting.hidden=false
+ getVisitorNumber().then(number=>{
+  if(number)greeting.textContent='Hello, Visitor #'+String(number).padStart(3,'0')
+  else visitorNumber=null
+ })
+ const size=Math.min(155,w*.3,h*.28)
+ const x=right?w-size*.66:size*.66
+ const compact=w<=760
+ const title=hero.querySelector("h1")
+ const y=compact?Math.max(size*.6,(title.getBoundingClientRect().top-hero.getBoundingClientRect().top)*.52):h*.52
+ const waveCenter=h*.52
+ const start=performance.now()
+ const ink=isLight()?'#53595c':'#fff'
+ function frame(now){
+  const age=now-start
+  if(age>3200){
+   hero.classList.remove('wave-greeting')
+   greeting.hidden=true
+   waving=false
+   return
+  }
+  const progress=still?1:Math.min(age/660,1,Math.max(0,(3200-age)/450))
+  const morph=progress*progress*(3-2*progress)
+  const angle=still?0:Math.sin(age/120)*Math.min(1,Math.max(0,(age-600)/300))*.27*morph
+  context.clearRect(0,0,w,h)
+  context.strokeStyle=ink
+  context.lineJoin='round'
+  context.lineCap='round'
+  for(let strand=0;strand<13;strand++){
+   context.beginPath()
+   context.globalAlpha=strand===6?.8:.15
+   context.lineWidth=strand===6?2:1
+   handOutline.forEach(([px,py],i)=>{
+    const t=i/(handOutline.length-1)
+    const offset=(strand-6)*.012
+    const hx=(px-.5)*(1+offset)*size,hy=(py-.5)*(1+offset)*size
+    const waveX=(right?w:0)+(right?-1:1)*t*w*.28
+    const waveY=waveCenter+(Math.sin(t*10)+Math.sin(t*3)*.45)*size*.33+(strand-6)*size*.035*(1-t)
+    const handX=x+hx*Math.cos(angle)-hy*Math.sin(angle)
+    const handY=y+hx*Math.sin(angle)+hy*Math.cos(angle)
+    context[i?'lineTo':'moveTo'](waveX+(handX-waveX)*morph,waveY+(handY-waveY)*morph)
+   })
+   context.stroke()
+  }
+  if(still)setTimeout(()=>frame(start+3201),3200)
+  else requestAnimationFrame(frame)
+ }
+ feedback('Pop',.27)
+ requestAnimationFrame(frame)
+}
+$('waveLeft').onclick=()=>waveHello(false)
+$('waveRight').onclick=()=>waveHello(true)
+
 $('pitch').oninput=()=>$('p').textContent=$('pitch').value+' st'
 $('reset').onclick=()=>{playground.reset();$('pitch').value=0;$('pitch').oninput()}
 $('pitch').oninput()
