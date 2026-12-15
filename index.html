@@ -455,11 +455,8 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 #waveLeft{left:0} #waveRight{right:0}
 @media(max-width:760px){.wave-trigger{width:9%}}
 #waveGreeting{
- position:fixed;bottom:max(32px,calc(18px + env(safe-area-inset-bottom)));left:50%;z-index:20;
- transform:translateX(-50%);white-space:nowrap;pointer-events:none;
- background:#fff;color:#111b18;border:1px solid #162e2429;border-radius:999px;
- padding:16px 26px;box-shadow:0 8px 30px #071d1630,0 2px 6px #071d1614;
- font:700 clamp(16px,1.35vw,21px)/1.25 Arial;letter-spacing:-.025em
+ margin-bottom:5px;color:#111b18;font:700 clamp(17px,1.35vw,21px)/1.25 Arial;
+ letter-spacing:-.025em
 }
 #waveGreeting strong{color:#076849;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:no-preference){
@@ -481,7 +478,7 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 </svg></button>
 <button id="menuToggle" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open navigation">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"/><path d="M6 6l12 12M6 18 18 6"/></svg>
-</button></div><div id="mobileMenu" hidden><div id="mobileActions"></div></div></nav><div id=egg role=status aria-live=polite hidden></div>
+</button></div><div id="mobileMenu" hidden><div id="mobileActions"></div></div></nav><div id=egg role=status aria-live=polite hidden><div id="waveGreeting" hidden></div><span id="eggText"></span></div>
 <header>
 <canvas aria-hidden="true"></canvas>
 <canvas id="waveSketch" aria-hidden="true"></canvas>
@@ -496,7 +493,7 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
 <span><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-18v22m5-17v12m5-9v6"/></svg>247 Sounds</span>
 <span><svg viewBox="0 0 24 24"><path d="m1 7 11-5 11 5-11 5zM5 10l-4 2 11 5 11-5-4-2M5 15l-4 2 11 5 11-5-4-2"/></svg>Multiple Categories</span>
 <span><svg viewBox="0 0 24 24"><path d="M15 1 4 14h7l-2 9 11-13h-7z"/></svg>Ready to Use</span>
-</div></header><div id="waveGreeting" role="status" hidden></div>
+</div></header>
 <main><section id=library><div class=tag>01 &nbsp; / &nbsp; Explore</div><div class=line><h2>Sound library</h2><small>24-bit WAV · 48 kHz</small></div>
 <div class="terms">Free with <a href="https://github.com/abhishek1734/Haptic-Sound/blob/main/LICENSE.md">visible credit</a></div>
 <div class="browse" id="browse">
@@ -723,7 +720,8 @@ function message(text){
  $('egg').hidden=true
  void $('egg').offsetWidth
  $('egg').hidden=false
- $('egg').textContent=text
+ $('waveGreeting').hidden=true
+ $('eggText').textContent=text
  timer=setTimeout(()=>$('egg').hidden=true,4800)
 }
 function setMute(value){
@@ -752,7 +750,9 @@ function rewardChime(){
   tone.start(at);tone.stop(at+length+.01)
  }
 }
+const activePoppers=new Set()
 function partyCorners(){
+ for(const stop of activePoppers)stop()
  if(reduceMotion.matches||$('egg').hidden||!window.lottie||!window.partyPopperData)return
  for(const [i,side] of ['left','right'].entries()){
   const data=JSON.parse(JSON.stringify(window.partyPopperData))
@@ -765,18 +765,29 @@ function partyCorners(){
   host.className='eggBurst';host.style[side]='0';host.setAttribute('aria-hidden','true')
   document.body.append(host)
   let animation
-  function cleanup(){host.remove();animation?.destroy()}
+  function cleanup(){
+   activePoppers.delete(cleanup)
+   clearTimeout(expiry)
+   host.remove()
+   animation?.destroy()
+  }
+  activePoppers.add(cleanup)
   const expiry=setTimeout(cleanup,4800)
   animation=window.lottie.loadAnimation({container:host,renderer:'svg',loop:false,autoplay:true,animationData:data})
   animation.addEventListener('complete',()=>{clearTimeout(expiry);cleanup()})
  }
 }
-function celebrateDiscovery(){
- try{rewardChime()}catch(error){console.warn('Reward chime unavailable',error)}
+function celebrateDiscovery(name){
+ const another=['lofi','wave','soundcheck'].some(key=>key!==name&&foundEgg(key))
+ const greeting=another?'Congratulations, you found another Easter egg':'You found an Easter egg.'
+ rememberEgg(name)
+ message('🎉 '+greeting+(name==='lofi'?(another?'! Enjoy the lo-fi loop.':' Enjoy the lo-fi loop.'):''))
+ if(name==='lofi')try{rewardChime()}catch(error){console.warn('Reward chime unavailable',error)}
  try{
   if(window.partyPopperData)partyCorners()
   else document.querySelector('script[src="vendor/party-popper.js"]')?.addEventListener('load',partyCorners,{once:true})
  }catch(error){console.warn('Party animation unavailable',error)}
+ return greeting
 }
 async function discover(){
  if(playing||pending)return
@@ -801,10 +812,8 @@ async function discover(){
  musicGain=ctx.createGain();musicGain.gain.value=0
  source.connect(analyser).connect(musicGain).connect(ctx.destination)
  source.start();playing=true;setMute(false)
- rememberEgg('lofi')
  $('music').hidden=false
- message('🎉 You found an Easter egg! Enjoy the lo-fi loop.')
- celebrateDiscovery()
+ celebrateDiscovery('lofi')
  }catch(e){armed=false;message('Couldn’t play the track. Tap the logo to retry.')}
  finally{pending=false}
 }
@@ -1224,9 +1233,7 @@ function list(){
  if(words.length===1&&words[0]==='soundcheck'){
   $('count').textContent='Soundcheck unlocked'
   if($('soundcheck'))return
-  const another=foundEgg('lofi')||foundEgg('wave')
-  const greeting=another?'Congratulations, you found another Easter egg':'You found an Easter egg.'
-  rememberEgg('soundcheck')
+  const greeting=celebrateDiscovery('soundcheck')
   $('grid').innerHTML='<div id="soundcheck" class="panel"><strong role="status">'+greeting+'</strong><button type="button" id="soundcheckPlay">Play music</button><p>Press Play for Little Arcade Game</p></div>'
   playSoundcheck()
   return
@@ -1547,8 +1554,10 @@ function speakGreeting(number){
 }
 function waveHello(right){
  if(hello)return
- rememberEgg('wave')
+ celebrateDiscovery('wave')
  const greeting=$('waveGreeting')
+ greeting.textContent='Hello, Visitor'
+ greeting.hidden=false
  const hero=$('waveSketch').parentElement
  const top=hero.querySelector('h1').offsetTop
  const current={side:Number(right),start:performance.now(),top,drawHand}
@@ -1562,8 +1571,7 @@ function waveHello(right){
    tag.textContent=' #'+String(number).padStart(3,'0')
    greeting.append(tag)
   }else visitorNumber=null
-  greeting.hidden=false
-  speakGreeting(number)
+  if(!greeting.hidden)speakGreeting(number)
  })
  syncMotion()
  setTimeout(()=>{
