@@ -394,11 +394,11 @@ html[data-theme=light] header canvas{filter:brightness(.28);opacity:.65}
 @property --card-fade{syntax:"<number>";inherits:false;initial-value:1}
 #grid .entering{opacity:max(var(--card-fade),var(--visibility-floor,0))}
 /* Light surfaces and controls */
-html[data-theme=light] :is(#exploreLibrary,#pack,#hit,#openPack,#export,.card-actions button[data-play]){
+html[data-theme=light] :is(#exploreLibrary,#pack,#soundcheckPlay,#hit,#openPack,#export,.card-actions button[data-play]){
  background:linear-gradient(#0c805c,#076849);color:white;border:1px solid #076849;
  box-shadow:inset 0 1px 1px #ffffff45,inset 0 -1px #ffffff24,0 4px #034731,0 6px 8px #0b362216
 }
-html[data-theme=light] :is(#exploreLibrary,#pack,#hit,#openPack,#export,.card-actions button[data-play]):active{
+html[data-theme=light] :is(#exploreLibrary,#pack,#soundcheckPlay,#hit,#openPack,#export,.card-actions button[data-play]):active{
  transform:translateY(3px);box-shadow:inset 0 2px 3px #00322445,0 1px #034731
 }
 html[data-theme=light] :is(#navCreate,#library #create){
@@ -466,8 +466,14 @@ header.wave-greeting #waveSketch{opacity:1;mask:none;animation:none;filter:none}
  #waveGreeting:not([hidden]){animation:greetingPop .48s cubic-bezier(.18,1.5,.4,1) both}
  @keyframes greetingPop{from{opacity:0;transform:translate(-50%,22px) scale(.84)}}
 }
-#soundcheck{grid-column:1/-1}
-#soundcheck p{margin:.5em 0 1.25em}
+#soundcheck{
+ grid-column:1/-1;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:36px 18px;gap:0
+}
+#soundcheck strong{font-size:clamp(18px,1.5vw,22px);line-height:1.3;text-wrap:balance}
+#soundcheckPlay{margin:24px 0 16px;min-width:168px;min-height:46px}
+#soundcheck p{margin:0;color:var(--muted,#aeb2b8);font-size:14px}
 </style><body><nav><a class=brand href="#"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Haptic Sounds</a><div class=row><a href="#library">Library</a><a href="#lab">Playground</a><a href="#ai">Use with AI</a></div><div class=nav-actions><button id=music aria-label="Play music" aria-pressed=false title="Play music"><svg aria-hidden=true viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M11.25 4.5 6 9H3v6h3l5.25 4.5z"/><path id=speaker d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button><button id=navCreate aria-controls=builder>Create Your Pack</button><a class=btn id=pack href="Haptic-Core.zip" download="Haptic-Core.zip">Download All</a><button id="theme" type="button" aria-label="Switch to light mode">
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
 <path class="sun" d="M12 2.25v2.25m6.894.606-1.591 1.591M21.75 12H19.5m-.606 6.894-1.591-1.591M12 19.5v2.25m-5.303-4.447-1.591 1.591M4.5 12H2.25m4.447-5.303L5.106 5.106M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"/>
@@ -1200,6 +1206,7 @@ $('export').onclick=async()=>{
  document.body.append(link);link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(href),60000)
 }
+let stopSoundcheck=null
 function list(){
  stopCards()
  const words=$('q').value.trim().toLowerCase().split(/\s+/)
@@ -1216,12 +1223,15 @@ function list(){
  $('count').textContent=a.length+' of '+bank.length+' sounds'
  if(words.length===1&&words[0]==='soundcheck'){
   $('count').textContent='Soundcheck unlocked'
+  if($('soundcheck'))return
   const another=foundEgg('lofi')||foundEgg('wave')
   const greeting=another?'Congratulations, you found another Easter egg':'You found an Easter egg.'
   rememberEgg('soundcheck')
-  $('grid').innerHTML='<div id="soundcheck" class="panel"><strong role="status">'+greeting+'</strong><p>Press play for a little arcade music.</p><button id="soundcheckPlay">Play music</button></div>'
+  $('grid').innerHTML='<div id="soundcheck" class="panel"><strong role="status">'+greeting+'</strong><button type="button" id="soundcheckPlay">Play music</button><p>Press Play for Little Arcade Game</p></div>'
+  playSoundcheck()
   return
  }
+ if(stopSoundcheck)stopSoundcheck()
  $('grid').innerHTML=a.length?a.map((m,i)=>{
  const heading=view!=="recent"&&a[i-1]?.category!==m.category?'<h3>'+m.category+' <small>'+a.filter(x=>x.category===m.category).length+'</small></h3>':''
  const bars=waveform(m)
@@ -1286,7 +1296,6 @@ $('grid').onclick=e=>{
 $('q').oninput=applyFilters
 $('category').onchange=applyFilters
 $('clear').onclick=()=>{view='all';$('category').value='';$('q').value='';applyFilters();$('q').focus({preventScroll:true})}
-list()
 $('demo').onclick=()=>play(1,1,false,true,true)
 $('hit').onclick=()=>play($('pick').value,1,true)
 $('hit').onpointerenter=e=>{if(e.pointerType==='mouse'&&ctx?.state==='running'&&$('hover').checked)play(15,1,true,false)}
@@ -1319,6 +1328,7 @@ function volumeControl(id,output,key){
 }
 const masterChannel=volumeControl('master','percent','hapticMasterVolume')
 const playground=volumeControl('vol','v','hapticPlaygroundVolume')
+list()
 // UI feedback uses the original bank without changing preview history or repeats.
 const feedbackTargets='a,button,select,input,.wave,.tile'
 const ownAudio='#waveLeft,#waveRight,#soundcheckPlay,.brand,#music,#demo,#hit,#burst,#bh,[data-play],[data-listen]'
@@ -1364,16 +1374,17 @@ document.addEventListener('click',e=>{
 },true)
 
 // Two bars at 160 BPM, with a square-wave lead and triangle bass.
-let soundcheckPlaying=false
 async function playSoundcheck(){
  const button=$('soundcheckPlay')
- if(!button||button.disabled||soundcheckPlaying)return
- soundcheckPlaying=true
+ if(!button||button.disabled)return
  button.disabled=true
  try{
   ctx??=new AudioContext({latencyHint:'interactive'})
-  if(ctx.state!=='running')await ctx.resume()
-  if(!button.isConnected){soundcheckPlaying=false;return}
+  if(ctx.state!=='running'){
+   await Promise.race([ctx.resume(),new Promise(resolve=>setTimeout(resolve,900))])
+   if(ctx.state!=='running'){button.disabled=false;return}
+  }
+  if(!button.isConnected)return
   if(!masterChannel.bus){
    masterChannel.bus=ctx.createGain()
    masterChannel.bus.gain.value=masterChannel.level/100
@@ -1412,16 +1423,17 @@ async function playSoundcheck(){
   const finale=note('square',84,28,4,.085)
   if(playing&&!muted)musicGain.gain.setTargetAtTime(.025,ctx.currentTime,.04)
   button.textContent='Playing…'
-  finale.onended=()=>{
-   soundcheckPlaying=false
+  stopSoundcheck=()=>{
+   finale.onended=null
+   stopSoundcheck=null
    mix.disconnect()
    if(playing&&!muted)musicGain.gain.setTargetAtTime(.24,ctx.currentTime,.1)
    button.textContent='Replay music'
    button.disabled=false
   }
+  finale.onended=stopSoundcheck
  }catch{
   button.disabled=false
-  soundcheckPlaying=false
   button.textContent='Try again'
  }
 }
